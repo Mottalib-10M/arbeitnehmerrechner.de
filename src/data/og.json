@@ -1,0 +1,20 @@
+{
+ "accent": "#8C2F1B",
+ "symbol": "AR",
+ "variants": [
+  {
+   "file": "og-de.png",
+   "title": "Arbeitnehmerrechte 2026\nFristen, Urlaub, Kosten nachgerechnet",
+   "subtitle": "Kündigungsschutzklage · Urlaub · Bildungsurlaub · Lohnfortzahlung · Elternzeit",
+   "badge": "Nach Gesetz, mit Werten 2026 und 2027",
+   "brand": "Arbeitnehmerrechner"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Employee rights in Germany 2026\ndeadlines, holiday, costs worked out",
+   "subtitle": "Dismissal claim · Holiday · Educational leave · Sick pay · Parental leave",
+   "badge": "From the statutes, 2026 and 2027 values",
+   "brand": "Arbeitnehmerrechner"
+  }
+ ]
+}

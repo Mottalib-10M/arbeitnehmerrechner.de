@@ -1,0 +1,21 @@
+{
+ "name": "Arbeitnehmerrechner",
+ "short_name": "Arbeitnehmerrechner",
+ "description": "Ihre Rechte als Arbeitnehmer, nachgerechnet: Klagefrist auf den Tag, Urlaub, Bildungsurlaub nach Bundesland, Lohnfortzahlung, Elternzeit. Mit Gesetzesquelle, ohne Anmeldung.",
+ "start_url": "/de/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#8C2F1B",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

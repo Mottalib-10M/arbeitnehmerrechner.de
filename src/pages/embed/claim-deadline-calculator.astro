@@ -1,0 +1,24 @@
+---
+/** Einbettbare Seite (iframe) : Frist und Kosten der Kündigungsschutzklage, ohne Navigation. noindex, hors sitemap (astro.config). */
+import '../../styles/global.css';
+import MiniSim from '../../components/calc/MiniSim';
+import { SITE_URL } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+import { route } from '../../i18n/routes';
+const home = SITE_URL + route('kuendigungsschutzklage', 'en');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unfair dismissal claim: deadline and cost – widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={home} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <MiniSim client:load kind="klagefrist" lang="en" idPrefix="embed" />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={home} target="_blank" rel="noopener" class="underline">Arbeitnehmerrechner · figures</a> {displayDate(P.retrieved_at, 'en-GB')}</p>
+  </body>
+</html>

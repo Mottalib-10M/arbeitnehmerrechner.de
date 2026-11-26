@@ -1,0 +1,8 @@
+{
+  "k622": {
+    "grund_wochen": 4,
+    "probe_wochen": 2,
+    "probe_max_monate": 6,
+    "staffel": [[2, 1], [5, 2], [8, 3], [10, 4], [12, 5], [15, 6], [20, 7]]
+  }
+}
