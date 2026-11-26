@@ -1,0 +1,50 @@
+{
+  "urlaub": {
+    "wartezeit_monate": 6,
+    "zwoelftel": 12,
+    "rundung_ab": 0.5,
+    "uebertrag_bis": "03-31",
+    "verfall_krank_monate": 15,
+    "entgelt_wochen": 13,
+    "wochen_pro_monat": 4.333333333333333
+  },
+  "sonderurlaub": {
+    "tarif_tod_tage": 2,
+    "tarif_tod_angehoerige": ["ehegatte", "kind", "elternteil"],
+    "tarif_ermessen_max_tage": 3
+  },
+  "bildung": {
+    "_stand": "Synthèse LSJV Rheinland-Pfalz, Stand Oktober 2025 ; Sachsen : SächsQZG du 4.2.2026, applicable au 1.1.2027 (revosax). wartezeit = null quand la synthèse ne la donne pas.",
+    "laender": {
+      "BW": { "name": "Baden-Württemberg", "tage": 5, "periode": 1, "antrag_wochen": 9, "wartezeit": null, "hinweis": { "de": "Betriebe mit weniger als 10 Beschäftigten am 1. Januar sind ausgenommen; der Anspruch verfällt am Jahresende.", "en": "Firms with fewer than 10 staff on 1 January are exempt; the entitlement lapses at year end." } },
+      "BY": { "name": "Bayern", "tage": 0 },
+      "BE": { "name": "Berlin", "tage": 5, "periode": 1, "antrag_wochen": 6, "wartezeit": null, "hinweis": { "de": "Bis zu 10 Tage, wenn Sie die Bildungszeit des Folgejahres vorziehen; in Betrieben bis 20 Beschäftigte begrenzt.", "en": "Up to 10 days if you bring forward next year’s leave; limited in firms of up to 20 staff." } },
+      "BB": { "name": "Brandenburg", "tage": 10, "periode": 2, "antrag_wochen": 6, "wartezeit": 6, "hinweis": { "de": "Eine Ablehnung muss in der Regel binnen 14 Tagen schriftlich kommen.", "en": "A refusal must generally come in writing within 14 days." } },
+      "HB": { "name": "Bremen", "tage": 10, "periode": 2, "antrag_wochen": 4, "wartezeit": 6, "hinweis": { "de": "Der Zweijahreszeitraum beginnt mit dem ersten Arbeitsjahr in Bremen; keine Übertragung.", "en": "The two-year period starts with your first working year in Bremen; no carry-over." } },
+      "HH": { "name": "Hamburg", "tage": 10, "periode": 2, "antrag_wochen": 6, "wartezeit": null, "hinweis": { "de": "Mit Zustimmung des Arbeitgebers auf vier Jahre zusammenlegbar.", "en": "Can be pooled over four years with the employer’s consent." } },
+      "HE": { "name": "Hessen", "tage": 5, "periode": 1, "antrag_wochen": 6, "wartezeit": null, "hinweis": { "de": "Übertragung ins Folgejahr bis 10 Tage; Ablehnung möglich, wenn schon mehr als ein Drittel der Belegschaft im Jahr freigestellt war.", "en": "Carry-over to the next year up to 10 days; may be refused once more than a third of staff took it that year." } },
+      "MV": { "name": "Mecklenburg-Vorpommern", "tage": 10, "periode": 2, "antrag_wochen": 8, "wartezeit": 6, "hinweis": { "de": "Bei weniger als 5 Arbeitstagen pro Woche anteilig weniger.", "en": "Reduced pro rata below 5 working days a week." } },
+      "NI": { "name": "Niedersachsen", "tage": 5, "periode": 1, "antrag_wochen": 4, "wartezeit": null, "hinweis": { "de": "Der Anspruch des Vorjahres kann noch genommen werden.", "en": "Last year’s entitlement can still be used." } },
+      "NW": { "name": "Nordrhein-Westfalen", "tage": 5, "periode": 1, "antrag_wochen": 6, "wartezeit": 6, "hinweis": { "de": "Rechtsanspruch nur in Betrieben mit mehr als 10 Beschäftigten; zwei Jahre zusammenlegbar, Absicht im laufenden Jahr mitteilen.", "en": "Legal right only in firms with more than 10 staff; two years can be pooled if you tell the employer in the current year." } },
+      "RP": { "name": "Rheinland-Pfalz", "tage": 10, "periode": 2, "antrag_wochen": 6, "wartezeit": 6, "hinweis": { "de": "Der Zeitraum beginnt am 1. Januar jedes ungeraden Jahres; kein Anspruch in Betrieben mit weniger als 5 Beschäftigten.", "en": "The period starts on 1 January of each odd year; no right in firms with fewer than 5 staff." } },
+      "SL": { "name": "Saarland", "tage": 5, "periode": 1, "antrag_wochen": 6, "wartezeit": 6, "hinweis": { "de": "Mit Zustimmung ins Folgejahr übertragbar, dann bis 10 Tage.", "en": "Can be carried to the next year with consent, then up to 10 days." } },
+      "SN": { "name": "Sachsen", "tage": 0, "ab_2027": { "tage": 3, "periode": 1, "antrag_wochen": 12, "wartezeit": 6 }, "hinweis": { "de": "Ab 2027: Ablehnung möglich, wenn mehr als ein Viertel der Belegschaft freigestellt wäre; ohne Antwort binnen 4 Wochen gilt sie als gewährt.", "en": "From 2027: may be refused if more than a quarter of staff would be away; with no answer within 4 weeks it counts as granted." } },
+      "ST": { "name": "Sachsen-Anhalt", "tage": 5, "periode": 1, "antrag_wochen": 6, "wartezeit": null, "hinweis": { "de": "Kein Anspruch in Betrieben mit weniger als 5 Beschäftigten. Ein neues Bildungszeitgesetz ist im Landtag; prüfen Sie die aktuelle Fassung.", "en": "No right in firms with fewer than 5 staff. A new Educational Leave Act is before the state parliament; check the current text." } },
+      "SH": { "name": "Schleswig-Holstein", "tage": 5, "periode": 1, "antrag_wochen": 6, "wartezeit": null, "hinweis": { "de": "Mit dem Vorjahr zusammenlegbar, Absicht bis 30. September mitteilen.", "en": "Can be pooled with last year’s if you say so by 30 September." } },
+      "TH": { "name": "Thüringen", "tage": 5, "periode": 1, "antrag_wochen": 8, "wartezeit": null, "hinweis": { "de": "Übertragung ins Folgejahr nur, wenn der Arbeitgeber abgelehnt hat.", "en": "Carried to the next year only if the employer refused." } }
+    }
+  },
+  "sources": {
+    "ur_burlg4": { "url": "https://www.gesetze-im-internet.de/burlg/__4.html", "label": { "de": "§ 4 BUrlG – Wartezeit", "en": "s. 4 BUrlG – Qualifying period" } },
+    "ur_burlg5": { "url": "https://www.gesetze-im-internet.de/burlg/__5.html", "label": { "de": "§ 5 BUrlG – Teilurlaub", "en": "s. 5 BUrlG – Partial holiday" } },
+    "ur_burlg6": { "url": "https://www.gesetze-im-internet.de/burlg/__6.html", "label": { "de": "§ 6 BUrlG – Ausschluss von Doppelansprüchen", "en": "s. 6 BUrlG – No double entitlement" } },
+    "ur_burlg7": { "url": "https://www.gesetze-im-internet.de/burlg/__7.html", "label": { "de": "§ 7 BUrlG – Zeitpunkt, Übertragbarkeit und Abgeltung", "en": "s. 7 BUrlG – Timing, carry-over and payment in lieu" } },
+    "ur_burlg11": { "url": "https://www.gesetze-im-internet.de/burlg/__11.html", "label": { "de": "§ 11 BUrlG – Urlaubsentgelt", "en": "s. 11 BUrlG – Holiday pay" } },
+    "ur_bagPm47": { "url": "https://www.bundesarbeitsgericht.de/presse/verfall-von-urlaub-aus-gesundheitlichen-gruenden/", "label": { "de": "BAG, Pressemitteilung 47/22 vom 20.12.2022 – Verfall von Urlaub aus gesundheitlichen Gründen (9 AZR 245/19)", "en": "Federal Labour Court, press release 47/22 of 20 Dec 2022 – lapse of holiday on health grounds (9 AZR 245/19)" }, "published": "2022-12-20" },
+    "ur_bgb616": { "url": "https://www.gesetze-im-internet.de/bgb/__616.html", "label": { "de": "§ 616 BGB – Vorübergehende Verhinderung", "en": "s. 616 BGB – Temporary inability to work" } },
+    "ur_tvl29": { "url": "https://www.gesetze-bayern.de/Content/Document/TV_L-29", "label": { "de": "§ 29 TV-L – Arbeitsbefreiung (BAYERN.RECHT)", "en": "s. 29 TV-L – Time off work (BAYERN.RECHT)" } },
+    "ur_tvoed29": { "url": "https://kirchenrecht-evlka.de/pdf/30867.pdf", "label": { "de": "TVöD, Auszug Urlaub und Arbeitsbefreiung (§ 29), Fassung vom 1. April 2014", "en": "TVöD, extract on leave and time off (s. 29), version of 1 April 2014" } },
+    "ur_lsjv": { "url": "https://lsjv.rlp.de/fileadmin/lsjv/Themen/Arbeit/Bildungsfreistellung/Bildungsfreistellung_in_den_Laendern_2026-2025.pdf", "label": { "de": "LSJV Rheinland-Pfalz – Bildungsfreistellung in den Ländern, Stand Oktober 2025", "en": "LSJV Rhineland-Palatinate – educational leave in the federal states, as of October 2025" }, "published": "2025-10-01" },
+    "ur_saechsqzg": { "url": "https://www.revosax.sachsen.de/vorschrift/21486-Saechsisches-Qualifizierungszeitgesetz", "label": { "de": "Sächsisches Qualifizierungszeitgesetz (SächsQZG) vom 4. Februar 2026", "en": "Saxony Qualification Time Act (SächsQZG) of 4 February 2026" }, "published": "2026-02-04" }
+  }
+}

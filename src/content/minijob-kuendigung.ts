@@ -1,0 +1,55 @@
+/** Minijob Kündigung : mêmes délais (§ 622 BGB) et même protection (§§ 1, 23 KSchG) ; seuil Minijob 2026/2027 (§ 8 SGB IV). */
+import { defineGuide, type Helpers } from '../lib/guide-types';
+const EXV = (H: Helpers) => H.P.exemple.valeurs;
+const ag = (H: Helpers) => H.M.kuendigungsEnde(EXV(H).eintritt as string, '2026-12-01', 'ag', 0);
+const an = (H: Helpers) => H.M.kuendigungsEnde(EXV(H).eintritt as string, '2026-12-01', 'an', 0);
+const G = (H: Helpers) => H.P.lohn.geringfuegig;
+export default defineGuide({
+  id: 'minijob-kuendigung', group: 'kuendigung', order: 10, tool: 'mini', mini: 'minijobKuendigung',
+  related: ['urlaubsanspruch-minijob', 'kuendigungsfrist-probezeit', 'kuendigungsschutzgesetz', 'kuendigungsschutzklage'],
+  sources: ['bgb622', 'bgb623', 'kschg1', 'kschg23', 'sgb4_8'],
+  de: {
+    slug: 'minijob-kuendigung', nav: 'Kündigung im Minijob', card: 'Kündigungsfrist und Kündigungsschutz im Minijob, mit Minijob-Grenze 2026 und 2027.',
+    title: 'Minijob Kündigung 2026: Frist und Kündigungsschutz rechnen',
+    description: 'Kündigung im Minijob: dieselben Fristen und derselbe Kündigungsschutz wie in Vollzeit. Beginn, Zugang und Betriebsgröße eingeben, letzten Tag und Schutz sehen.',
+    h1: 'Minijob Kündigung: Frist und Schutz wie für alle',
+    intro: 'Ein Minijob ist ein ganz normales Arbeitsverhältnis, auch bei der Kündigung. Geben Sie ein, seit wann Sie dort arbeiten und wann die Kündigung ankam: Der Rechner nennt den letzten Tag und ob der Kündigungsschutz greift.',
+    resume: (H) => `Für Minijobber gelten bei einer Kündigung dieselben Regeln wie für Vollzeitkräfte. Die Grundfrist beträgt nach § 622 BGB ${H.num(H.P.k622.grund_wochen)} Wochen zum 15. oder zum Ende eines Kalendermonats. Kündigt der Arbeitgeber, verlängert sich die Frist mit der Dauer der Beschäftigung: nach zwei Jahren ein Monat zum Monatsende, nach fünf Jahren zwei Monate und so weiter bis zu sieben Monaten. Wer seit dem ${H.date(EXV(H).eintritt as string)} im Minijob ist und am ${H.date('2026-12-01')} die Kündigung des Arbeitgebers erhält, arbeitet bis zum ${H.date(ag(H).ende)}; kündigt er selbst, endet der Minijob am ${H.date(an(H).ende)}. Das Kündigungsschutzgesetz schützt Minijobber, wenn der Betrieb mehr als ${H.num(H.P.kschg.schwelle_neu)} Beschäftigte hat und sie länger als sechs Monate dort arbeiten. Die Kündigung muss schriftlich mit Unterschrift kommen. Ob ein Job ein Minijob ist, entscheidet der Verdienst: ${H.num(2026)} höchstens ${H.eur(G(H)['2026'])} im Monat, ${H.num(2027)} höchstens ${H.eur(G(H)['2027'])}.`,
+    faqs: (H) => [
+      { q: 'Zählen Minijobber bei der Betriebsgröße mit?', a: 'Ja, aber gewichtet. Für die Schwelle des Kündigungsschutzgesetzes zählt jeder Beschäftigte mit bis zu zwanzig Wochenstunden zur Hälfte, mit bis zu dreißig Stunden zu drei Vierteln, darüber voll. Auszubildende zählen nicht. Ein Betrieb mit acht Vollzeitkräften und sechs Minijobbern kommt so auf elf und liegt über der Schwelle.' },
+      { q: 'Darf der Arbeitgeber den Minijob mündlich oder per WhatsApp kündigen?', a: 'Nein. Jede Kündigung eines Arbeitsverhältnisses, auch eines Minijobs, braucht die Schriftform mit eigenhändiger Unterschrift. Eine Nachricht per WhatsApp, SMS oder E-Mail beendet das Arbeitsverhältnis nicht. Der Arbeitgeber schuldet den Lohn weiter, solange keine wirksame Kündigung vorliegt. Bieten Sie Ihre Arbeit schriftlich an, damit kein Zweifel an Ihrer Bereitschaft entsteht.' },
+      { q: 'Muss der Arbeitgeber mich bis zum Ende der Frist bezahlen?', a: 'Ja. Bis zum letzten Tag des Arbeitsverhältnisses besteht der Minijob mit allen Rechten weiter, auch wenn der Arbeitgeber Sie nicht mehr einteilt. Er schuldet den vereinbarten Lohn, solange Sie Ihre Arbeit anbieten. Offener Urlaub ist bis dahin zu gewähren oder mit der letzten Abrechnung auszuzahlen. Bewahren Sie Dienstpläne und Lohnabrechnungen auf, falls Stunden fehlen.' },
+      { q: 'Steht mir im Minijob eine Abfindung zu?', a: `Einen allgemeinen Anspruch auf eine Abfindung gibt es weder im Minijob noch in Vollzeit. Sie entsteht meist durch einen Vergleich vor dem Arbeitsgericht oder wenn der Arbeitgeber sie bei einer betriebsbedingten Kündigung anbietet. Wie hoch diese Abfindung nach dem Gesetz ausfällt, zeigt die Seite ${H.a('kuendigungsschutzgesetz', 'Kündigungsschutzgesetz')}.` },
+    ],
+    body: (H) => `
+<h2>Kündigungsfristen im Minijob nach § 622 BGB</h2>
+<p>${H.src('bgb622')} unterscheidet nicht nach Arbeitszeit. Bis zu zwei Jahren Beschäftigung gilt für beide Seiten die Grundfrist. Danach verlängert sich nur die Frist, die der Arbeitgeber einhalten muss. Ihre eigene Kündigungsfrist bleibt bei der Grundfrist, solange der Vertrag nichts anderes sagt; länger als die des Arbeitgebers darf sie nicht sein.</p>
+${H.table(['Beschäftigt seit', 'Frist des Arbeitgebers'], (H.P.k622.staffel as number[][]).map(([j, m]) => [`${H.num(j)} Jahren`, `${H.num(m)} Monat(e) zum Monatsende`]), 'Verlängerte Fristen bei Kündigung durch den Arbeitgeber', ['l', 'l'])}
+<h2>Kündigungsschutz im Minijob</h2>
+<p>Das Kündigungsschutzgesetz gilt nach ${H.src('kschg1')} und ${H.src('kschg23')}, wenn das Arbeitsverhältnis länger als sechs Monate besteht und der Betrieb mehr als ${H.num(H.P.kschg.schwelle_neu)} Beschäftigte hat. Dann braucht der Arbeitgeber einen Grund in Ihrer Person, Ihrem Verhalten oder im Betrieb. Eine Kündigung, nur weil jemand Minijobber ist, ist nicht zulässig. Wollen Sie sich wehren, gilt die Klagefrist von ${H.num(H.P.frist.klage_wochen)} Wochen; mehr dazu auf der Seite ${H.a('kuendigungsschutzklage', 'Kündigungsschutzklage')}.</p>
+<h2>Minijob-Grenze ${H.num(2026)} und ${H.num(2027)}</h2>
+<p>Nach ${H.src('sgb4_8')} ist ein Job geringfügig entlohnt, wenn der regelmäßige Verdienst die Geringfügigkeitsgrenze nicht übersteigt: ${H.eur(G(H)['2026'])} im Monat im Jahr ${H.num(2026)} und ${H.eur(G(H)['2027'])} ab Januar ${H.num(2027)}. Für die Kündigung spielt die Grenze keine Rolle, wohl aber für Ihren Urlaub und Ihre Abrechnung, siehe ${H.a('urlaubsanspruch-minijob', 'Urlaub im Minijob')}.</p>`,
+  },
+  en: {
+    slug: 'mini-job-dismissal', nav: 'Mini-job dismissal', card: 'Notice period and protection against dismissal in a mini-job, with the 2026 and 2027 ceiling.',
+    title: 'Mini-job dismissal Germany 2026: notice and protection',
+    description: 'Dismissal from a German mini-job: the same notice periods and protection as full-timers. Enter start, date of notice and firm size: see your last day.',
+    h1: 'Mini-job dismissal: the same notice and protection as anyone',
+    intro: 'A mini-job in Germany is an ordinary employment, dismissal included. Enter when you started and when the notice arrived: the calculator shows your last day and whether protection against dismissal applies.',
+    resume: (H) => `Mini-jobbers have the same dismissal rules as full-timers. Under § 622 of the Civil Code the basic notice is ${H.num(H.P.k622.grund_wochen)} weeks to the 15th or the end of a calendar month. When the employer gives notice, the period grows with length of service: one month to the end of a month after two years, two months after five years and so on up to seven months. If you have held the mini-job since ${H.date(EXV(H).eintritt as string)} and receive the employer’s notice on ${H.date('2026-12-01')}, your last day is ${H.date(ag(H).ende)}; if you resign, the job ends on ${H.date(an(H).ende)}. The Protection against Dismissal Act covers mini-jobbers if the business has more than ${H.num(H.P.kschg.schwelle_neu)} staff and they have worked there for over six months. Notice must be in writing and signed. Whether a job is a mini-job depends on pay: at most ${H.eur(G(H)['2026'])} a month in ${H.num(2026)}, ${H.eur(G(H)['2027'])} in ${H.num(2027)}.`,
+    faqs: (H) => [
+      { q: 'Do mini-jobbers count towards the size of the business?', a: 'Yes, but weighted. For the threshold of the Protection against Dismissal Act, each employee working up to twenty hours a week counts as half, up to thirty hours as three quarters, above that as one. Apprentices do not count. A business with eight full-timers and six mini-jobbers therefore counts as eleven and is above the threshold.' },
+      { q: 'Can my employer end a mini-job verbally or by WhatsApp?', a: 'No. Every dismissal, including from a mini-job, must be in writing with a handwritten signature. A WhatsApp message, text or email does not end the employment. The employer still owes your pay as long as there is no valid notice. Offer your work in writing so that there is no doubt you are willing to work.' },
+      { q: 'Must my employer pay me until the notice period ends?', a: 'Yes. The mini-job continues with all its rights until the last day, even if the employer stops putting you on the rota. The agreed pay is owed as long as you offer your work. Open holiday must be granted by then or paid out with the final payslip. Keep rotas and payslips in case hours are missing.' },
+      { q: 'Am I entitled to severance pay in a mini-job?', a: `There is no general right to severance pay, neither in a mini-job nor in full-time work. It usually comes from a settlement at the labour court or when the employer offers it with a dismissal for business reasons. How much that statutory payment comes to is shown on the page on the ${H.a('kuendigungsschutzgesetz', 'Protection against Dismissal Act')}.` },
+    ],
+    body: (H) => `
+<h2>Mini-job notice periods under § 622 BGB</h2>
+<p>${H.src('bgb622')} makes no distinction by working hours. Up to two years of service, the basic notice applies to both sides. After that only the employer’s notice period grows. Your own notice stays at the basic period unless the contract says otherwise; it may never be longer than the employer’s.</p>
+${H.table(['Employed for', 'Employer’s notice'], (H.P.k622.staffel as number[][]).map(([j, m]) => [`${H.num(j)} years`, `${H.num(m)} month(s) to the end of a month`]), 'Longer notice when the employer dismisses', ['l', 'l'])}
+<h2>Mini-job protection against dismissal</h2>
+<p>Under ${H.src('kschg1')} and ${H.src('kschg23')}, the Protection against Dismissal Act applies when the employment has lasted more than six months and the business has more than ${H.num(H.P.kschg.schwelle_neu)} staff. The employer then needs a reason relating to you as a person, your conduct or the business. Dismissing someone simply because they are a mini-jobber is not allowed. If you want to challenge it, the ${H.num(H.P.frist.klage_wochen)}-week deadline applies; more on the page on the ${H.a('kuendigungsschutzklage', 'unfair dismissal claim')}.</p>
+<h2>Mini-job ceiling for ${H.num(2026)} and ${H.num(2027)}</h2>
+<p>Under ${H.src('sgb4_8')} a job counts as marginal if regular pay does not exceed the ceiling: ${H.eur(G(H)['2026'])} a month in ${H.num(2026)} and ${H.eur(G(H)['2027'])} from January ${H.num(2027)}. The ceiling does not matter for dismissal, but it does for your holiday and payslip; see ${H.a('urlaubsanspruch-minijob', 'holiday in a mini-job')}.</p>`,
+  },
+});

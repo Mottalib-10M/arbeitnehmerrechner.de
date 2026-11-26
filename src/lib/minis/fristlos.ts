@@ -1,0 +1,30 @@
+import { fristlos } from '../engine';
+import { P } from '../engine/params';
+import { T, J, D, datum, type L } from './_kit';
+import type { MiniSpec } from '../mini-types';
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Kam die fristlose Kündigung rechtzeitig?', 'Was the summary dismissal in time?'),
+  cta: '',
+  exemple: (v) => T(l, `Beispiel: Arbeitgeber erfuhr am ${datum(D(v.kenntnis), l)} vom Vorfall, Kündigung erhalten am ${datum(D(v.zugang), l)}`, `Example: employer learned of the incident on ${datum(D(v.kenntnis), l)}, notice received on ${datum(D(v.zugang), l)}`),
+  inputs: [
+    { id: 'kenntnis', label: T(l, 'Arbeitgeber erfuhr vom Kündigungsgrund am', 'Employer learned of the reason on'), def: J('2026-11-20'), date: true, help: T(l, 'Tag, an dem die Person, die kündigen darf, die Tatsachen kannte', 'Day the person entitled to dismiss knew the facts') },
+    { id: 'zugang', label: T(l, 'Kündigung erhalten am', 'Notice received on'), def: J('2026-12-01'), date: true },
+  ],
+  run: (v) => {
+    const f = fristlos(D(v.kenntnis), D(v.zugang));
+    return {
+      head: [T(l, 'Kündigung musste zugehen bis', 'Notice had to arrive by'), datum(f.ende, l, true)],
+      verdict: true,
+      alert: f.vorKenntnis ? T(l, 'Die Kündigung kam vor dem Tag, an dem der Arbeitgeber vom Grund erfuhr: Prüfen Sie die Daten.', 'The notice arrived before the employer learned of the reason: check the dates.')
+        : f.rechtzeitig ? T(l, `Innerhalb von ${P.frist.fristlos_wochen} Wochen zugegangen: Die Frist ist eingehalten. Ob ein wichtiger Grund vorliegt, entscheidet erst das Gericht.`, `Arrived within ${P.frist.fristlos_wochen} weeks: the deadline was met. Whether there is good cause is for the court to decide.`)
+        : T(l, `Mehr als ${P.frist.fristlos_wochen} Wochen nach Kenntnis zugegangen: Als fristlose Kündigung ist sie dann unwirksam, wenn das Datum stimmt.`, `Arrived more than ${P.frist.fristlos_wochen} weeks after the employer knew: as a summary dismissal it is then invalid, if the date is right.`),
+      rows: [
+        [T(l, 'Klage beim Arbeitsgericht bis', 'Claim at the labour court by'), datum(f.klage.ende, l)],
+        [T(l, 'Arbeitslosengeld', 'Unemployment benefit'), T(l, `Sperrzeit bis ${P.sperrzeit.arbeitsaufgabe_wochen} Wochen möglich`, `ban of up to ${P.sperrzeit.arbeitsaufgabe_wochen} weeks possible`)],
+      ],
+      note: f.wochenende ? T(l, 'Das Fristende fällt auf ein Wochenende oder einen Feiertag. Ob es sich auf den nächsten Werktag verschiebt, sagt der Gesetzestext nicht ausdrücklich; der Rechner nennt den früheren Tag.', 'The deadline falls on a weekend or public holiday. The statute does not say expressly whether it moves to the next working day; the calculator shows the earlier day.') : undefined,
+      details: T(l, 'Die zwei Wochen beginnen, wenn der Kündigungsberechtigte die maßgeblichen Tatsachen kennt, nicht schon beim Vorfall selbst. Entscheidend ist, wann die Kündigung zugeht, nicht wann sie geschrieben wurde. Auf Verlangen muss der Arbeitgeber den Grund unverzüglich schriftlich mitteilen.', 'The two weeks start when the person entitled to dismiss knows the relevant facts, not at the incident itself. What counts is when the notice arrives, not when it was written. On request, the employer must give the reason in writing without delay.'),
+      sources: T(l, '§§ 623, 626 BGB; § 4 KSchG; § 159 SGB III', '§§ 623, 626 BGB; § 4 KSchG; § 159 SGB III'),
+    };
+  },
+});

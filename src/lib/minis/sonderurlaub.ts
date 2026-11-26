@@ -1,0 +1,29 @@
+import { sonderurlaubTod, type Angehoeriger } from '../engine';
+import { T, num, type L } from './_kit';
+import type { MiniSpec } from '../mini-types';
+const WER: Angehoeriger[] = ['ehegatte', 'kind', 'elternteil', 'geschwister', 'grosseltern', 'schwiegereltern'];
+const LAB: Record<Angehoeriger, [string, string]> = { ehegatte: ['Ehepartner oder eingetragener Lebenspartner', 'Spouse or registered civil partner'], kind: ['Kind', 'Child'], elternteil: ['Mutter oder Vater', 'Mother or father'], geschwister: ['Bruder oder Schwester', 'Brother or sister'], grosseltern: ['Großmutter oder Großvater', 'Grandparent'], schwiegereltern: ['Schwiegermutter oder Schwiegervater', 'Parent-in-law'] };
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Freie Tage beim Tod eines Angehörigen', 'Paid days off when a relative dies'),
+  cta: '',
+  inputs: [
+    { id: 'regime', label: T(l, 'Was gilt für Ihr Arbeitsverhältnis?', 'What applies to your job?'), def: 0, choisir: T(l, 'Regelung wählen', 'Choose the rules'), options: [{ value: '1', label: T(l, 'Nur Gesetz und Vertrag', 'Statute and contract only') }, { value: '2', label: 'TVöD' }, { value: '3', label: 'TV-L' }] },
+    { id: 'wer', label: T(l, 'Wer ist gestorben?', 'Who has died?'), def: 0, choisir: T(l, 'Angehörigen wählen', 'Choose the relative'), options: WER.map((w, i) => ({ value: String(i + 1), label: LAB[w][l === 'en' ? 1 : 0] })) },
+  ],
+  run: (v) => {
+    const wer = WER[v.wer - 1], r = sonderurlaubTod(v.regime === 2 ? 'tvoed' : v.regime === 3 ? 'tvl' : 'gesetz', wer);
+    if (r.tage === null) return {
+      head: [T(l, 'Bezahlte freie Tage', 'Paid days off'), T(l, 'keine feste Zahl', 'no fixed number')],
+      rows: [[T(l, 'Grundlage', 'Basis'), T(l, 'kurze, unverschuldete Verhinderung', 'short absence through no fault of yours')]],
+      note: T(l, 'Das Gesetz sichert den Lohn nur für eine verhältnismäßig nicht erhebliche Zeit. Schauen Sie in Arbeitsvertrag und Tarifvertrag: Viele nennen feste Tage.', 'The statute only keeps your pay for a relatively short time. Check your contract and collective agreement: many set fixed days.'),
+      sources: T(l, '§ 616 BGB.', 's. 616 BGB.'),
+    };
+    return {
+      head: [T(l, 'Bezahlte freie Tage', 'Paid days off'), T(l, `${num(r.tage, l)} Arbeitstage`, `${num(r.tage, l)} working days`)],
+      alert: r.tage === 0 ? T(l, `Kein fester Anspruch; der Arbeitgeber kann in dringenden Fällen bis zu ${num(r.ermessen, l)} Tage gewähren.`, `No fixed right; in urgent cases the employer may grant up to ${num(r.ermessen, l)} days.`) : undefined,
+      rows: [[T(l, 'Weitere Tage nach Ermessen', 'Further days at discretion'), T(l, `bis zu ${num(r.ermessen, l)}`, `up to ${num(r.ermessen, l)}`)]],
+      note: T(l, 'Entgelt wird für diese Tage weitergezahlt. Mehr freie Zeit geht über Urlaub oder unbezahlte Freistellung.', 'Pay continues for these days. More time off comes from holiday or unpaid leave.'),
+      sources: v.regime === 2 ? T(l, '§ 29 Abs. 1 Buchst. b und Abs. 3 TVöD.', 's. 29(1)(b) and (3) TVöD.') : T(l, '§ 29 Abs. 1 Buchst. b und Abs. 3 TV-L.', 's. 29(1)(b) and (3) TV-L.'),
+    };
+  },
+});

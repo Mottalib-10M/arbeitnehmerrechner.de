@@ -1,0 +1,112 @@
+{
+  "_lisezmoi": "Thème famille/maladie/fristlos. Relu le 2026-11-26 sur gesetze-im-internet.de (BEEG §§ 15, 16, 18 ; EntgFG §§ 3, 4, 5 ; MuSchG §§ 3, 17 ; KSchG § 4 ; BGB § 626 ; SGB III § 159) et BAG 26.05.1999 5 AZR 476/98 (Leitsatz via HVBG-Info, parallèle 5 AZR 338/98). Partagés : P.basis.lfz_wochen, lfz_wartezeit_wochen, P.frist.klage_wochen, fristlos_wochen.",
+  "elternzeit": {
+    "antrag_wochen_bis3": 7,
+    "antrag_wochen_ab3": 13,
+    "schutz_wochen_bis3": 8,
+    "schutz_wochen_ab3": 14,
+    "grenze_jahre": 3,
+    "max_jahre": 8,
+    "uebertrag_monate": 24,
+    "abschnitte": 3,
+    "zeitraum_jahre": 2,
+    "teilzeit_stunden": 32,
+    "ablehnung_abschnitt_wochen": 8,
+    "ablehnung_teilzeit_wochen": 4
+  },
+  "lfz": {
+    "neu_monate": 6,
+    "rahmen_monate": 12
+  },
+  "krank": {
+    "attest_tage": 3
+  },
+  "mutterschutz": {
+    "vor_wochen": 6,
+    "nach_wochen": 8,
+    "nach_wochen_lang": 12,
+    "kuendigung_monate": 4,
+    "mitteilung_wochen": 2,
+    "fehlgeburt_ab_woche": 12
+  },
+  "sperrzeit": {
+    "arbeitsaufgabe_wochen": 12
+  },
+  "az": {
+    "lfz_wartezeit": "5 AZR 476/98"
+  },
+  "sources": {
+    "fa_beeg15": {
+      "url": "https://www.gesetze-im-internet.de/beeg/__15.html",
+      "label": {
+        "de": "§ 15 BEEG – Anspruch auf Elternzeit",
+        "en": "§ 15 BEEG – Right to parental leave"
+      },
+      "retrieved": "2026-11-26"
+    },
+    "fa_beeg16": {
+      "url": "https://www.gesetze-im-internet.de/beeg/__16.html",
+      "label": {
+        "de": "§ 16 BEEG – Inanspruchnahme der Elternzeit",
+        "en": "§ 16 BEEG – Taking parental leave"
+      },
+      "retrieved": "2026-11-26"
+    },
+    "fa_beeg18": {
+      "url": "https://www.gesetze-im-internet.de/beeg/__18.html",
+      "label": {
+        "de": "§ 18 BEEG – Kündigungsschutz",
+        "en": "§ 18 BEEG – Protection against dismissal"
+      },
+      "retrieved": "2026-11-26"
+    },
+    "fa_entgfg4": {
+      "url": "https://www.gesetze-im-internet.de/entgfg/__4.html",
+      "label": {
+        "de": "§ 4 EntgFG – Höhe des fortzuzahlenden Arbeitsentgelts",
+        "en": "§ 4 EntgFG – Amount of continued pay"
+      },
+      "retrieved": "2026-11-26"
+    },
+    "fa_entgfg5": {
+      "url": "https://www.gesetze-im-internet.de/entgfg/__5.html",
+      "label": {
+        "de": "§ 5 EntgFG – Anzeige- und Nachweispflichten",
+        "en": "§ 5 EntgFG – Duty to notify and certify"
+      },
+      "retrieved": "2026-11-26"
+    },
+    "fa_muschg3": {
+      "url": "https://www.gesetze-im-internet.de/muschg_2018/__3.html",
+      "label": {
+        "de": "§ 3 MuSchG – Schutzfristen vor und nach der Entbindung",
+        "en": "§ 3 MuSchG – Protection periods before and after birth"
+      },
+      "retrieved": "2026-11-26"
+    },
+    "fa_muschg17": {
+      "url": "https://www.gesetze-im-internet.de/muschg_2018/__17.html",
+      "label": {
+        "de": "§ 17 MuSchG – Kündigungsverbot",
+        "en": "§ 17 MuSchG – Ban on dismissal"
+      },
+      "retrieved": "2026-11-26"
+    },
+    "fa_bag476": {
+      "url": "https://www.dguv.de/uv-recht/1999/36_1999/36_1999_01.pdf",
+      "label": {
+        "de": "BAG, Urteil vom 26.05.1999 – 5 AZR 476/98 (Parallelsache 5 AZR 338/98, Leitsatz in HVBG-Info 36/1999)",
+        "en": "Federal Labour Court, judgment of 26 May 1999 – 5 AZR 476/98 (parallel case 5 AZR 338/98, headnote in HVBG-Info 36/1999)"
+      },
+      "retrieved": "2026-11-26"
+    },
+    "fa_entgfg7": {
+      "url": "https://www.gesetze-im-internet.de/entgfg/__7.html",
+      "label": {
+        "de": "§ 7 EntgFG – Leistungsverweigerungsrecht des Arbeitgebers",
+        "en": "§ 7 EntgFG – Employer’s right to withhold pay"
+      },
+      "retrieved": "2026-11-26"
+    }
+  }
+}

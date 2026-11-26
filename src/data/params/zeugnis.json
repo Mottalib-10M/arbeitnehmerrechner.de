@@ -1,0 +1,331 @@
+{
+  "_note": "Thème Zeugnis et Abmahnung. Lu le 2026-11-26 : § 109 GewO, § 83 BetrVG, § 314 BGB, § 35 TV-L (gesetze-bayern.de), BAG 18.11.2014 – 9 AZR 584/13 (échelle, charge de la preuve), BAG 11.12.2012 – 9 AZR 227/11 (pas de droit à la formule finale), BAG 19.07.2012 – 2 AZR 782/11 (Abmahnung : fonctions, retrait du dossier). Notes des formules : pratique de la « Zufriedenheitsskala » ; seules les notes 1 à 3 de la Leistung sont confirmées par le BAG.",
+  "sources": {
+    "zg_gewo109": {
+      "url": "https://www.gesetze-im-internet.de/gewo/__109.html",
+      "label": {
+        "de": "§ 109 GewO – Zeugnis",
+        "en": "s. 109 GewO – Job reference"
+      }
+    },
+    "zg_betrvg83": {
+      "url": "https://www.gesetze-im-internet.de/betrvg/__83.html",
+      "label": {
+        "de": "§ 83 BetrVG – Einsicht in die Personalakten",
+        "en": "s. 83 BetrVG – Access to personnel files"
+      }
+    },
+    "zg_bgb314": {
+      "url": "https://www.gesetze-im-internet.de/bgb/__314.html",
+      "label": {
+        "de": "§ 314 BGB – Kündigung von Dauerschuldverhältnissen aus wichtigem Grund",
+        "en": "s. 314 BGB – Terminating continuing obligations for good cause"
+      }
+    },
+    "zg_tvl35": {
+      "url": "https://www.gesetze-bayern.de/Content/Document/TV_L-35",
+      "label": {
+        "de": "§ 35 TV-L – Zeugnis (BAYERN.RECHT)",
+        "en": "s. 35 TV-L – Job reference (BAYERN.RECHT)"
+      }
+    },
+    "zg_bag_584_13": {
+      "url": "https://www.bundesarbeitsgericht.de/entscheidung/9-azr-584-13/",
+      "label": {
+        "de": "BAG, Urteil vom 18.11.2014 – 9 AZR 584/13 (Schlussnote, Darlegungslast)",
+        "en": "Federal Labour Court, 18 Nov 2014 – 9 AZR 584/13 (overall grade, burden of proof)"
+      }
+    },
+    "zg_bag_227_11": {
+      "url": "https://www.bundesarbeitsgericht.de/entscheidung/9-azr-227-11/",
+      "label": {
+        "de": "BAG, Urteil vom 11.12.2012 – 9 AZR 227/11 (Schlussformel)",
+        "en": "Federal Labour Court, 11 Dec 2012 – 9 AZR 227/11 (closing formula)"
+      }
+    },
+    "zg_bag_782_11": {
+      "url": "https://www.bundesarbeitsgericht.de/entscheidung/2-azr-782-11/",
+      "label": {
+        "de": "BAG, Urteil vom 19.07.2012 – 2 AZR 782/11 (Entfernung einer Abmahnung)",
+        "en": "Federal Labour Court, 19 Jul 2012 – 2 AZR 782/11 (removing a warning letter)"
+      }
+    }
+  },
+  "zeugnis": {
+    "noten": {
+      "de": [
+        "",
+        "sehr gut",
+        "gut",
+        "befriedigend",
+        "ausreichend",
+        "mangelhaft",
+        "ungenügend"
+      ],
+      "en": [
+        "",
+        "very good",
+        "good",
+        "satisfactory",
+        "adequate",
+        "poor",
+        "unsatisfactory"
+      ]
+    },
+    "bag_belegt_bis": 3,
+    "leistung": [
+      {
+        "note": 1,
+        "de": "stets zu unserer vollsten Zufriedenheit"
+      },
+      {
+        "note": 2,
+        "de": "stets zu unserer vollen Zufriedenheit"
+      },
+      {
+        "note": 3,
+        "de": "zu unserer vollen Zufriedenheit"
+      },
+      {
+        "note": 4,
+        "de": "zu unserer Zufriedenheit"
+      },
+      {
+        "note": 5,
+        "de": "insgesamt zu unserer Zufriedenheit"
+      },
+      {
+        "note": 6,
+        "de": "hat sich bemüht, die Aufgaben zu unserer Zufriedenheit zu erledigen"
+      }
+    ],
+    "verhalten": [
+      {
+        "note": 1,
+        "de": "war gegenüber Vorgesetzten, Kollegen und Kunden stets vorbildlich"
+      },
+      {
+        "note": 2,
+        "de": "war gegenüber Vorgesetzten, Kollegen und Kunden stets einwandfrei"
+      },
+      {
+        "note": 3,
+        "de": "war gegenüber Vorgesetzten, Kollegen und Kunden einwandfrei"
+      },
+      {
+        "note": 4,
+        "de": "gab keinen Anlass zu Beanstandungen"
+      },
+      {
+        "note": 5,
+        "de": "war insgesamt angemessen"
+      }
+    ],
+    "schluss": [
+      {
+        "stufe": 1,
+        "de": "Bedauern, Dank und gute Wünsche",
+        "en": "regret, thanks and good wishes"
+      },
+      {
+        "stufe": 2,
+        "de": "Dank und gute Wünsche",
+        "en": "thanks and good wishes"
+      },
+      {
+        "stufe": 3,
+        "de": "nur gute Wünsche",
+        "en": "good wishes only"
+      },
+      {
+        "stufe": 4,
+        "de": "keine Schlussformel",
+        "en": "no closing formula"
+      }
+    ],
+    "formulierungen": [
+      {
+        "id": 1,
+        "teil": "leistung",
+        "note": 1,
+        "de": "stets zu unserer vollsten Zufriedenheit",
+        "sinn_de": "Höchste Stufe der Zufriedenheitsskala; das BAG ordnet sie der Note sehr gut zu.",
+        "sinn_en": "Top step of the satisfaction scale; the Federal Labour Court equates it with very good."
+      },
+      {
+        "id": 2,
+        "teil": "leistung",
+        "note": 2,
+        "de": "stets zu unserer vollen Zufriedenheit",
+        "sinn_de": "Volle Zufriedenheit mit dem Zeitwort stets: nach dem BAG die Note gut.",
+        "sinn_en": "Full satisfaction with the word ‘always’: good, according to the Federal Labour Court."
+      },
+      {
+        "id": 3,
+        "teil": "leistung",
+        "note": 3,
+        "de": "zu unserer vollen Zufriedenheit",
+        "sinn_de": "Durchschnitt: das BAG ordnet sie befriedigend zu. Wer mehr will, muss bessere Leistungen darlegen.",
+        "sinn_en": "Average: the Federal Labour Court equates it with satisfactory. Anyone wanting more must show better performance."
+      },
+      {
+        "id": 4,
+        "teil": "leistung",
+        "note": 3,
+        "de": "stets zu unserer Zufriedenheit",
+        "sinn_de": "Ebenfalls befriedigend: das BAG stellt sie der vollen Zufriedenheit gleich.",
+        "sinn_en": "Also satisfactory: the Federal Labour Court treats it like full satisfaction."
+      },
+      {
+        "id": 5,
+        "teil": "leistung",
+        "note": 4,
+        "de": "zu unserer Zufriedenheit",
+        "sinn_de": "Ohne voll und ohne stets: in der Praxis ausreichend.",
+        "sinn_en": "Without ‘full’ or ‘always’: adequate in practice."
+      },
+      {
+        "id": 6,
+        "teil": "leistung",
+        "note": 5,
+        "de": "im Großen und Ganzen zu unserer Zufriedenheit",
+        "sinn_de": "Einschränkung im Großen und Ganzen: in der Praxis mangelhaft.",
+        "sinn_en": "The hedge ‘on the whole’: poor in practice."
+      },
+      {
+        "id": 7,
+        "teil": "leistung",
+        "note": 6,
+        "de": "hat sich bemüht",
+        "sinn_de": "Bemühen ohne Erfolg: in der Praxis die schlechteste Stufe.",
+        "sinn_en": "Effort without results: the lowest step in practice."
+      },
+      {
+        "id": 8,
+        "teil": "arbeitsweise",
+        "note": 1,
+        "de": "arbeitete stets äußerst sorgfältig, zuverlässig und selbstständig",
+        "sinn_de": "Arbeitsweise mit stets und äußerst: sehr gute Bewertung.",
+        "sinn_en": "Work style with ‘always’ and ‘extremely’: very good."
+      },
+      {
+        "id": 9,
+        "teil": "arbeitsweise",
+        "note": 3,
+        "de": "erledigte die ihr übertragenen Aufgaben ordnungsgemäß",
+        "sinn_de": "Nur Pflichterfüllung, kein Lob für Einsatz oder Qualität: in der Praxis höchstens durchschnittlich.",
+        "sinn_en": "Duties done, no praise for effort or quality: average at best in practice."
+      },
+      {
+        "id": 10,
+        "teil": "fachwissen",
+        "note": 1,
+        "de": "verfügt über ein umfassendes und fundiertes Fachwissen, das sie stets sicher einsetzte",
+        "sinn_de": "Umfassend, fundiert, stets sicher: sehr gute Fachkenntnis.",
+        "sinn_en": "Comprehensive, sound and always used confidently: very good expertise."
+      },
+      {
+        "id": 11,
+        "teil": "fachwissen",
+        "note": 4,
+        "de": "verfügt über das für ihre Aufgaben notwendige Fachwissen",
+        "sinn_de": "Nur das Notwendige: in der Praxis ausreichend.",
+        "sinn_en": "Only what is necessary: adequate in practice."
+      },
+      {
+        "id": 12,
+        "teil": "verhalten",
+        "note": 1,
+        "de": "Ihr Verhalten gegenüber Vorgesetzten, Kollegen und Kunden war stets vorbildlich",
+        "sinn_de": "Vorbildlich mit stets, Vorgesetzte zuerst genannt: sehr gutes Verhalten.",
+        "sinn_en": "Exemplary with ‘always’, superiors named first: very good conduct."
+      },
+      {
+        "id": 13,
+        "teil": "verhalten",
+        "note": 3,
+        "de": "Ihr Verhalten gegenüber Kollegen und Vorgesetzten war einwandfrei",
+        "sinn_de": "Ohne stets, und die Kollegen vor den Vorgesetzten: in der Praxis als Hinweis auf Reibung mit Vorgesetzten gelesen.",
+        "sinn_en": "No ‘always’, and colleagues before superiors: often read as a hint of friction with management."
+      },
+      {
+        "id": 14,
+        "teil": "verhalten",
+        "note": 4,
+        "de": "Ihr Verhalten gab keinen Anlass zu Beanstandungen",
+        "sinn_de": "Fehlen von Tadel statt Lob: in der Praxis ausreichend.",
+        "sinn_en": "Absence of blame instead of praise: adequate in practice."
+      },
+      {
+        "id": 15,
+        "teil": "verhalten",
+        "note": 0,
+        "de": "war wegen ihrer Geselligkeit beliebt",
+        "sinn_de": "Wird oft als versteckter Hinweis gedeutet. § 109 Abs. 2 GewO verbietet Formulierungen mit verdecktem Sinn: Sie können die Streichung verlangen.",
+        "sinn_en": "Often read as a hidden hint. Section 109(2) GewO bans wording with a concealed meaning: you can ask for it to be removed."
+      },
+      {
+        "id": 16,
+        "teil": "schluss",
+        "note": 0,
+        "de": "Wir bedauern ihr Ausscheiden sehr, danken ihr für die stets sehr gute Zusammenarbeit und wünschen ihr alles Gute",
+        "sinn_de": "Bedauern, Dank und Wünsche: stärkste Schlussformel. Einen Anspruch darauf gibt es nach dem BAG nicht.",
+        "sinn_en": "Regret, thanks and good wishes: the strongest closing. The Federal Labour Court gives no right to it."
+      },
+      {
+        "id": 17,
+        "teil": "schluss",
+        "note": 0,
+        "de": "Wir wünschen ihr für die Zukunft alles Gute",
+        "sinn_de": "Nur Wünsche, kein Dank: wirkt nach einer guten Note kühl.",
+        "sinn_en": "Good wishes without thanks: reads cool after a good grade."
+      },
+      {
+        "id": 18,
+        "teil": "schluss",
+        "note": 0,
+        "de": "verlässt uns auf eigenen Wunsch",
+        "sinn_de": "Neutral und für Bewerbungen hilfreich; fehlt der Hinweis bei einer Eigenkündigung, fragen Leser nach dem Grund.",
+        "sinn_en": "Neutral and useful for applications; if missing after a resignation, readers ask why you left."
+      }
+    ],
+    "pflicht": [
+      {
+        "id": "dauer",
+        "pflicht": true,
+        "de": "Name und Dauer der Beschäftigung (von, bis)",
+        "en": "Name and length of employment (from, to)"
+      },
+      {
+        "id": "art",
+        "pflicht": true,
+        "de": "Beschreibung der Tätigkeit (Art)",
+        "en": "Description of the job (type of work)"
+      },
+      {
+        "id": "leistung",
+        "pflicht": true,
+        "de": "Beurteilung der Leistung",
+        "en": "Assessment of performance"
+      },
+      {
+        "id": "verhalten",
+        "pflicht": true,
+        "de": "Beurteilung des Verhaltens",
+        "en": "Assessment of conduct"
+      },
+      {
+        "id": "unterschrift",
+        "pflicht": true,
+        "de": "Schriftlich und unterschrieben, oder elektronisch mit Ihrer Einwilligung",
+        "en": "In writing and signed, or electronic with your consent"
+      },
+      {
+        "id": "datum",
+        "pflicht": false,
+        "de": "Ausstellungsdatum und Briefkopf",
+        "en": "Date of issue and letterhead"
+      }
+    ]
+  }
+}

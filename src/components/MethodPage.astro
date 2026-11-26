@@ -11,8 +11,8 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const de = lang === 'de';
 const d = (iso: string) => displayDate(iso, de ? 'de-DE' : 'en-GB');
-const title = de ? 'Arbeitnehmerrechte berechnen: Methode und Quellen' : 'Employee rights calculators: method and sources';
-const description = de ? 'So rechnen unsere Werkzeuge: Fristen nach §§ 187, 188, 193 BGB und § 222 ZPO, Gebühren nach GKG und RVG, Urlaub nach BUrlG, mit allen Fundstellen und Grenzen.' : 'How our tools work: deadlines under the Civil Code and civil procedure rules, GKG and RVG fee tables, holiday under the BUrlG, with every source and every limit.';
+const title = de ? 'Arbeitnehmerrechte berechnen: unsere Methode und Quellen' : 'Employee rights calculators: our method and the sources';
+const description = de ? 'So rechnen unsere Werkzeuge: Fristen nach §§ 187, 188, 193 BGB und § 222 ZPO, Gebühren nach GKG und RVG, Urlaub nach BUrlG, mit allen Fundstellen und Grenzen.' : 'How our tools work: deadlines under the Civil Code and civil procedure rules, GKG and RVG fee tables, holiday under the BUrlG, with every source and limit.';
 const h1 = de ? 'Methode und Quellen' : 'Method and sources';
 const path = route('method', lang);
 const sources = Object.values(P.sources).sort((a, b) => a.label[lang].localeCompare(b.label[lang], lang));

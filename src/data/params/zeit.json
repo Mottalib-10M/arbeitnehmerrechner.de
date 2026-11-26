@@ -1,0 +1,243 @@
+{
+  "_note": "ArbZG §§ 3, 4, 5, 9, 11 ; BetrVG §§ 9, 38 ; EStG § 3b : textes lus sur gesetze-im-internet.de le 2026-11-26.",
+  "arbzg": {
+    "tag_max": 8,
+    "tag_ausnahme": 10,
+    "ausgleich_monate": 6,
+    "ausgleich_wochen": 24,
+    "werktage": 6,
+    "pause": [
+      [
+        6,
+        30
+      ],
+      [
+        9,
+        45
+      ]
+    ],
+    "pause_block_min": 15,
+    "am_stueck_max": 6,
+    "ruhe_std": 11,
+    "ruhe_kuerzung_std": 1,
+    "sonntage_frei": 15,
+    "ersatz_sonntag_wochen": 2,
+    "ersatz_feiertag_wochen": 8
+  },
+  "br": {
+    "mitglieder": [
+      [
+        5,
+        1
+      ],
+      [
+        21,
+        3
+      ],
+      [
+        51,
+        5
+      ],
+      [
+        101,
+        7
+      ],
+      [
+        201,
+        9
+      ],
+      [
+        401,
+        11
+      ],
+      [
+        701,
+        13
+      ],
+      [
+        1001,
+        15
+      ],
+      [
+        1501,
+        17
+      ],
+      [
+        2001,
+        19
+      ],
+      [
+        2501,
+        21
+      ],
+      [
+        3001,
+        23
+      ],
+      [
+        3501,
+        25
+      ],
+      [
+        4001,
+        27
+      ],
+      [
+        4501,
+        29
+      ],
+      [
+        5001,
+        31
+      ],
+      [
+        6001,
+        33
+      ],
+      [
+        7001,
+        35
+      ]
+    ],
+    "mitglieder_ab": 9000,
+    "mitglieder_block": 3000,
+    "mitglieder_plus": 2,
+    "frei": [
+      [
+        200,
+        1
+      ],
+      [
+        501,
+        2
+      ],
+      [
+        901,
+        3
+      ],
+      [
+        1501,
+        4
+      ],
+      [
+        2001,
+        5
+      ],
+      [
+        3001,
+        6
+      ],
+      [
+        4001,
+        7
+      ],
+      [
+        5001,
+        8
+      ],
+      [
+        6001,
+        9
+      ],
+      [
+        7001,
+        10
+      ],
+      [
+        8001,
+        11
+      ],
+      [
+        9001,
+        12
+      ]
+    ],
+    "frei_ab": 10000,
+    "frei_block": 2000,
+    "frei_plus": 1,
+    "beispiele": [
+      5,
+      25,
+      80,
+      150,
+      300,
+      600,
+      1200
+    ]
+  },
+  "zuschlag3b": {
+    "nacht": 0.25,
+    "nacht_0_4": 0.4,
+    "sonntag": 0.5,
+    "feiertag": 1.25,
+    "hochfest": 1.5,
+    "grundlohn_max": 50,
+    "nacht_von": 20,
+    "nacht_bis": 6
+  },
+  "sources": {
+    "ze_arbzg3": {
+      "label": {
+        "de": "§ 3 ArbZG – Werktägliche Arbeitszeit",
+        "en": "s. 3 ArbZG – Daily working time"
+      },
+      "url": "https://www.gesetze-im-internet.de/arbzg/__3.html"
+    },
+    "ze_arbzg4": {
+      "label": {
+        "de": "§ 4 ArbZG – Ruhepausen",
+        "en": "s. 4 ArbZG – Rest breaks"
+      },
+      "url": "https://www.gesetze-im-internet.de/arbzg/__4.html"
+    },
+    "ze_arbzg5": {
+      "label": {
+        "de": "§ 5 ArbZG – Ruhezeit",
+        "en": "s. 5 ArbZG – Rest period"
+      },
+      "url": "https://www.gesetze-im-internet.de/arbzg/__5.html"
+    },
+    "ze_arbzg9": {
+      "label": {
+        "de": "§ 9 ArbZG – Sonn- und Feiertagsruhe",
+        "en": "s. 9 ArbZG – Sunday and holiday rest"
+      },
+      "url": "https://www.gesetze-im-internet.de/arbzg/__9.html"
+    },
+    "ze_arbzg11": {
+      "label": {
+        "de": "§ 11 ArbZG – Ausgleich für Sonn- und Feiertagsbeschäftigung",
+        "en": "s. 11 ArbZG – Compensation for Sunday and holiday work"
+      },
+      "url": "https://www.gesetze-im-internet.de/arbzg/__11.html"
+    },
+    "ze_betrvg9": {
+      "label": {
+        "de": "§ 9 BetrVG – Zahl der Betriebsratsmitglieder",
+        "en": "s. 9 BetrVG – Size of the works council"
+      },
+      "url": "https://www.gesetze-im-internet.de/betrvg/__9.html"
+    },
+    "ze_betrvg38": {
+      "label": {
+        "de": "§ 38 BetrVG – Freistellungen",
+        "en": "s. 38 BetrVG – Release from work"
+      },
+      "url": "https://www.gesetze-im-internet.de/betrvg/__38.html"
+    },
+    "ze_estg3b": {
+      "label": {
+        "de": "§ 3b EStG – Steuerfreie Zuschläge für Sonntags-, Feiertags- oder Nachtarbeit",
+        "en": "s. 3b EStG – Tax-free premiums for Sunday, holiday or night work"
+      },
+      "url": "https://www.gesetze-im-internet.de/estg/__3b.html"
+    },
+    "ze_milog1": {
+      "url": "https://www.gesetze-im-internet.de/milog/__1.html",
+      "label": {
+        "de": "§ 1 MiLoG – Mindestlohn",
+        "en": "s. 1 MiLoG – Minimum wage"
+      }
+    }
+  }
+}

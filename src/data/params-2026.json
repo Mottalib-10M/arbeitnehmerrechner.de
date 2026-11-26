@@ -12,6 +12,7 @@
     "kschg7": { "url": "https://www.gesetze-im-internet.de/kschg/__7.html", "label": { "de": "§ 7 KSchG – Wirksamwerden der Kündigung", "en": "s. 7 KSchG – When the dismissal becomes effective" } },
     "kschg10": { "url": "https://www.gesetze-im-internet.de/kschg/__10.html", "label": { "de": "§ 10 KSchG – Höhe der Abfindung", "en": "s. 10 KSchG – Amount of the severance award" } },
     "kschg23": { "url": "https://www.gesetze-im-internet.de/kschg/__23.html", "label": { "de": "§ 23 KSchG – Geltungsbereich", "en": "s. 23 KSchG – Scope" } },
+    "bag2azr140": { "url": "https://www.bundesarbeitsgericht.de/entscheidung/2-azr-140-12/", "label": { "de": "BAG, Urteil vom 24.01.2013 – 2 AZR 140/12 (Leiharbeitnehmer und Betriebsgröße)", "en": "Federal Labour Court, 24 Jan 2013 – 2 AZR 140/12 (agency workers and firm size)" }, "published": "2013-01-24" },
     "bgb187": { "url": "https://www.gesetze-im-internet.de/bgb/__187.html", "label": { "de": "§ 187 BGB – Fristbeginn", "en": "s. 187 BGB – Start of a period" } },
     "bgb188": { "url": "https://www.gesetze-im-internet.de/bgb/__188.html", "label": { "de": "§ 188 BGB – Fristende", "en": "s. 188 BGB – End of a period" } },
     "bgb193": { "url": "https://www.gesetze-im-internet.de/bgb/__193.html", "label": { "de": "§ 193 BGB – Sonn- und Feiertag; Sonnabend", "en": "s. 193 BGB – Sundays, public holidays and Saturdays" } },
@@ -57,6 +58,7 @@
     "geringfuegig": { "2026": 603, "2027": 633 },
     "geringfuegig_faktor_stunden": 130
   },
+  "az": { "_note": "Aktenzeichen des décisions citées dans le texte.", "leiharbeit": "2 AZR 140/12" },
   "frist": {
     "klage_wochen": 3,
     "zulassung_wochen": 2,
