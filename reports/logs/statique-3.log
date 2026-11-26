@@ -1,0 +1,172 @@
+
+> arbeitnehmerrechner.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> arbeitnehmerrechner.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+22:49:04 [vite] Re-optimizing dependencies because lockfile has changed
+22:49:04 [types] Generated 504ms
+22:49:04 [build] output: "static"
+22:49:04 [build] mode: "static"
+22:49:04 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de/dist/
+22:49:04 [build] Collecting build info...
+22:49:04 [build] ✓ Completed in 710ms.
+22:49:05 [build] Building static entrypoints...
+22:49:13 [vite] ✓ built in 8.60s
+22:49:15 [vite] ✓ built in 2.29s
+22:49:15 [build] Rearranging server assets...
+
+ generating static routes 
+22:49:16   ├─ /404.html (+24ms) 
+22:49:16   ├─ /de/cookies/index.html (+5ms) 
+22:49:16   ├─ /de/datenschutz/index.html (+6ms) 
+22:49:16   ├─ /de/impressum/index.html (+6ms) 
+22:49:16   ├─ /de/kontakt/index.html (+6ms) 
+22:49:16   ├─ /de/methode/index.html (+6ms) 
+22:49:16   ├─ /de/redaktionsgrundsaetze/index.html (+4ms) 
+22:49:16   ├─ /de/ueber-uns/index.html (+5ms) 
+22:49:16   ├─ /de/widget/index.html (+6ms) 
+22:49:16   ├─ /de/kuendigungsschutzklage/index.html (+76ms) 
+22:49:16   ├─ /de/kuendigungsschutzgesetz/index.html (+20ms) 
+22:49:16   ├─ /de/abmahnung/index.html (+7ms) 
+22:49:16   ├─ /de/arbeitszeugnis/index.html (+10ms) 
+22:49:16   ├─ /de/arbeitszeugnis-formulierungen/index.html (+6ms) 
+22:49:16   ├─ /de/qualifiziertes-arbeitszeugnis/index.html (+5ms) 
+22:49:16   ├─ /de/zwischenzeugnis/index.html (+7ms) 
+22:49:16   ├─ /de/zeugnisgenerator/index.html (+12ms) 
+22:49:16   ├─ /de/kuendigungsfrist-probezeit/index.html (+8ms) 
+22:49:16   ├─ /de/minijob-kuendigung/index.html (+6ms) 
+22:49:16   ├─ /de/sonderurlaub-todesfall/index.html (+10ms) 
+22:49:16   ├─ /de/ueberstunden/index.html (+7ms) 
+22:49:16   ├─ /de/arbeitszeitgesetz/index.html (+6ms) 
+22:49:16   ├─ /de/bundesurlaubsgesetz/index.html (+5ms) 
+22:49:16   ├─ /de/urlaubsanspruch-minijob/index.html (+5ms) 
+22:49:16   ├─ /de/resturlaub/index.html (+5ms) 
+22:49:16   ├─ /de/urlaub-verfaellt/index.html (+5ms) 
+22:49:16   ├─ /de/bildungsurlaub/index.html (+6ms) 
+22:49:16   ├─ /de/elternzeit-beantragen/index.html (+6ms) 
+22:49:16   ├─ /de/lohnfortzahlung/index.html (+7ms) 
+22:49:16   ├─ /de/krankmeldung-arbeitgeber/index.html (+7ms) 
+22:49:16   ├─ /de/kuendigungsschutz-schwangerschaft/index.html (+7ms) 
+22:49:16   ├─ /de/fristlose-kuendigung/index.html (+8ms) 
+22:49:16   ├─ /de/betriebsrat/index.html (+4ms) 
+22:49:16   ├─ /de/index.html (+42ms) 
+22:49:16   ├─ /embed/claim-deadline-calculator/index.html (+5ms) 
+22:49:16   ├─ /embed/klagefrist-rechner/index.html (+4ms) 
+22:49:16   ├─ /en/about/index.html (+5ms) 
+22:49:16   ├─ /en/contact/index.html (+15ms) 
+22:49:16   ├─ /en/cookies/index.html (+3ms) 
+22:49:16   ├─ /en/editorial-policy/index.html (+3ms) 
+22:49:16   ├─ /en/legal-notice/index.html (+3ms) 
+22:49:16   ├─ /en/method/index.html (+3ms) 
+22:49:16   ├─ /en/privacy/index.html (+3ms) 
+22:49:16   ├─ /en/widget/index.html (+3ms) 
+22:49:16   ├─ /en/unfair-dismissal-claim/index.html (+5ms) 
+22:49:16   ├─ /en/protection-against-dismissal-act/index.html (+6ms) 
+22:49:16   ├─ /en/written-warning/index.html (+4ms) 
+22:49:16   ├─ /en/job-reference/index.html (+4ms) 
+22:49:16   ├─ /en/reference-wording/index.html (+3ms) 
+22:49:16   ├─ /en/qualified-reference/index.html (+4ms) 
+22:49:16   ├─ /en/interim-reference/index.html (+5ms) 
+22:49:16   ├─ /en/reference-generator/index.html (+4ms) 
+22:49:16   ├─ /en/notice-period-probation/index.html (+3ms) 
+22:49:16   ├─ /en/mini-job-dismissal/index.html (+3ms) 
+22:49:16   ├─ /en/bereavement-leave/index.html (+3ms) 
+22:49:16   ├─ /en/overtime-pay/index.html (+3ms) 
+22:49:16   ├─ /en/working-hours-act/index.html (+3ms) 
+22:49:16   ├─ /en/federal-holidays-act/index.html (+4ms) 
+22:49:16   ├─ /en/mini-job-holiday-entitlement/index.html (+4ms) 
+22:49:16   ├─ /en/payment-for-unused-holiday/index.html (+3ms) 
+22:49:16   ├─ /en/when-holiday-lapses/index.html (+4ms) 
+22:49:16   ├─ /en/educational-leave/index.html (+8ms) 
+22:49:16   ├─ /en/request-parental-leave/index.html (+5ms) 
+22:49:16   ├─ /en/sick-pay/index.html (+5ms) 
+22:49:16   ├─ /en/sick-note-employer/index.html (+5ms) 
+22:49:16   ├─ /en/pregnancy-dismissal-protection/index.html (+3ms) 
+22:49:16   ├─ /en/summary-dismissal/index.html (+6ms) 
+22:49:16   ├─ /en/works-council/index.html (+4ms) 
+22:49:16   ├─ /en/index.html (+8ms) 
+22:49:16   ├─ /index.html (+6ms) 
+22:49:16 ✓ Completed in 581ms.
+
+22:49:16 [build] ✓ Completed in 11.63s.
+22:49:16 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+22:49:16 [build] 70 page(s) built in 12.53s
+22:49:16 [build] Complete!
+typo-nbsp: 2 espace(s) rendue(s) insécable(s) dans 1 page(s)
+check-snippets : 54 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de
+
+
+ Test Files  13 passed (13)
+      Tests  193 passed (193)
+   Start at  22:49:25
+   Duration  1.44s (transform 4.59s, setup 0ms, import 6.79s, tests 979ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 54 pages indexables, 0 à corriger
+
+. : 54 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 69 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 73 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 72 source(s) (72 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /de/arbeitszeugnis/ : liste courte réglée d'avance (outil-zeugnisnote-schluss) dans « zeugnisnote » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/arbeitszeugnis/ : liste courte réglée d'avance (outil-zeugnisnote-verhalten) dans « zeugnisnote » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/krankmeldung-arbeitgeber/ : liste courte réglée d'avance (outil-krankmeldung-frueh) dans « krankmeldung » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/kuendigungsschutz-schwangerschaft/ : liste courte réglée d'avance (outil-mutterschutzKuendigung-lang) dans « mutterschutzKuendigung » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/lohnfortzahlung/ : liste courte réglée d'avance (outil-lohnfortzahlung-dieselbe) dans « lohnfortzahlung » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/urlaub-verfaellt/ : liste courte réglée d'avance (outil-verfall-jahr) dans « verfall » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/zeugnisgenerator/ : liste courte réglée d'avance (outil-zeugnisentwurf-grund) dans « zeugnisentwurf » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/zeugnisgenerator/ : liste courte réglée d'avance (outil-zeugnisentwurf-leistung) dans « zeugnisentwurf » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/zeugnisgenerator/ : liste courte réglée d'avance (outil-zeugnisentwurf-verhalten) dans « zeugnisentwurf » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/job-reference/ : liste courte réglée d'avance (outil-zeugnisnote-schluss) dans « zeugnisnote » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/job-reference/ : liste courte réglée d'avance (outil-zeugnisnote-verhalten) dans « zeugnisnote » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/pregnancy-dismissal-protection/ : liste courte réglée d'avance (outil-mutterschutzKuendigung-lang) dans « mutterschutzKuendigung » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/reference-generator/ : liste courte réglée d'avance (outil-zeugnisentwurf-grund) dans « zeugnisentwurf » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/reference-generator/ : liste courte réglée d'avance (outil-zeugnisentwurf-leistung) dans « zeugnisentwurf » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/reference-generator/ : liste courte réglée d'avance (outil-zeugnisentwurf-verhalten) dans « zeugnisentwurf » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/sick-note-employer/ : liste courte réglée d'avance (outil-krankmeldung-frueh) dans « krankmeldung » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/sick-pay/ : liste courte réglée d'avance (outil-lohnfortzahlung-dieselbe) dans « lohnfortzahlung » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/when-holiday-lapses/ : liste courte réglée d'avance (outil-verfall-jahr) dans « verfall » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 50 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 54 pages, 54 avec hreflang, 0 à corriger
+. : 27 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (71 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 69 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+Traceback (most recent call last):
+  File "/Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de/scripts/check-regles.py", line 95, in <module>
+    autres = accueils_portefeuille(moi)
+  File "/Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de/scripts/check-regles.py", line 57, in accueils_portefeuille
+    cache = json.load(open(CACHE)) if os.path.exists(CACHE) and time.time() - os.path.getmtime(CACHE) < 86400 else {}
+            ~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 3983041 (char 3983040)
