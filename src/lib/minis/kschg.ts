@@ -1,6 +1,6 @@
 import { effectif, kschgGilt, addMonths } from '../engine';
 import { P } from '../engine/params';
-import { BUILD_TODAY } from '../today';
+import { heute as jourCalcul } from '../today';
 import { T, num, EX, J, D, datum, type L, weiter } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
   ],
   run: (v) => {
     const k = P.kschg, eff = effectif(v.vollzeit, v.bis20, v.bis30);
-    const g = kschgGilt(eff, D(v.eintritt), BUILD_TODAY, v.alt);
+    const g = kschgGilt(eff, D(v.eintritt), jourCalcul(), v.alt);
     const wartezeitEnde = datum(addMonths(D(v.eintritt), k.wartezeit_monate), l);
     return {
       head: [T(l, 'Allgemeiner Kündigungsschutz', 'General protection against dismissal'), g.gilt ? T(l, 'Ja, er gilt', 'Yes, it applies') : T(l, 'Nein, noch nicht', 'No, not (yet)')],
@@ -29,7 +29,7 @@ export default (l: L): MiniSpec => ({
         [T(l, `Länger als ${num(k.wartezeit_monate, l)} Monate im Betrieb`, `More than ${num(k.wartezeit_monate, l)} months with the employer`), g.wartezeit ? T(l, 'ja', 'yes') : T(l, 'nein', 'no')],
       ],
       go: weiter(l, 'kuendigungsschutzklage', 'Kündigung erhalten? Letzten Tag für die Klage berechnen', 'Been dismissed? Work out your last day to sue'),
-      note: T(l, `Stand: ${datum(BUILD_TODAY, l)}. Der Sonderkündigungsschutz (Schwangerschaft, Elternzeit, Schwerbehinderung, Betriebsrat) gilt unabhängig davon.`, `As of ${datum(BUILD_TODAY, l)}. Special protection (pregnancy, parental leave, severe disability, works council) applies regardless.`),
+      note: T(l, `Stand: ${datum(jourCalcul(), l)}. Der Sonderkündigungsschutz (Schwangerschaft, Elternzeit, Schwerbehinderung, Betriebsrat) gilt unabhängig davon.`, `As of ${datum(jourCalcul(), l)}. Special protection (pregnancy, parental leave, severe disability, works council) applies regardless.`),
       sources: T(l, '§ 1 Abs. 1 und § 23 Abs. 1 KSchG.', 's. 1(1) and s. 23(1) KSchG.'),
     };
   },

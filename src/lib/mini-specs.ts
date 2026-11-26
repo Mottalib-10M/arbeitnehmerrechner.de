@@ -4,6 +4,7 @@
  * moteur du site (lib/engine), jamais un second calcul.
  */
 import type { MiniSpec } from './mini-types';
+import { heute } from './today';
 export type Lang = 'de' | 'en';
 type Factory = (l: Lang) => MiniSpec;
 const mods = import.meta.glob<{ default: Factory }>(['./minis/*.ts', '!./minis/_*.ts'], { eager: true });
@@ -15,5 +16,8 @@ export const KINDS = () => Object.keys(MINIS);
 export function getSpec(kind: string, lang: string): MiniSpec {
   const f = MINIS[kind];
   if (!f) throw new Error(`Mini-simulateur inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);
-  return f(lang === 'en' ? 'en' : 'de');
+  // Même objet d'un rendu à l'autre (l'effet `[spec]` de mini-etat repartait à chaque rendu) ; nouveau quand le jour change.
+  const l = lang === 'en' ? 'en' : 'de', cle = `${kind}|${l}|${heute()}`;
+  return (CACHE[cle] ??= f(l));
 }
+const CACHE: Record<string, MiniSpec> = {};

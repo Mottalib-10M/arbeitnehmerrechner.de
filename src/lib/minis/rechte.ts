@@ -1,6 +1,6 @@
 import { kschgGilt, arbeitgeberMonate, moisPleins } from '../engine';
 import { P } from '../engine/params';
-import { BUILD_TODAY } from '../today';
+import { heute as jourCalcul } from '../today';
 import { T, num, EX, J, D, datum, type L, weiter } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
@@ -13,7 +13,7 @@ export default (l: L): MiniSpec => ({
     { id: 'tageWoche', label: T(l, 'Arbeitstage pro Woche', 'Working days per week'), def: EX.tageWoche, max: 6, decimals: 1 },
   ],
   run: (v) => {
-    const b = P.basis, heute = BUILD_TODAY, ein = D(v.eintritt);
+    const b = P.basis, heute = jourCalcul(), ein = D(v.eintritt);
     const k = kschgGilt(v.beschaeftigte, ein, heute);
     const monate = moisPleins(ein, heute), jahre = Math.floor(monate / 12);
     const urlaub = Math.ceil((b.urlaub_werktage * Math.min(v.tageWoche, b.werktage_woche)) / b.werktage_woche - 1e-9);

@@ -14,7 +14,9 @@
  * choice » ailleurs, repli des réglages qui a l'air d'un bouton).
  */
 import { type ChangeEvent, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import { getSpec } from '../../lib/mini-specs';
+import { jourDuLecteur } from '../../lib/today';
 import { avecValeur, champsExemple, deuxPoints, exempleSuppose, libellesTrame, mentionExemple, resultatExemple } from '../../lib/libelles-trame';
 import { localeDe, nombreBrut, parseLocaleNumber } from '../../lib/format';
 import { enBoutons, optionsDe, useMiniEtat } from '../../lib/mini-etat';
@@ -59,6 +61,9 @@ const Chevron = () => <svg className="h-4 w-4 shrink-0 transition-transform grou
 const valeurEnMots = (x: string) => x.length > 12 && /\p{L}{3}/u.test(x);
 
 export default function MiniSimAutonome({ kind, lang = 'en', href, locale: localeDonnee, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
+  // Site : après le premier rendu, les outils qui dépendent d'aujourd'hui (KSchG, Rechte) comptent au jour du lecteur.
+  const [, redessiner] = useState(0);
+  useEffect(() => { if (jourDuLecteur()) redessiner(1); }, []);
   const spec = getSpec(kind, lang);
   const locale = localeDonnee ?? localeDe(lang);
   const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });

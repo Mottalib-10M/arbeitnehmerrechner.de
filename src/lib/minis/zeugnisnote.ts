@@ -8,8 +8,8 @@ export default (l: L): MiniSpec => {
     cta: '',
     exemple: T(l, 'Beispiel: „stets zu unserer vollen Zufriedenheit“, Verhalten „stets einwandfrei“, Dank und gute Wünsche', 'Example: “stets zu unserer vollen Zufriedenheit”, conduct “stets einwandfrei”, thanks and good wishes'),
     inputs: [
-      { id: 'leistung', label: T(l, 'Satz zur Leistung (… erledigte die Aufgaben …)', 'Sentence on performance (… erledigte die Aufgaben …)'), def: 2, options: z.leistung.map((f) => ({ value: String(f.note), label: `„${f.de}“` })) },
-      { id: 'verhalten', label: T(l, 'Satz zum Verhalten (Ihr/Sein Verhalten …)', 'Sentence on conduct (Ihr/Sein Verhalten …)'), def: 2, options: z.verhalten.map((f) => ({ value: String(f.note), label: `„… ${f.de}“` })) },
+      { id: 'leistung', label: T(l, 'Satz zur Leistung (… erledigte die Aufgaben …)', 'Sentence on performance (… erledigte die Aufgaben …)'), def: 2, options: z.leistung.map((f) => ({ value: String(f.note), label: `„${f.de.replace(/, die Aufgaben .*$/, ' …')}“` })) },
+      { id: 'verhalten', label: T(l, 'Satz zum Verhalten (Ihr/Sein Verhalten …)', 'Sentence on conduct (Ihr/Sein Verhalten …)'), def: 2, options: z.verhalten.map((f) => ({ value: String(f.note), label: `„… ${f.de.replace('war gegenüber Vorgesetzten, Kollegen und Kunden ', '')}“` })) },
       { id: 'schluss', label: T(l, 'Letzter Satz', 'Closing sentence'), def: 2, options: z.schluss.map((s) => ({ value: String(s.stufe), label: s[l] })) },
     ],
     run: (v) => {

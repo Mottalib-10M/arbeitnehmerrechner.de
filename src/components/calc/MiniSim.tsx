@@ -43,7 +43,9 @@ import { localeDe } from '../../lib/format';
 import NumberField from '../ui/NumberField';
 import DateField from '../ui/DateField';
 import SelectField from '../ui/SelectField';
+import { useEffect, useState } from 'react';
 import { getSpec } from '../../lib/mini-specs';
+import { jourDuLecteur } from '../../lib/today';
 import MentionExemple from './MentionExemple';
 import { avecValeur, champsExemple, deuxPoints, exempleSuppose, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
 import { formatNumber } from '../../lib/format';
@@ -60,6 +62,9 @@ interface Props { kind: string; lang?: string; href?: string; cta?: string; titl
 export const valeurEnMots = (x: string) => x.length > 12 && /\p{L}{3}/u.test(x);
 
 export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
+  // Site : après le premier rendu, les outils qui dépendent d'aujourd'hui (KSchG, Rechte) comptent au jour du lecteur.
+  const [, redessiner] = useState(0);
+  useEffect(() => { if (jourDuLecteur()) redessiner(1); }, []);
   const spec = getSpec(kind, lang);
   const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
