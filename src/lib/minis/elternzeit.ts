@@ -1,4 +1,5 @@
 import { elternzeit } from '../engine';
+import { istWerktagMoFr } from '../engine/dates';
 import { P } from '../engine/params';
 import { T, J, D, datum, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
@@ -15,7 +16,7 @@ export default (l: L): MiniSpec => ({
     if (!e.moeglich) return { head: [T(l, 'Elternzeit zu diesem Datum', 'Leave on this date'), T(l, 'nicht möglich', 'not possible')], rows: [[T(l, 'Elternzeit möglich bis', 'Leave possible until'), datum(e.bis8, l)]], alert: T(l, 'Elternzeit beginnt frühestens mit der Geburt und endet spätestens am Tag vor dem achten Geburtstag.', 'Parental leave starts at birth at the earliest and ends the day before the eighth birthday at the latest.'), sources: T(l, '§ 15 Abs. 2 BEEG', '§ 15(2) BEEG') };
     return {
       head: [T(l, 'Antrag muss beim Arbeitgeber sein bis', 'Request must reach your employer by'), datum(e.antragBis, l, true)],
-      alert: e.spaet ? T(l, `Beginn nach dem dritten Geburtstag: ${e.wochen} Wochen Vorlauf, und der Arbeitgeber kann einen dritten Abschnitt in dieser Zeit aus dringenden betrieblichen Gründen ablehnen.`, `Start after the third birthday: ${e.wochen} weeks’ notice, and the employer may refuse a third block in this period for urgent operational reasons.`) : undefined,
+      alert: !istWerktagMoFr(e.antragBis) ? T(l, 'Dieser Tag ist kein Arbeitstag. Geben Sie den Antrag spätestens am letzten Arbeitstag davor ab, damit er sicher rechtzeitig ankommt.', 'That day is not a working day. Hand in the request on the last working day before it at the latest, so that it arrives in time.') : e.spaet ? T(l, `Beginn nach dem dritten Geburtstag: ${e.wochen} Wochen Vorlauf, und der Arbeitgeber kann einen dritten Abschnitt in dieser Zeit aus dringenden betrieblichen Gründen ablehnen.`, `Start after the third birthday: ${e.wochen} weeks’ notice, and the employer may refuse a third block in this period for urgent operational reasons.`) : undefined,
       rows: [
         [T(l, 'Vorlauf', 'Notice period'), T(l, `${e.wochen} Wochen`, `${e.wochen} weeks`)],
         [T(l, 'Kündigungsschutz frühestens ab', 'Protection against dismissal from'), datum(e.schutzAb, l)],

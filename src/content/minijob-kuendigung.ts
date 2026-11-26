@@ -7,7 +7,7 @@ const G = (H: Helpers) => H.P.lohn.geringfuegig;
 export default defineGuide({
   id: 'minijob-kuendigung', group: 'kuendigung', order: 10, tool: 'mini', mini: 'minijobKuendigung',
   related: ['urlaubsanspruch-minijob', 'kuendigungsfrist-probezeit', 'kuendigungsschutzgesetz', 'kuendigungsschutzklage'],
-  sources: ['bgb622', 'bgb623', 'kschg1', 'kschg23', 'sgb4_8'],
+  sources: ['bgb622', 'bgb623', 'kschg1', 'kschg23', 'sgb4_8', 'minijob2027'],
   de: {
     slug: 'minijob-kuendigung', nav: 'Kündigung im Minijob', card: 'Kündigungsfrist und Kündigungsschutz im Minijob, mit Minijob-Grenze 2026 und 2027.',
     title: 'Minijob Kündigung 2026: Frist und Kündigungsschutz rechnen',

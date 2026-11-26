@@ -13,7 +13,7 @@
 
 ## Contrôles (dernier passage)
 - `npm run build` : 0 erreur, check-snippets conforme (titres 50-60, descriptions 150-160).
-- `npx vitest run` : 11 fichiers, 181 tests verts.
+- `npx vitest run` : 11 fichiers, 182 tests verts.
 - `npm run check:statique` : voir le journal `arbeitnehmerrechner.de-check-statique-2026-11-26.log` (résultat final en bas de ce fichier).
 - `check-icones-drapeau.py` : ÉCART attendu, voir « Défauts de factory ».
 
@@ -22,29 +22,28 @@
 - BGB §§ 187, 188, 193, 616, 622, 623, 626 ; ZPO § 222.
 - GKG § 34 + KV 8210, RVG § 13 + VV (tables 2025, exemples de la loi retrouvés) ; ArbGG § 12a.
 - BUrlG §§ 3, 4, 5, 6, 7, 11 ; BAG communiqué 47/22 (9 AZR 245/19, Verfall).
-- TV-L § 29 (gesetze-bayern.de) ; TVöD § 29 Abs. 1 b (extrait, version 1.4.2014).
+- TV-L §§ 29, 35 (gesetze-bayern.de, texte en vigueur au 1.7.2026) ; TVöD §§ 29, 35 (Lesefassung du BMI, Änderungstarifvertrag Nr. 22 du 6.4.2025).
 - Bildungsurlaub : synthèse LSJV Rheinland-Pfalz (Stand Oktober 2025) pour 14 Länder ; SächsQZG (Sachsen, 3 jours dès 2027) ; Sachsen-Anhalt : loi de 1998 (projet de 2025 non voté, non compté).
 - ArbZG §§ 3, 4, 5, 9, 11 ; BetrVG §§ 1, 9, 38 ; EStG § 3b ; MiLoG § 1 ; MiLoV5 (13,90 € / 14,60 €) ; SGB IV § 8 (603 € / 633 €) ; SGB III §§ 38, 159.
 - Fork « zeugnis » : GewO § 109, BetrVG § 83, BGB § 314, TV-L § 35 ; BAG 9 AZR 584/13, 9 AZR 227/11, 2 AZR 782/11.
 - Fork « familie » : BEEG §§ 15, 16, 18 ; EntgFG §§ 3, 4, 5, 7 ; MuSchG §§ 3, 17 ; KSchG § 4 ; BGB § 626 ; SGB III § 159.
 
-## À relire (lu en extrait seulement, ou non vérifié — rien n'est affirmé au-delà)
-- TVöD § 29 : lu en extrait (version 2014) ; TVöD § 35 non lu (seul le TV-L est cité pour le Zwischenzeugnis).
-- Bekanntmachung BMAS de la Geringfügigkeitsgrenze 2027 : valeur calculée par la formule § 8 Abs. 1a SGB IV (633 €), Bekanntmachung non lue.
-- KSchG §§ 5 et 7, SUrlV (fonctionnaires) : non relus en texte intégral, rien de chiffré n'en dépend.
-- BAG 5 AZR 476/98 (Lohnfortzahlung pendant la Wartezeit) : Leitsatz seul.
-- Report § 193 BGB sur les délais § 626 Abs. 2 BGB et § 17 MuSchG : non tranché, l'outil donne le jour le plus tôt (prudent).
-- BEEG § 15 Abs. 3 (deux parents en même temps) non relu ; Krankengeld (SGB V) non lu.
-- Échelle des notes d'Arbeitszeugnis au-delà de ce que fixe le BAG : présentée comme « pratique ».
-- Accueil : phrase « les minimums légaux ne peuvent pas être réduits par contrat » (BUrlG § 13, EntgFG § 12, MiLoG § 3 non relus).
+## À relire par un humain (après la relecture du 2026-11-26, détail plus bas)
+- Bekanntmachung BMAS au Bundesanzeiger de la Geringfügigkeitsgrenze 2027 : non lue (la note de bas de § 8 SGB IV sur gesetze-im-internet.de s'arrête à 2025). Les 633 € sont confirmés par la Minijob-Zentrale, pas par le texte publié.
+- BAG 5 AZR 476/98 : seuls les deux Leitsätze sont lus (HVBG-Info 36/1999 sur dguv.de, affaire parallèle 5 AZR 338/98) ; l'arrêt n'est pas sur bundesarbeitsgericht.de (404). Ce que le site affirme ne dépasse pas ces Leitsätze.
+- § 193 BGB appliqué aux délais de § 626 Abs. 2 BGB et de § 17 MuSchG : aucune décision lue. L'outil garde le jour le plus tôt et, pour la fristlose Kündigung, signale un « Grenzfall » au lieu de « zu spät » quand la lettre arrive le jour ouvré suivant.
+- Échelle des notes d'Arbeitszeugnis en dessous de « befriedigend » et formules de Verhalten : pratique, présentée comme telle (le BAG ne fixe que les trois premiers degrés de la Leistung).
+- SUrlV (fonctionnaires) : non lue, rien de chiffré n'en dépend.
 - Jours fériés : seuls les fériés communs à tous les Länder sont comptés (prudent).
+- Nombres écrits en lettres dans quelques phrases (« zwei Wochen », « sechs Wochen », « drei Tagen ») : cohérents avec les paramètres, mais pas tirés d'eux.
+- Dates « Stand: 2026-11-26 » au format ISO sur les pages de service (variable LAST_UPDATED du gabarit).
 
 ## Reste à faire avant la mise en ligne (éditeur)
 - Achat du domaine (lot de 15), déploiement, DNS, GA4/Clarity, identité légale dans site-config.ts.
 - Passer la ligne `arbeitnehmerrechner.de de AR` de `_trame/icones-drapeau.txt` à `propre` (icône dessinée, copiée dans `_trame/icones-propres/arbeitnehmerrechner.de.svg`).
 - SERP à refaire dans Chrome géolocalisé ; volume page par page au Keyword Planner.
 - check:navigateur, testeurs naïfs (exclus de ce lot par le brief rapide).
-- Relire les points « à relire » ci-dessus.
+- Relire les points « à relire par un humain » ci-dessus.
 
 ## Défauts de factory
 1. `_trame/_template/src/components/calc/MiniSim.tsx` : pas de champ date ; ajouté au site (`MiniInput.date`, `components/ui/DateField.tsx`). Cause : la trame ne connaît que des nombres et des choix.
@@ -54,5 +53,56 @@
 5. `scripts/check-regles.py` (trame) : l'accueil sorti du gabarit ressemblait à 77 % à nordicdebtcalc.com ; corrigé en variant la structure (h3, listes), à 55 %.
 6. Limite d'agents simultanés atteinte (« Concurrent subagent limit reached ») : 3 lots sur 5 faits à la main.
 
-## Résultat final de check:statique (2026-11-26)
-`npm run check:statique` : sortie 0. check-code 0 défaut ; vitest 181/181 ; typo-nbsp 0 ; check-seo 54 pages, 0 à corriger ; check-unique 69 pages, 0 à corriger, 0 FAQ recyclée ; check-sources 67 sources, 0 morte ; hreflang 54/54 ; check-portefeuille 0 ; check-cookies 0 ; check-droits 0 ; check-regles 0 KO ; check-motcle 0/50.
+## Relecture avant les tests (2026-11-26, BRIEF-RELECTURE.md)
+
+Sources ouvertes le 2026-11-26 (texte lu, pas un résumé ; `curl` direct quand le résumé de WebFetch ne citait pas mot pour mot).
+
+### Confirmé (12)
+1. **TVöD § 29 Abs. 1 Buchst. b et Abs. 3**, version en vigueur : Lesefassung du BMI, « zuletzt geändert durch Änderungstarifvertrag Nr. 22 vom 6. April 2025 », p. 49-51. URL : https://www.bmi.bund.de/SharedDocs/downloads/DE/veroeffentlichungen/themen/oeffentlicher-dienst/tarifvertraege/tvoed.pdf?__blob=publicationFile . Lu : « Tod der Ehegattin/des Ehegatten, der Lebenspartnerin/des Lebenspartners im Sinne des Lebenspartnerschaftsgesetzes oder der/des in ehe- oder lebenspartnerschaftsähnlicher Gemeinschaft lebenden Lebensgefährtin/Lebensgefährten, eines Kindes oder Elternteils zwei Arbeitstage » ; Abs. 3 : « bis zu drei Arbeitstagen ».
+2. **TVöD § 35** (même PDF, p. 60) : Abs. 2 « Aus triftigen Gründen können Beschäftigte auch während des Arbeitsverhältnisses ein Zeugnis verlangen (Zwischenzeugnis) », Abs. 4 « unverzüglich auszustellen ». Identique au TV-L § 35 (https://www.gesetze-bayern.de/Content/Document/TV_L-35, « Text gilt ab: 01.07.2026 »).
+3. **TV-L § 29** (https://www.gesetze-bayern.de/Content/Document/TV_L-29) : deux jours pour conjoint, partenaire enregistré, enfant, parent ; pas de Lebensgefährte.
+4. **Geringfügigkeitsgrenze 2027 = 633 €** : Minijob-Zentrale, article du 7.10.2026, https://magazin.minijob-zentrale.de/minijob-grenze-2027/ : « Die Verdienstgrenze im Minijob wird 2027 bei 633 Euro monatlich liegen » ; « 14,60 Euro × 130 / 3 = 632,67 Euro (aufgerundet auf volle Euro: 633 Euro) ». 603 € pour 2026 : https://www.bmas.de/DE/Soziales/Sozialversicherung/Geringfuegige-Beschaeftigung/geringfuegige-beschaeftigung.html (« 603 Euro nicht übersteigt »). Formule : § 8 Abs. 1a SGB IV relu.
+5. **BAG 26.05.1999, 5 AZR 476/98** : Leitsätze de l'affaire parallèle 5 AZR 338/98, https://www.dguv.de/uv-recht/1999/36_1999/36_1999_01.pdf : « so entsteht der Anspruch auf Entgeltfortzahlung nach § 3 Abs 1 EFZG für die Dauer von sechs Wochen. In die Wartezeit fallende Krankheitstage sind nicht anzurechnen » ; Leitsatz 2 (licenciement à l'occasion de la maladie, § 8 Abs. 1 EFZG, relu sur gesetze-im-internet.de).
+6. **BEEG § 15 Abs. 3** : « Die Elternzeit kann, auch anteilig, von jedem Elternteil allein oder von beiden Elternteilen gemeinsam genommen werden » (https://www.gesetze-im-internet.de/beeg/__15.html). §§ 16 et 18 relus en entier : Textform, 7 et 13 semaines, deux ans, trois Abschnitte, refus du troisième dans les 8 semaines, protection au plus tôt 8 et 14 semaines avant.
+7. **SGB V §§ 44, 46, 48, 49** (Krankengeld) : https://www.gesetze-im-internet.de/sgb_5/__44.html et suivants. Le site ne chiffre rien du Krankengeld (ni 70 %, ni 78 semaines).
+8. **BUrlG § 13 Abs. 1** (« nicht zuungunsten des Arbeitnehmers abgewichen werden »), **EntgFG § 12** (« Abgesehen von § 4 Abs. 4 … nicht zuungunsten »), **MiLoG § 3** (« insoweit unwirksam ») : URL ajoutées aux sources de l'accueil.
+9. **KSchG §§ 5 et 7** : deux semaines après la fin de l'empêchement, six mois au plus ; « gilt die Kündigung als von Anfang an rechtswirksam ».
+10. **EntgFG §§ 5, 7, 8 ; MuSchG § 17** relus en entier : conformes aux pages Krankmeldung, Lohnfortzahlung et Schwangerschaft.
+11. **BAG 9 AZR 584/13, 9 AZR 227/11, 2 AZR 782/11** (bundesarbeitsgericht.de, via WebFetch ; `curl` reçoit 429) : échelle « befriedigend / gut / sehr gut », charge de la preuve, pas de droit à la formule finale, pas de délai fixe pour retirer une Abmahnung.
+12. Pages écrites par des sous-agents (5 pages Zeugnis, Abmahnung, Lohnfortzahlung, Krankmeldung, Elternzeit, Schwangerschaft, fristlose Kündigung) relues ligne à ligne contre les paramètres : aucun chiffre hors paramètres, sauf des nombres en lettres (voir « à relire »).
+
+### Corrigé (9)
+1. **Sonderurlaub, TVöD** : la page disait la liste « conjoint, enfant, parent » close pour TVöD et TV-L. Le TVöD en vigueur ajoute la Lebensgefährtin ou le Lebensgefährte : moteur (`tarif_tod_angehoerige_tvoed`), option de l'outil, tableau et texte, DE et EN ; test ajouté.
+2. **Zwischenzeugnis** : § 35 TVöD cité (lu), outil et FAQ disent « TV-L und TVöD ».
+3. **Fristlose Kündigung** : une lettre arrivée le jour ouvré qui suit une fin de délai tombée un week-end était dite « unwirksam ». C'est défavorable au salarié et non tranché ici : l'outil dit maintenant « Grenzfall » (moteur `grenzfall`, test ajouté).
+4. **Lohnfortzahlung** : « zahlt die Krankenkasse » pendant la Wartezeit → « gesetzlich Versicherte mit Anspruch auf Krankengeld » (§ 44 SGB V : tout le monde n'y a pas droit) ; source ajoutée.
+5. **Abmahnung** : « Hinweis- und Warnfunktion » → les mots du BAG (rügen et dokumentieren, warnen).
+6. **Accueil, FAQ** : « vertraglich nicht unterschritten » précisé (Arbeitsvertrag ; Tarifverträge en limites étroites pour Urlaub et Lohnfortzahlung).
+7. **Über uns** : « sechzehn Landesgesetze zum Bildungsurlaub » était faux (la Bavière n'en a pas) → sans nombre.
+8. **Redaktionsgrundsätze** : liste des lois complétée (MuSchG, BEEG, MiLoG, SGB V).
+9. **Sources** : `minijob2027`, `burlg13`, `entgfg12`, `milog3`, `sgb5_44` ajoutées.
+
+### Retiré (2)
+1. Lien vers le PDF du BMI : le serveur répond 400 à tout client sans cookies (redirection « cookie-check »), `check-sources` le compte comme mort. Le lien cliquable reste l'extrait de 2014 (kirchenrecht-evlka.de), et le texte nomme en clair la Lesefassung du ministère et sa date. À remplacer par un lien officiel qui répond aux robots, si l'éditeur en connaît un.
+2. Affirmation « Minijobber und privat Versicherte » sans Krankengeld : écrite pendant la relecture puis retirée, § 7 SGB V non lu.
+
+### Lecture du HTML (accueil + 6 pages DE, accueil + 5 pages EN, 3 pages de service)
+Corrigé :
+- Lohnfortzahlung : aucun résultat tant qu'on n'avait pas répondu à « dieselbe Krankheit? » ; « Nein » par défaut, le résultat de l'exemple s'affiche tout de suite.
+- Fristlose Kündigung et Schwangerschaft : la date du résultat était cachée (« Geben Sie Ihre eigenen Angaben ein ») alors que l'alerte en dessous donnait déjà le verdict ; la date s'affiche (ce n'est pas un verdict).
+- Étape suivante sous le résultat : 10 outils ont un lien propre (`out.go`, chemins vérifiés par un test) : accueil et Kündigungsschutzgesetz → Klagefrist ; Klagefrist → Kündigungsschutzgesetz ; fristlos et Schwangerschaft → Klage ; Lohnfortzahlung ↔ Krankmeldung ; Zeugnis → Formulierungen ou Zeugnisgenerator. L'accueil n'en avait aucune.
+- Elternzeit : quand le dernier jour tombe un samedi, dimanche ou jour férié (c'est le cas de l'exemple), une alerte dit de déposer la demande le dernier jour ouvré avant.
+- Libellés : « ohne Azubis » → « ohne Auszubildende » ; « gewichtet » → « Teilzeit anteilig » ; « Wartezeit erfüllt » → « Länger als 6 Monate im Betrieb » ; « Gesamtnote nach der Zufriedenheitsskala » → « Gesamtnote Ihres Zeugnisses » ; « Urlaubsabgeltung, brutto » → « Auszahlung für Ihren Resturlaub, brutto » ; boutons « TVöD (Bund, Kommunen) », « TV-L (Länder) », « Kein Tarifvertrag » ; question du Zwischenzeugnis en clair.
+Rien trouvé d'un autre site (nom, pays, monnaie, mentions légales) : les pages de service sont propres au sujet.
+
+### Plan de test
+`reports/PLAN-TEST.md` : port 6412, `--langue=de-DE`, `--site=arbeitnehmerrechner.de`, gestes, un cas par persona avec les résultats attendus calculés par le moteur.
+
+### Défauts de factory nouveaux
+7. `scripts/check-sources.mjs` (l. 113-131) : un mur de cookies (bmi.bund.de : 302 vers `/cookie-check-…`, puis 400 sans cookie) est compté « mort » alors que la page s'ouvre dans tout navigateur. Cause : ni `fetch` ni le repli `curl` ne gardent les cookies entre les redirections. Effet : aucun site ne peut lier le ministère de l'Intérieur allemand.
+8. `_template` pages de service : « Stand: {LAST_UPDATED} » sort la date au format ISO (« 2026-11-26 ») dans un texte allemand.
+9. `MiniSim` : les boutons de `[data-boutons]` n'ont ni identifiant ni `data-value` ; le plan de test doit les viser par leur rang (`button:nth-child(2)`).
+10. `out.verdict` cache le gros chiffre mais pas `out.alert` : une spec qui met le verdict dans l'alerte l'affiche quand même (vu sur fristlos).
+
+## Résultat final de check:statique (2026-11-26, après relecture)
+`npm run check:statique` : sortie 0 (journal `arbeitnehmerrechner.de-check-statique-2026-11-26-relecture.log`). check-code 0 défaut ; build 70 pages ; vitest 182/182 ; typo-nbsp 0 ; check-seo 54 pages, 0 à corriger ; check-unique 69 pages, 0 à corriger ; check-liens 73 pages, 0 cible morte ; check-sources 72 sources, 0 morte, 0 injoignable, 0 bloquée ; hreflang 54/54 ; check-regles 0 KO ; check-motcle 0/50.

@@ -19,3 +19,13 @@ export const J = jour;
 export const D = (v: number) => iso(v);
 /** Date lisible dans la langue (« 1. Dezember 2026 », « 1 December 2026 »), jour de semaine compris si `wt`. */
 export const datum = (isoD: string, l: L, wt = false) => new Intl.DateTimeFormat(l === 'en' ? 'en-GB' : 'de-DE', { ...(wt ? { weekday: 'long' } : {}), day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(isoD + 'T00:00:00Z'));
+/** Étape suivante sous le résultat (`out.go`) : chemins en dur (pas de routeur côté client), vérifiés contre les routes dans engine/kern.test.ts. */
+export const WEITER: Record<string, [string, string]> = {
+  kuendigungsschutzklage: ['/de/kuendigungsschutzklage/', '/en/unfair-dismissal-claim/'],
+  kuendigungsschutzgesetz: ['/de/kuendigungsschutzgesetz/', '/en/protection-against-dismissal-act/'],
+  'krankmeldung-arbeitgeber': ['/de/krankmeldung-arbeitgeber/', '/en/sick-note-employer/'],
+  lohnfortzahlung: ['/de/lohnfortzahlung/', '/en/sick-pay/'],
+  'arbeitszeugnis-formulierungen': ['/de/arbeitszeugnis-formulierungen/', '/en/reference-wording/'],
+  zeugnisgenerator: ['/de/zeugnisgenerator/', '/en/reference-generator/'],
+};
+export const weiter = (l: L, id: string, de: string, en: string): [string, string] => [`${T(l, de, en)} →`, WEITER[id][l === 'en' ? 1 : 0]];

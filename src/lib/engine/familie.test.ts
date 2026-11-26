@@ -27,7 +27,8 @@ describe('familie', () => {
   });
   it('Fristlose Kündigung : zwei Wochen ab Kenntnis', () => {
     expect(M.fristlos('2026-11-20', '2026-12-01')).toMatchObject({ ende: '2026-12-04', rechtzeitig: true, wochenende: false });
-    expect(M.fristlos('2026-11-21', '2026-12-07')).toMatchObject({ ende: '2026-12-05', rechtzeitig: false, wochenende: true });
+    expect(M.fristlos('2026-11-21', '2026-12-07')).toMatchObject({ ende: '2026-12-05', rechtzeitig: false, wochenende: true, grenzfall: true });
+    expect(M.fristlos('2026-11-21', '2026-12-08')).toMatchObject({ rechtzeitig: false, grenzfall: false });
     expect(M.fristlos('2026-11-20', '2026-12-01').klage.ende).toBe('2026-12-22');
   });
   it('mini-simulateurs : ni NaN ni undefined', () => {

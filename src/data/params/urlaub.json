@@ -11,6 +11,9 @@
   "sonderurlaub": {
     "tarif_tod_tage": 2,
     "tarif_tod_angehoerige": ["ehegatte", "kind", "elternteil"],
+    "_tvoed": "TVöD § 29 Abs. 1 Buchst. b, Lesefassung du BMI (bmi.bund.de, tvoed.pdf, Änderungstarifvertrag Nr. 22 du 6.4.2025, lue le 2026-11-26) : nomme en plus la Lebensgefährtin/le Lebensgefährte in ehe- oder lebenspartnerschaftsähnlicher Gemeinschaft ; le TV-L (gesetze-bayern.de, texte en vigueur au 1.7.2026) non. Le PDF du BMI répond 400 aux robots (mur de cookies) : il n'est pas lié, voir le rapport.",
+    "tvoed_stand": "2025-04-06",
+    "tarif_tod_angehoerige_tvoed": ["lebensgefaehrte"],
     "tarif_ermessen_max_tage": 3
   },
   "bildung": {
@@ -43,7 +46,7 @@
     "ur_bagPm47": { "url": "https://www.bundesarbeitsgericht.de/presse/verfall-von-urlaub-aus-gesundheitlichen-gruenden/", "label": { "de": "BAG, Pressemitteilung 47/22 vom 20.12.2022 – Verfall von Urlaub aus gesundheitlichen Gründen (9 AZR 245/19)", "en": "Federal Labour Court, press release 47/22 of 20 Dec 2022 – lapse of holiday on health grounds (9 AZR 245/19)" }, "published": "2022-12-20" },
     "ur_bgb616": { "url": "https://www.gesetze-im-internet.de/bgb/__616.html", "label": { "de": "§ 616 BGB – Vorübergehende Verhinderung", "en": "s. 616 BGB – Temporary inability to work" } },
     "ur_tvl29": { "url": "https://www.gesetze-bayern.de/Content/Document/TV_L-29", "label": { "de": "§ 29 TV-L – Arbeitsbefreiung (BAYERN.RECHT)", "en": "s. 29 TV-L – Time off work (BAYERN.RECHT)" } },
-    "ur_tvoed29": { "url": "https://kirchenrecht-evlka.de/pdf/30867.pdf", "label": { "de": "TVöD, Auszug Urlaub und Arbeitsbefreiung (§ 29), Fassung vom 1. April 2014", "en": "TVöD, extract on leave and time off (s. 29), version of 1 April 2014" } },
+    "ur_tvoed29": { "url": "https://kirchenrecht-evlka.de/pdf/30867.pdf", "label": { "de": "TVöD, Auszug Urlaub und Arbeitsbefreiung (§ 29), Fassung vom 1. April 2014; aktuelle Lesefassung beim Bundesinnenministerium (bmi.bund.de)", "en": "TVöD, extract on leave and time off (s. 29), version of 1 April 2014; current reading version at the Federal Ministry of the Interior (bmi.bund.de)" } },
     "ur_lsjv": { "url": "https://lsjv.rlp.de/fileadmin/lsjv/Themen/Arbeit/Bildungsfreistellung/Bildungsfreistellung_in_den_Laendern_2026-2025.pdf", "label": { "de": "LSJV Rheinland-Pfalz – Bildungsfreistellung in den Ländern, Stand Oktober 2025", "en": "LSJV Rhineland-Palatinate – educational leave in the federal states, as of October 2025" }, "published": "2025-10-01" },
     "ur_saechsqzg": { "url": "https://www.revosax.sachsen.de/vorschrift/21486-Saechsisches-Qualifizierungszeitgesetz", "label": { "de": "Sächsisches Qualifizierungszeitgesetz (SächsQZG) vom 4. Februar 2026", "en": "Saxony Qualification Time Act (SächsQZG) of 4 February 2026" }, "published": "2026-02-04" }
   }

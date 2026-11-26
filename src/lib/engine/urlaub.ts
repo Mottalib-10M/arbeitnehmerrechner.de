@@ -42,10 +42,11 @@ export function bildungsurlaub(code: string, tageWoche: number, kurs: ISO) {
   const tage = Math.round((l.tage * Math.min(tageWoche, 5)) / 5 * 10) / 10;
   return { gesetz: true as const, name: l0.name, tage, periode: l.periode!, antragBis: addDays(kurs, -7 * l.antrag_wochen!), antragWochen: l.antrag_wochen!, wartezeit: l.wartezeit ?? null, hinweis: l0.hinweis };
 }
-export type Angehoeriger = 'ehegatte' | 'kind' | 'elternteil' | 'geschwister' | 'grosseltern' | 'schwiegereltern';
+export type Angehoeriger = 'ehegatte' | 'kind' | 'elternteil' | 'geschwister' | 'grosseltern' | 'schwiegereltern' | 'lebensgefaehrte';
 /** Jours payés au décès d'un proche : TVöD / TV-L § 29 Abs. 1 b ; droit commun : aucun nombre de jours dans § 616 BGB. */
 export function sonderurlaubTod(regime: 'gesetz' | 'tvoed' | 'tvl', wer: Angehoeriger) {
   const s = P.sonderurlaub;
   if (regime === 'gesetz') return { tage: null, ermessen: 0 };
-  return { tage: (s.tarif_tod_angehoerige as string[]).includes(wer) ? s.tarif_tod_tage : 0, ermessen: s.tarif_ermessen_max_tage };
+  const liste = [...(s.tarif_tod_angehoerige as string[]), ...(regime === 'tvoed' ? (s.tarif_tod_angehoerige_tvoed as string[]) : [])];
+  return { tage: liste.includes(wer) ? s.tarif_tod_tage : 0, ermessen: s.tarif_ermessen_max_tage };
 }

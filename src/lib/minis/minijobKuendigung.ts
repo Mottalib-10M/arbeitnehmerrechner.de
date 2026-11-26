@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
     { id: 'eintritt', label: T(l, 'Im Minijob seit', 'In the mini-job since'), def: J(EX.eintritt), date: true },
     { id: 'zugang', label: T(l, 'Kündigung erhalten am', 'Notice received on'), def: J('2026-12-01'), date: true },
     { id: 'wer', label: T(l, 'Wer kündigt?', 'Who gives notice?'), def: 0, choisir: T(l, 'Wer kündigt?', 'Who gives notice?'), options: [{ value: '1', label: T(l, 'Arbeitgeber', 'Employer') }, { value: '2', label: T(l, 'Ich selbst', 'Me') }] },
-    { id: 'eff', label: T(l, 'Beschäftigte im Betrieb, gewichtet', 'Staff in the business, weighted'), def: EX.beschaeftigte, max: 100000, decimals: 2, help: T(l, 'Vollzeit 1, über 20 bis 30 Std. 0,75, bis 20 Std. 0,5', 'Full-time 1, over 20 to 30 h 0.75, up to 20 h 0.5') },
+    { id: 'eff', label: T(l, 'Beschäftigte im Betrieb (Teilzeit anteilig)', 'Staff in the business (part-timers pro rata)'), def: EX.beschaeftigte, max: 100000, decimals: 2, help: T(l, 'Vollzeit 1, über 20 bis 30 Std. 0,75, bis 20 Std. 0,5', 'Full-time 1, over 20 to 30 h 0.75, up to 20 h 0.5') },
   ],
   run: (v) => {
     if (v.zugang < v.eintritt) return { head: [T(l, 'Letzter Tag', 'Last day'), '–'], rows: [], alert: T(l, 'Die Kündigung liegt vor dem Beginn.', 'The notice is dated before the start.'), vide: true };

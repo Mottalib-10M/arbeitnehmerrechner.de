@@ -29,7 +29,7 @@ ${H.table(['', 'Rechtzeitig', 'Zu spät'], [
   ['Kündigung erhalten', H.date('2026-12-01'), H.date('2026-12-07')],
   ['Klage bis', H.date(ex(H).klage.ende), H.date(spaet(H).klage.ende)],
 ], 'Beispiel mit zwei Zugangsdaten', ['l', 'r', 'r'])}
-<p>Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, nennt der Rechner trotzdem diesen Tag. ${H.src('bgb193')} verschiebt Fristen für Willenserklärungen auf den nächsten Werktag; ob das für die Zweiwochenfrist gilt, sagt § 626 BGB nicht ausdrücklich, deshalb nimmt der Rechner den früheren Tag.</p>
+<p>Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, nennt der Rechner trotzdem diesen Tag. ${H.src('bgb193')} verschiebt Fristen für Willenserklärungen auf den nächsten Werktag; ob das für die Zweiwochenfrist gilt, sagt § 626 BGB nicht ausdrücklich, deshalb nimmt der Rechner den früheren Tag. Kam die Kündigung erst am nächsten Werktag nach einem solchen Fristende, meldet er einen Grenzfall und nicht „zu spät“.</p>
 <h2>Der wichtige Grund: was das Gericht abwägt</h2>
 <p>Eine fristlose Kündigung setzt Tatsachen voraus, die es der kündigenden Seite unzumutbar machen, das Arbeitsverhältnis bis zum Ende der ordentlichen Kündigungsfrist fortzusetzen. Das Gericht wägt alle Umstände des Einzelfalls und die Interessen beider Seiten ab. Einen Katalog von Gründen enthält das Gesetz nicht. Welche Rolle eine vorherige ${H.a('abmahnung', 'Abmahnung')} spielt, erklärt die eigene Seite dazu. Auch eine verspätete ${H.a('krankmeldung-arbeitgeber', 'Krankmeldung')} wird an diesem Maßstab gemessen.</p>
 <h2>Form, Klage und Arbeitslosengeld</h2>
@@ -57,7 +57,7 @@ ${H.table(['', 'In time', 'Too late'], [
   ['Notice received', H.date('2026-12-01'), H.date('2026-12-07')],
   ['Claim by', H.date(ex(H).klage.ende), H.date(spaet(H).klage.ende)],
 ], 'Example with two dates of receipt', ['l', 'r', 'r'])}
-<p>If the limit ends on a Saturday, Sunday or public holiday, the calculator still shows that day. ${H.src('bgb193')} moves time limits for declarations to the next working day; § 626 BGB does not say expressly whether that applies to the two-week limit, so the calculator takes the earlier day.</p>
+<p>If the limit ends on a Saturday, Sunday or public holiday, the calculator still shows that day. ${H.src('bgb193')} moves time limits for declarations to the next working day; § 626 BGB does not say expressly whether that applies to the two-week limit, so the calculator takes the earlier day. If the notice arrived on the next working day after such an end date, it reports a borderline case rather than “too late”.</p>
 <h2>Good cause: what the court weighs</h2>
 <p>A summary dismissal requires facts that make it unreasonable for the dismissing side to continue the employment until the ordinary notice period ends. The court weighs all the circumstances of the case and the interests of both sides. The statute contains no list of reasons. The role of a prior ${H.a('abmahnung', 'formal warning')} is explained on its own page. A late ${H.a('krankmeldung-arbeitgeber', 'sick note')} is measured against the same standard.</p>
 <h2>Form, claim and unemployment benefit</h2>

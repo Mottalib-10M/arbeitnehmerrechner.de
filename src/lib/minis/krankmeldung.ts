@@ -1,6 +1,6 @@
 import { krankmeldung } from '../engine';
 import { P } from '../engine/params';
-import { T, J, D, datum, type L } from './_kit';
+import { T, J, D, datum, type L, weiter } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Bis wann die Krankschreibung vorliegen muss', 'When your sick note is due'),
@@ -22,6 +22,7 @@ export default (l: L): MiniSpec => ({
         [T(l, `Krank länger als ${P.krank.attest_tage} Kalendertage`, `Off sick more than ${P.krank.attest_tage} calendar days`), T(l, 'Attest nötig', 'note required')],
       ],
       alert: eau ? T(l, 'Gesetzlich Versicherte geben kein Papier mehr ab: Sie lassen die Arbeitsunfähigkeit rechtzeitig feststellen, den Rest erledigen Praxis und Kasse. Die Krankmeldung beim Arbeitgeber bleibt Ihre Pflicht.', 'Statutory members no longer hand in paper: you have the doctor certify in time, practice and insurer do the rest. Telling your employer is still your job.') : undefined,
+      go: weiter(l, 'lohnfortzahlung', 'Wie lange zahlt der Arbeitgeber weiter?', 'How long does the employer keep paying?'),
       note: T(l, 'Dauert die Krankheit länger als bescheinigt, brauchen Sie eine Folgebescheinigung. Ein Attest von einem Arzt ohne Kassenzulassung geht nicht elektronisch: Dann bringen Sie es selbst.', 'If you stay ill longer than certified, you need a follow-up note. A note from a doctor outside the statutory scheme is not electronic: hand it in yourself.'),
       details: T(l, 'Gerechnet wird mit Arbeitstagen von Montag bis Freitag und den bundesweiten Feiertagen. Arbeiten Sie samstags oder gilt in Ihrem Land ein weiterer Feiertag, kann Ihr Stichtag abweichen.', 'Working days are Monday to Friday plus nationwide public holidays. If you work Saturdays or your state has an extra holiday, your date may differ.'),
       sources: T(l, '§ 5 Abs. 1 und 1a EntgFG', '§ 5(1) and (1a) EntgFG'),

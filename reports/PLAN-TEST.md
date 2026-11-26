@@ -1,0 +1,87 @@
+# Plan de test — arbeitnehmerrechner.de (site n° 12, droits du salarié, DE + EN)
+
+État au 2026-11-26, après relecture. Rien de ce plan n'a été exécuté (pas de navigateur dans ce lot).
+
+## Réglages
+
+- Port : **6412** (`npm run preview` = `astro preview --host 127.0.0.1 --port 6412`).
+- Langue du test : `--langue=de-DE` (fuseau Europe/Berlin). Second passage facultatif en anglais : `--langue=en-GB`, chemins `/en/…`.
+- Site : `--site=arbeitnehmerrechner.de`.
+- Lancement (sous le verrou, contrôles navigateur d'abord) :
+
+```
+bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de 6412 \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de/reports/test-naif-2026-11-XX/captures \
+  --langue=de-DE --site=arbeitnehmerrechner.de \
+  / /de/kuendigungsschutzklage/ /de/lohnfortzahlung/ /de/sonderurlaub-todesfall/ /de/arbeitszeugnis/ /de/resturlaub/ /de/elternzeit-beantragen/ \
+  --neuf '<cas 1>' '<cas 1 bis>' --neuf '<cas 2>' --neuf '<cas 3>' '<cas 3 bis>'
+```
+
+## Gestes de capture
+
+- Champ nombre ou date : `taper=#<id>=<valeur>`. Une date se tape au format ISO `AAAA-MM-JJ` (champ `type="date"`).
+- Identifiant d'un champ : `outil-<mini>-<champ>` sur une page outil, `home-rechte-<champ>` sur l'accueil.
+- Liste déroulante (plus de 5 options) : `choisir=#<id>=<valeur>`.
+- Choix en boutons (5 options au plus) : ce sont des `[data-boutons] button`, sans identifiant. Viser le groupe par son rang parmi les `fieldset[data-boutons]` de l'outil et le bouton par son rang :
+  `cliquer=#outil fieldset[data-boutons]:nth-of-type(1) button:nth-child(2)`.
+  Le bouton choisi porte `aria-pressed="true"` (à relire sur la capture).
+- Replis sous le résultat (« Details », « Quellen ») : capturés tout seuls dans l'image « -replis » ; `ouvrir=#outil details` pour un repli précis.
+- Ne pas mettre de `|` dans un sélecteur (c'est le séparateur des gestes).
+
+## Cas par persona (valeurs à taper après `--neuf`)
+
+Résultats attendus calculés par le moteur du site le 2026-11-26 (à comparer à la capture ; un écart = défaut).
+
+### 1. Cœur de cible, 45 ans — Sabine, employée de bureau, Hesse
+
+Portrait : 45 ans, employée dans une entreprise de 60 personnes depuis le 1er septembre 2015, 3 200 € brut par mois, à l'aise avec son téléphone, ne connaît rien au droit du travail, ne lit pas les longs paragraphes. Elle a trouvé sa lettre de licenciement dans la boîte le lundi 16 novembre 2026. Sa question : « jusqu'à quand puis-je contester, et combien ça me coûte ? »
+
+```
+--neuf '/de/kuendigungsschutzklage/|taper=#outil-klagefrist-zugang=2026-11-16|taper=#outil-klagefrist-brutto=3200'
+       '/de/kuendigungsschutzgesetz/|taper=#outil-kschg-vollzeit=60|taper=#outil-kschg-eintritt=2015-09-01'
+```
+
+Attendu, page 1 : « Klage muss beim Arbeitsgericht sein bis » **7. Dezember 2026** ; Streitwert 9.600 € ; Ihr Anwalt bei Vergleich 2.739,38 € ; bei Urteil 1.963,50 € ; Gerichtskosten bei Urteil 566,00 € ; bei Vergleich 0 € ; lien « Gilt das Kündigungsschutzgesetz für mich? Jetzt prüfen → ».
+Attendu, page 2 : « Allgemeiner Kündigungsschutz » **Ja, er gilt** ; Beschäftigte 60,00 ; Schwelle mehr als 10 ; lien vers la Klagefrist.
+
+### 2. Jeune pressé, 24 ans — Jonas, premier emploi
+
+Portrait : 24 ans, a commencé un nouveau poste le 2 novembre 2026, tombe malade le 23 novembre 2026 (troisième semaine). Très à l'aise avec les apps, ferme la page s'il ne comprend pas en quelques secondes. Sa question : « mon patron me paie-t-il pendant que je suis malade ? »
+
+```
+--neuf '/de/lohnfortzahlung/|taper=#outil-lohnfortzahlung-beginn=2026-11-23|taper=#outil-lohnfortzahlung-eintritt=2026-11-02'
+```
+
+(Le choix « Wegen derselben Krankheit … schon krankgeschrieben? » reste sur **Nein**, valeur par défaut.)
+
+Attendu : « Ihr Arbeitgeber zahlt bis einschließlich » **Sonntag, 10. Januar 2027** ; alerte « In den ersten 4 Wochen des Arbeitsverhältnisses zahlt der Arbeitgeber noch nicht … » ; Wartezeit erfüllt, Zahlung ab 30. November 2026 ; Bezahlte Krankheitstage noch offen 42 ; Danach Krankengeld ab 11. Januar 2027 ; lien « Bis wann muss die Krankschreibung da sein? → ».
+
+### 3. Senior méfiant, 61 ans — Helga, employée de mairie (lit l'allemand couramment)
+
+Portrait : 61 ans, employée administrative d'une ville (convention TVöD) depuis le 1er avril 1998, 180 collègues, 5 jours par semaine. Téléphone pour WhatsApp et la météo, lit lentement, se méfie de l'e-mail, ne comprend pas les sigles. Sa mère vient de mourir. Sa question : « ai-je droit à des jours payés pour l'enterrement ? » Second essai (réponse qui dépend de l'ancienneté) : ses droits sur l'accueil.
+
+```
+--neuf '/de/sonderurlaub-todesfall/|cliquer=#outil fieldset[data-boutons]:nth-of-type(1) button:nth-child(2)|choisir=#outil-sonderurlaub-wer=4'
+       '/de/|taper=#home-rechte-beschaeftigte=180|taper=#home-rechte-eintritt=1998-04-01'
+```
+
+(Bouton 2 = « TVöD (Bund, Kommunen) » ; option 4 de la liste = « Mutter oder Vater ».)
+
+Attendu, page 1 : « Bezahlte freie Tage » **2 Arbeitstage** ; Weitere Tage nach Ermessen bis zu 3.
+Attendu, accueil : « Kündigungsschutzgesetz » **gilt für Sie** ; Mindesturlaub 20 Arbeitstage ; Lohn bei Krankheit bis 6 Wochen ; Kündigungsfrist des Arbeitgebers 7 Monate zum Monatsende ; Betriebsrat möglich ja ; lien « Kündigung erhalten? Letzten Tag für die Klage berechnen → ».
+
+## À dire aux testeurs (consigne)
+
+- Avant le site, la personne a vu un résultat Google : le titre de la page et deux lignes de description.
+- Captures de son cas : celles qui suivent le `--neuf` de son numéro ; dire les valeurs tapées (ci-dessus).
+- Les pages du sitemap sont capturées avec l'exemple du site (personne employée depuis le 1er mars 2022, 25 salariés, 3 500 € brut) : ce n'est pas leur cas.
+- Sur les pages dont le résultat est un oui/non (accueil, Kündigungsschutzgesetz, Zwischenzeugnis, Abmahnung, Betriebsrat, Arbeitszeitgesetz, Urlaub verfällt), le verdict est remplacé par « Geben Sie Ihre eigenen Angaben ein … » tant que rien n'est tapé : c'est voulu.
+
+## À relire sur les captures avant de lancer les testeurs
+
+- L'en-tête tient-il sur une ligne à 390 px (nom du site + « en » + menu) ?
+- Le champ date s'affiche-t-il au format allemand (TT.MM.JJJJ) ?
+- Page Sonderurlaub : les trois boutons (« Kein Tarifvertrag », « TVöD (Bund, Kommunen) », « TV-L (Länder) ») tiennent-ils sans déborder ? La liste « Wer ist gestorben? » a 7 options, dont une longue (« Lebensgefährtin oder Lebensgefährte (unverheiratet, gemeinsamer Haushalt) »).
+- Page Elternzeit : avec l'exemple, le dernier jour tombe un dimanche et une alerte le dit ; vérifier qu'elle se lit sous la date.
+- Page Arbeitszeugnis : les listes portent des phrases longues entre guillemets ; vérifier qu'elles ne sont pas coupées.

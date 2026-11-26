@@ -51,5 +51,6 @@ export function mutterschutzKuendigung(zugang: ISO, fall: 'schwanger' | 'geburt'
 /** Fristlose Kündigung : 2 semaines à compter de la connaissance des faits (§ 626 Abs. 2 BGB), Klagefrist en second. */
 export function fristlos(kenntnis: ISO, zugang: ISO) {
   const ende = finSemaines(kenntnis, P.frist.fristlos_wochen);
-  return { ende, wochenende: !istWerktagMoFr(ende), rechtzeitig: zugang <= ende, vorKenntnis: zugang < kenntnis, klage: frist(zugang, P.frist.klage_wochen) };
+  // grenzfall : arrivée après `ende` mais au plus tard le jour ouvré suivant → § 193 BGB peut jouer, on ne dit pas « zu spät ».
+  return { ende, wochenende: !istWerktagMoFr(ende), rechtzeitig: zugang <= ende, grenzfall: zugang > ende && zugang <= naechsterWerktag(ende), vorKenntnis: zugang < kenntnis, klage: frist(zugang, P.frist.klage_wochen) };
 }

@@ -13,7 +13,7 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const t = v.tageWoche || 1;
     return {
-      head: [T(l, 'Urlaubsabgeltung, brutto', 'Payment in lieu, gross'), eur(abgeltung(v.rest, v.brutto, t), l, 2)],
+      head: [T(l, 'Auszahlung für Ihren Resturlaub, brutto', 'Payment for unused holiday, gross'), eur(abgeltung(v.rest, v.brutto, t), l, 2)],
       rows: [
         [T(l, 'Je Urlaubstag', 'Per holiday day'), eur(tagesentgelt(v.brutto, t), l, 2)],
         [T(l, 'Verdienst der letzten 13 Wochen', 'Pay over the last 13 weeks'), eur(tagesentgelt(v.brutto, t) * 13 * t, l, 2)],

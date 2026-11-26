@@ -1,6 +1,6 @@
 import { mutterschutzKuendigung } from '../engine';
 import { P } from '../engine/params';
-import { T, J, D, datum, type L } from './_kit';
+import { T, J, D, datum, type L, weiter } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Kündigung in der Schwangerschaft: Ihre Fristen', 'Dismissal in pregnancy: your deadlines'),
@@ -22,9 +22,9 @@ export default (l: L): MiniSpec => ({
     if (m.schutzfrist) rows.push([T(l, 'Mutterschutzfrist nach der Geburt endet', 'Maternity leave after birth ends'), datum(m.schutzfrist, l)]);
     return {
       head: [T(l, 'Arbeitgeber informieren bis', 'Tell your employer by'), datum(m.mitteilungBis, l, true)],
-      verdict: true,
       alert: m.geschuetzt ? T(l, 'Die Kündigung fiel in die Schutzzeit: Ohne Zulassung durch die Landesbehörde ist sie unwirksam, wenn der Arbeitgeber Bescheid wusste oder Sie ihn rechtzeitig informieren.', 'The notice fell within the protected period: without approval from the state authority it is void if the employer knew or you tell them in time.') : T(l, 'Die Kündigung ging nach dem Ende der Schutzzeit zu: Der besondere Schutz greift nicht mehr.', 'The notice arrived after the protected period ended: the special protection no longer applies.'),
       rows,
+      go: weiter(l, 'kuendigungsschutzklage', 'Was kostet die Klage? Frist und Kosten berechnen', 'What does a claim cost? Work out the deadline and costs'),
       note: T(l, 'Verpassen Sie die zwei Wochen ohne eigenes Verschulden, etwa weil Sie selbst noch nichts von der Schwangerschaft wussten, genügt es, den Arbeitgeber unverzüglich danach zu informieren.', 'If you miss the two weeks through no fault of your own, for instance because you did not yet know you were pregnant, telling the employer without delay afterwards is enough.'),
       details: T(l, `Schutz nach der Geburt: bis zum Ende der Mutterschutzfrist, mindestens ${P.mutterschutz.kuendigung_monate} Monate. Die Mutterschutzfrist dauert ${P.mutterschutz.nach_wochen} Wochen, ${P.mutterschutz.nach_wochen_lang} Wochen bei Früh- und Mehrlingsgeburt und, auf Antrag, bei Behinderung des Kindes; bei einer Frühgeburt kommen die vor der Geburt nicht genommenen Tage hinzu, die der Rechner nicht kennt. Hat die Behörde der Kündigung zugestimmt, läuft die Klagefrist erst ab Bekanntgabe dieser Entscheidung an Sie.`, `Protection after birth: until maternity leave ends, at least ${P.mutterschutz.kuendigung_monate} months. Maternity leave lasts ${P.mutterschutz.nach_wochen} weeks, ${P.mutterschutz.nach_wochen_lang} weeks for premature and multiple births and, on request, if the child has a disability; after a premature birth the days not taken before birth are added, which the calculator does not know. If the authority approved the dismissal, the claim period runs only from the day you are notified of that decision.`),
       sources: T(l, '§§ 3, 17 MuSchG; § 4 KSchG', '§§ 3, 17 MuSchG; § 4 KSchG'),

@@ -29,6 +29,8 @@ describe('urlaub', () => {
   it('Sonderurlaub', () => {
     expect(M.sonderurlaubTod('tvoed', 'elternteil').tage).toBe(2);
     expect(M.sonderurlaubTod('tvl', 'geschwister').tage).toBe(0);
+    expect(M.sonderurlaubTod('tvoed', 'lebensgefaehrte').tage).toBe(2);
+    expect(M.sonderurlaubTod('tvl', 'lebensgefaehrte').tage).toBe(0);
     expect(M.sonderurlaubTod('gesetz', 'kind').tage).toBeNull();
   });
   it('minis sans NaN', () => {

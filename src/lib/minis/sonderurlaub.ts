@@ -1,13 +1,13 @@
 import { sonderurlaubTod, type Angehoeriger } from '../engine';
 import { T, num, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
-const WER: Angehoeriger[] = ['ehegatte', 'kind', 'elternteil', 'geschwister', 'grosseltern', 'schwiegereltern'];
-const LAB: Record<Angehoeriger, [string, string]> = { ehegatte: ['Ehepartner oder eingetragener Lebenspartner', 'Spouse or registered civil partner'], kind: ['Kind', 'Child'], elternteil: ['Mutter oder Vater', 'Mother or father'], geschwister: ['Bruder oder Schwester', 'Brother or sister'], grosseltern: ['Großmutter oder Großvater', 'Grandparent'], schwiegereltern: ['Schwiegermutter oder Schwiegervater', 'Parent-in-law'] };
+const WER: Angehoeriger[] = ['ehegatte', 'lebensgefaehrte', 'kind', 'elternteil', 'geschwister', 'grosseltern', 'schwiegereltern'];
+const LAB: Record<Angehoeriger, [string, string]> = { ehegatte: ['Ehepartner oder eingetragener Lebenspartner', 'Spouse or registered civil partner'], lebensgefaehrte: ['Lebensgefährtin oder Lebensgefährte (unverheiratet, gemeinsamer Haushalt)', 'Unmarried partner you live with'], kind: ['Kind', 'Child'], elternteil: ['Mutter oder Vater', 'Mother or father'], geschwister: ['Bruder oder Schwester', 'Brother or sister'], grosseltern: ['Großmutter oder Großvater', 'Grandparent'], schwiegereltern: ['Schwiegermutter oder Schwiegervater', 'Parent-in-law'] };
 export default (l: L): MiniSpec => ({
   title: T(l, 'Freie Tage beim Tod eines Angehörigen', 'Paid days off when a relative dies'),
   cta: '',
   inputs: [
-    { id: 'regime', label: T(l, 'Was gilt für Ihr Arbeitsverhältnis?', 'What applies to your job?'), def: 0, choisir: T(l, 'Regelung wählen', 'Choose the rules'), options: [{ value: '1', label: T(l, 'Nur Gesetz und Vertrag', 'Statute and contract only') }, { value: '2', label: 'TVöD' }, { value: '3', label: 'TV-L' }] },
+    { id: 'regime', label: T(l, 'Was gilt für Ihr Arbeitsverhältnis?', 'What applies to your job?'), def: 0, choisir: T(l, 'Regelung wählen', 'Choose the rules'), options: [{ value: '1', label: T(l, 'Kein Tarifvertrag', 'No collective agreement') }, { value: '2', label: T(l, 'TVöD (Bund, Kommunen)', 'TVöD (federal, local government)') }, { value: '3', label: T(l, 'TV-L (Länder)', 'TV-L (federal states)') }] },
     { id: 'wer', label: T(l, 'Wer ist gestorben?', 'Who has died?'), def: 0, choisir: T(l, 'Angehörigen wählen', 'Choose the relative'), options: WER.map((w, i) => ({ value: String(i + 1), label: LAB[w][l === 'en' ? 1 : 0] })) },
   ],
   run: (v) => {

@@ -31,6 +31,11 @@
     "betrvg1": { "url": "https://www.gesetze-im-internet.de/betrvg/__1.html", "label": { "de": "§ 1 BetrVG – Errichtung von Betriebsräten", "en": "s. 1 BetrVG – Setting up works councils" } },
     "milov5": { "url": "https://www.gesetze-im-internet.de/milov5/__1.html", "label": { "de": "§ 1 Fünfte Mindestlohnanpassungsverordnung (MiLoV5)", "en": "s. 1 Fifth Minimum Wage Adjustment Ordinance (MiLoV5)" } },
     "sgb4_8": { "url": "https://www.gesetze-im-internet.de/sgb_4/__8.html", "label": { "de": "§ 8 SGB IV – Geringfügige Beschäftigung", "en": "s. 8 SGB IV – Marginal employment (mini-jobs)" } },
+    "minijob2027": { "url": "https://magazin.minijob-zentrale.de/minijob-grenze-2027/", "label": { "de": "Minijob-Zentrale – Minijob 2027: Verdienstgrenze und Mindestlohn steigen (7. Oktober 2026)", "en": "Minijob-Zentrale – Mini-job 2027: earnings ceiling and minimum wage rise (7 October 2026)" }, "published": "2026-10-07" },
+    "burlg13": { "url": "https://www.gesetze-im-internet.de/burlg/__13.html", "label": { "de": "§ 13 BUrlG – Unabdingbarkeit", "en": "s. 13 BUrlG – No contracting out" } },
+    "entgfg12": { "url": "https://www.gesetze-im-internet.de/entgfg/__12.html", "label": { "de": "§ 12 EntgFG – Unabdingbarkeit", "en": "s. 12 EntgFG – No contracting out" } },
+    "milog3": { "url": "https://www.gesetze-im-internet.de/milog/__3.html", "label": { "de": "§ 3 MiLoG – Unabdingbarkeit des Mindestlohns", "en": "s. 3 MiLoG – Minimum wage cannot be waived" } },
+    "sgb5_44": { "url": "https://www.gesetze-im-internet.de/sgb_5/__44.html", "label": { "de": "§ 44 SGB V – Krankengeld", "en": "s. 44 SGB V – Sickness benefit" } },
     "sgb3_38": { "url": "https://www.gesetze-im-internet.de/sgb_3/__38.html", "label": { "de": "§ 38 SGB III – Rechte und Pflichten der Ausbildung- und Arbeitsuchenden", "en": "s. 38 SGB III – Duties of jobseekers" } },
     "sgb3_159": { "url": "https://www.gesetze-im-internet.de/sgb_3/__159.html", "label": { "de": "§ 159 SGB III – Ruhen bei Sperrzeit", "en": "s. 159 SGB III – Benefit suspension (Sperrzeit)" } },
     "feiertageBw": { "url": "https://im.baden-wuerttemberg.de/de/service/feiertage", "label": { "de": "Innenministerium Baden-Württemberg – Feiertage", "en": "Baden-Württemberg Ministry of the Interior – Public holidays" } }
@@ -53,7 +58,7 @@
     "br_min_waehlbar": 3
   },
   "lohn": {
-    "_note": "Mindestlohn (MiLoV5 § 1) et Geringfügigkeitsgrenze = Mindestlohn × 130 / 3 arrondi à l'euro supérieur (§ 8 Abs. 1a SGB IV). Partagés par plusieurs pages.",
+    "_note": "Mindestlohn (MiLoV5 § 1) et Geringfügigkeitsgrenze = Mindestlohn × 130 / 3 arrondi à l'euro supérieur (§ 8 Abs. 1a SGB IV). 603 € lu sur bmas.de (2026-11-26) ; 633 € pour 2027 lu sur la Minijob-Zentrale (article du 7.10.2026) ; la Bekanntmachung au Bundesanzeiger pour 2027 n'a pas été lue. Partagés par plusieurs pages.",
     "mindestlohn": { "2026": 13.90, "2027": 14.60 },
     "geringfuegig": { "2026": 603, "2027": 633 },
     "geringfuegig_faktor_stunden": 130

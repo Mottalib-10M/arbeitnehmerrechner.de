@@ -6,7 +6,7 @@ const te = (H: Helpers) => H.M.tagesentgelt(G(H)['2026'], 2);
 export default defineGuide({
   id: 'urlaubsanspruch-minijob', group: 'urlaub', order: 15, tool: 'mini', mini: 'urlaubMinijob',
   related: ['minijob-kuendigung', 'bundesurlaubsgesetz', 'resturlaub', 'lohnfortzahlung'],
-  sources: ['burlg3', 'ur_burlg11', 'sgb4_8', 'milov5'],
+  sources: ['burlg3', 'ur_burlg11', 'sgb4_8', 'milov5', 'minijob2027'],
   de: {
     slug: 'urlaubsanspruch-minijob', nav: 'Urlaub im Minijob', card: 'Urlaubstage und Urlaubsentgelt im Minijob, auch bei unregelmäßigen Arbeitstagen.',
     title: 'Urlaubsanspruch Minijob 2026: Tage und Urlaubsgeld rechnen',

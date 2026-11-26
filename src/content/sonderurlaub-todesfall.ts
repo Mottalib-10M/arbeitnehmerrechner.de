@@ -20,9 +20,10 @@ export default defineGuide({
     ],
     body: (H) => `
 <h2>Sonderurlaub bei Todesfall im öffentlichen Dienst</h2>
-<p>Nach § 29 Abs. 1 Buchst. b ${H.src('ur_tvoed29', 'TVöD')} und ${H.src('ur_tvl29', 'TV-L')} werden Beschäftigte beim Tod der Ehegattin oder des Ehegatten, der eingetragenen Lebenspartnerin oder des Lebenspartners, eines Kindes oder eines Elternteils für ${H.num(S(H).tarif_tod_tage)} Arbeitstage unter Fortzahlung des Entgelts freigestellt. Die Aufzählung ist abschließend. Bei anderen Angehörigen hilft § 29 Abs. 3: In sonstigen dringenden Fällen kann der Arbeitgeber bis zu ${H.num(S(H).tarif_ermessen_max_tage)} Arbeitstage mit Entgelt gewähren. Das ist eine Ermessensentscheidung, kein Anspruch, wird aber für die Beerdigung von Geschwistern oder Großeltern häufig genutzt.</p>
+<p>Nach § 29 Abs. 1 Buchst. b ${H.src('ur_tvoed29', 'TVöD')} und ${H.src('ur_tvl29', 'TV-L')} werden Beschäftigte beim Tod der Ehegattin oder des Ehegatten, der eingetragenen Lebenspartnerin oder des Lebenspartners, eines Kindes oder eines Elternteils für ${H.num(S(H).tarif_tod_tage)} Arbeitstage unter Fortzahlung des Entgelts freigestellt. Der TVöD nennt in seiner aktuellen Fassung (Lesefassung des Bundesinnenministeriums, Stand ${H.date(S(H).tvoed_stand)}) zusätzlich die Lebensgefährtin oder den Lebensgefährten, mit dem Sie in ehe- oder lebenspartnerschaftsähnlicher Gemeinschaft leben; der TV-L nennt sie nicht. Die Aufzählung ist abschließend. Bei anderen Angehörigen hilft § 29 Abs. 3: In sonstigen dringenden Fällen kann der Arbeitgeber bis zu ${H.num(S(H).tarif_ermessen_max_tage)} Arbeitstage mit Entgelt gewähren. Das ist eine Ermessensentscheidung, kein Anspruch, wird aber für die Beerdigung von Geschwistern oder Großeltern häufig genutzt.</p>
 ${H.table(['Verstorben', 'Gesetz (§ 616 BGB)', 'TVöD / TV-L'], [
   ['Ehepartner, Lebenspartner', 'keine feste Zahl', `${H.num(S(H).tarif_tod_tage)} Tage`],
+  ['Lebensgefährte (unverheiratet, gemeinsamer Haushalt)', 'keine feste Zahl', `TVöD: ${H.num(S(H).tarif_tod_tage)} Tage; TV-L: bis ${H.num(S(H).tarif_ermessen_max_tage)} Tage nach Ermessen`],
   ['Kind', 'keine feste Zahl', `${H.num(S(H).tarif_tod_tage)} Tage`],
   ['Mutter oder Vater', 'keine feste Zahl', `${H.num(S(H).tarif_tod_tage)} Tage`],
   ['Geschwister, Großeltern, Schwiegereltern', 'keine feste Zahl', `bis ${H.num(S(H).tarif_ermessen_max_tage)} Tage nach Ermessen`],
@@ -47,9 +48,10 @@ ${H.table(['Verstorben', 'Gesetz (§ 616 BGB)', 'TVöD / TV-L'], [
     ],
     body: (H) => `
 <h2>Bereavement leave in the German public sector</h2>
-<p>Under § 29(1)(b) of the ${H.src('ur_tvoed29', 'TVöD')} and the ${H.src('ur_tvl29', 'TV-L')}, employees are released for ${H.num(S(H).tarif_tod_tage)} working days with pay on the death of a spouse or registered civil partner, a child or a parent. The list is exhaustive. For other relatives § 29(3) helps: in other urgent cases the employer may grant up to ${H.num(S(H).tarif_ermessen_max_tage)} working days with pay. That is a discretionary decision, not a right, but it is often used for the funeral of a sibling or grandparent.</p>
+<p>Under § 29(1)(b) of the ${H.src('ur_tvoed29', 'TVöD')} and the ${H.src('ur_tvl29', 'TV-L')}, employees are released for ${H.num(S(H).tarif_tod_tage)} working days with pay on the death of a spouse or registered civil partner, a child or a parent. The current TVöD (reading version of the Federal Ministry of the Interior, as of ${H.date(S(H).tvoed_stand)}) also names the partner you live with in a marriage-like relationship; the TV-L does not. The list is exhaustive. For other relatives § 29(3) helps: in other urgent cases the employer may grant up to ${H.num(S(H).tarif_ermessen_max_tage)} working days with pay. That is a discretionary decision, not a right, but it is often used for the funeral of a sibling or grandparent.</p>
 ${H.table(['Who has died', 'Statute (§ 616 BGB)', 'TVöD / TV-L'], [
   ['Spouse, civil partner', 'no fixed number', `${H.num(S(H).tarif_tod_tage)} days`],
+  ['Unmarried partner you live with', 'no fixed number', `TVöD: ${H.num(S(H).tarif_tod_tage)} days; TV-L: up to ${H.num(S(H).tarif_ermessen_max_tage)} days at discretion`],
   ['Child', 'no fixed number', `${H.num(S(H).tarif_tod_tage)} days`],
   ['Mother or father', 'no fixed number', `${H.num(S(H).tarif_tod_tage)} days`],
   ['Sibling, grandparent, parent-in-law', 'no fixed number', `up to ${H.num(S(H).tarif_ermessen_max_tage)} days at discretion`],

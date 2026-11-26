@@ -51,3 +51,11 @@ describe('KSchG', () => {
     expect(M.abfindungDeckel(56, 21)).toBe(18); expect(M.abfindungDeckel(52, 10)).toBe(12);
   });
 });
+
+import { WEITER } from '../minis/_kit';
+import { route } from '../../i18n/routes';
+describe('étape suivante sous le résultat', () => {
+  it('chaque chemin en dur est une vraie route', () => {
+    for (const [id, [de, en]] of Object.entries(WEITER)) { expect(route(id, 'de')).toBe(de); expect(route(id, 'en')).toBe(en); }
+  });
+});
