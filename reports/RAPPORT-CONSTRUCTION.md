@@ -106,3 +106,11 @@ Rien trouvé d'un autre site (nom, pays, monnaie, mentions légales) : les pages
 
 ## Résultat final de check:statique (2026-11-26, après relecture)
 `npm run check:statique` : sortie 0 (journal `arbeitnehmerrechner.de-check-statique-2026-11-26-relecture.log`). check-code 0 défaut ; build 70 pages ; vitest 182/182 ; typo-nbsp 0 ; check-seo 54 pages, 0 à corriger ; check-unique 69 pages, 0 à corriger ; check-liens 73 pages, 0 cible morte ; check-sources 72 sources, 0 morte, 0 injoignable, 0 bloquée ; hreflang 54/54 ; check-regles 0 KO ; check-motcle 0/50.
+
+## Phase de test (2026-11-26, BRIEF-TEST.md) — un seul tour (consigne de l'éditeur)
+
+- Correctif C de la factory (bfde940) porté par fusion trois voies (commit 7b64768) ; champ date du site gardé ; lecture d'adresse maison de MiniSim retirée au profit de `depuisAdresse` ; `typescript` + `tsc --noEmit` dans `check:statique` (4 fautes de type corrigées).
+- Premier passage navigateur : `check-layout` a trouvé une erreur d'hydratation sur l'accueil (jour du calcul lu dans le navigateur ≠ jour du build) et des champs de hauteurs inégales sur Arbeitszeugnis ; corrigés (commit 6982202). Deuxième passage : tous les contrôles navigateur à 0, captures faites.
+- **Tour 01** (`reports/test-naif-2026-11-26-tour01`, version testée 6982202) : Clarté 8 / 8 / 8, Facilité 7 / 6 / 7 (moyenne 6,7), Utilité 7 / 7 / 7. **Non validé** (Facilité sous 7).
+- Corrections tirées du tour 01 : commit 45c2796 (fait avant la consigne « un seul tour »). `check:statique` vert sur ce code ; **jamais vu dans un navigateur ni par des testeurs** : passage du tour 02 retiré de la file avant le verrou. Reste à faire : `check-puis-captures.sh` puis un tour de 3 testeurs neufs sur 45c2796 (commande dans `reports/logs/passage3.out`, gestes inchangés).
+- Non vérifié : `reports/logs/sonde.mjs` (sonde Playwright, à lancer sous le verrou) devait dire si l'effet `[spec]` de `mini-etat.ts` tourne en boucle quand `getSpec` rend un objet neuf à chaque rendu ; le site met désormais ses specs en cache (`mini-specs.ts`).
