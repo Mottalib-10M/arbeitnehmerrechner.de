@@ -6,6 +6,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Bis wann Sie die Elternzeit beantragen müssen', 'When to request parental leave'),
   cta: '',
+  lignesLibres: 'dates de dépôt et de protection, aucun montant',
   ensuite: { texte: T(l, 'Schicken Sie den Antrag in Textform (E-Mail genügt) an Ihren Arbeitgeber.', 'Send the request to your employer in text form (an e-mail is enough).') },
   exemple: (v) => T(l, `Beispiel: Kind geboren am ${datum(D(v.geburt), l)}, Elternzeit ab ${datum(D(v.beginn), l)}`, `Example: child born on ${datum(D(v.geburt), l)}, leave from ${datum(D(v.beginn), l)}`),
   inputs: [

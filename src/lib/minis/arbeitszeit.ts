@@ -18,6 +18,7 @@ export default (l: L): MiniSpec => ({
     const fehler = [!r.pauseOk, r.tag === 'verboten', !r.ruheOk, r.sonntag, r.woche > r.wocheAusnahme].filter(Boolean).length;
     return {
       reponse: fehler ? T(l, `Nein: ${fehler === 1 ? 'ein Verstoß' : `${num(fehler, l)} Verstöße`} gegen das Arbeitszeitgesetz`, `No: ${fehler === 1 ? 'one breach' : `${num(fehler, l)} breaches`} of the Working Hours Act`) : r.tag === 'ausgleich' ? T(l, 'Ja, wenn die Stunden im Schnitt ausgeglichen werden', 'Yes, if the hours are averaged out') : T(l, 'Ja, Ihr Dienstplan ist zulässig', 'Yes, your rota complies'),
+      ton: fehler ? 'defavorable' : r.tag === 'ausgleich' ? 'attention' : 'favorable',
       head: [T(l, 'Stunden pro Woche', 'Hours per week'), T(l, `${num(r.woche, l, 1)} von höchstens ${num(r.wocheAusnahme, l)}`, `${num(r.woche, l, 1)} of at most ${num(r.wocheAusnahme, l)}`)],
       verdict: true,
       rows: [

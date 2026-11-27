@@ -13,6 +13,7 @@ export default (l: L): MiniSpec => {
       const r = zeugnisLuecken(v);
       return {
         reponse: r.fehltPflicht.length ? T(l, `Nein: ${r.fehltPflicht.length === 1 ? 'eine Pflichtangabe fehlt' : `${num(r.fehltPflicht.length, l)} Pflichtangaben fehlen`}`, `No: ${r.fehltPflicht.length === 1 ? 'one mandatory item is missing' : `${num(r.fehltPflicht.length, l)} mandatory items are missing`}`) : T(l, 'Ja, alle Pflichtangaben stehen drin', 'Yes, all mandatory items are there'),
+        ton: r.fehltPflicht.length ? 'defavorable' : 'favorable',
         head: [T(l, 'Art des Zeugnisses', 'Type of reference'), r.qualifiziert ? T(l, 'qualifiziert', 'qualified') : T(l, 'nur einfach', 'simple only')],
         ensuite: r.fehltPflicht.length ? { texte: T(l, 'Verlangen Sie schriftlich ein berichtigtes Zeugnis und nennen Sie die fehlenden Punkte.', 'Ask in writing for a corrected reference and list the missing items.'), lien: weiter(l, 'zeugnisgenerator', 'Zeugnis selbst entwerfen', 'Draft a reference yourself') } : undefined,
         rows: [

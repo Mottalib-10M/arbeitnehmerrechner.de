@@ -17,14 +17,16 @@ export default (l: L): MiniSpec => ({
       head: [T(l, 'Bezahlte freie Tage', 'Paid days off'), T(l, 'keine feste Zahl', 'no fixed number')],
       rows: [[T(l, 'Grundlage', 'Basis'), T(l, 'kurze, unverschuldete Verhinderung', 'short absence through no fault of yours')]],
       note: T(l, 'Das Gesetz sichert den Lohn nur für eine verhältnismäßig nicht erhebliche Zeit.', 'The statute only keeps your pay for a relatively short time.'),
-      ensuite: { texte: T(l, 'Schauen Sie in Arbeitsvertrag und Tarifvertrag: Viele nennen feste Tage. Dann sagen Sie Ihrer Personalabteilung Bescheid.', 'Check your contract and collective agreement: many set fixed days. Then tell your HR department.') },
+      ensuite: { texte: T(l, 'Schauen Sie in Arbeitsvertrag und Tarifvertrag: Dort können feste Tage stehen. Dann sagen Sie Ihrer Personalabteilung Bescheid.', 'Check your contract and collective agreement: they may set fixed days. Then tell your HR department.') },
       sources: T(l, '§ 616 BGB.', 's. 616 BGB.'),
     };
     return {
-      reponse: r.tage === 0 ? T(l, 'Kein fester Anspruch auf freie Tage', 'No fixed right to days off') : T(l, `Ja: ${num(r.tage, l)} bezahlte freie Arbeitstage`, `Yes: ${num(r.tage, l)} paid working days off`),
-      head: r.tage === 0 ? [T(l, 'Nur in dringenden Fällen, wenn der Arbeitgeber zustimmt', 'Only in urgent cases, if the employer agrees'), T(l, `bis zu ${num(r.ermessen, l)} Tage`, `up to ${num(r.ermessen, l)} days`)] : [T(l, 'In dringenden Fällen zusätzlich, wenn der Arbeitgeber zustimmt (kein Anspruch)', 'In urgent cases on top, if the employer agrees (no entitlement)'), T(l, `bis zu ${num(r.ermessen, l)} Tage`, `up to ${num(r.ermessen, l)} days`)],
+      reponse: r.tage === 0 ? T(l, 'Kein fester Anspruch auf bezahlte freie Tage', 'No fixed right to paid days off') : T(l, `Ja: ${num(r.tage, l)} bezahlte freie Arbeitstage`, `Yes: ${num(r.tage, l)} paid working days off`),
+      ton: r.tage === 0 ? 'attention' : 'favorable',
+      // § 29 Abs. 3 Satz 1 TVöD / TV-L (lu le 2026-11-27) : « Der Arbeitgeber kann in sonstigen dringenden Fällen … bis zu drei Arbeitstagen gewähren » ; rien sur un ajout aux jours de l'Abs. 1.
+      head: r.tage === 0 ? [T(l, 'In sonstigen dringenden Fällen kann der Arbeitgeber bezahlt freistellen (kein Anspruch)', 'In other urgent cases the employer may grant paid time off (no entitlement)'), T(l, `bis zu ${num(r.ermessen, l)} Arbeitstage`, `up to ${num(r.ermessen, l)} working days`)] : [T(l, 'Entgelt', 'Pay'), T(l, 'wird für diese Tage weitergezahlt', 'continues for these days')],
       rows: [],
-      note: r.tage === 0 ? T(l, 'Mehr freie Zeit geht über Urlaub oder unbezahlte Freistellung.', 'More time off comes from holiday or unpaid leave.') : T(l, 'Entgelt wird für diese Tage weitergezahlt. Mehr freie Zeit geht über Urlaub oder unbezahlte Freistellung.', 'Pay continues for these days. More time off comes from holiday or unpaid leave.'),
+      note: T(l, 'Für mehr Zeit: Urlaub nehmen oder um unbezahlte Freistellung bitten.', 'For more time: take holiday or ask for unpaid leave.'),
       ensuite: r.tage === 0 ? { texte: T(l, 'Fragen Sie Ihre Personalabteilung, ob sie Ihnen freie Tage gewährt.', 'Ask your HR department whether it will grant you days off.') } : undefined,
       sources: v.regime === 2 ? T(l, '§ 29 Abs. 1 Buchst. b und Abs. 3 TVöD.', 's. 29(1)(b) and (3) TVöD.') : T(l, '§ 29 Abs. 1 Buchst. b und Abs. 3 TV-L.', 's. 29(1)(b) and (3) TV-L.'),
     };

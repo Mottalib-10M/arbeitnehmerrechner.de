@@ -17,11 +17,8 @@ export default (l: L): MiniSpec => ({
     const a = abfindung1a(v.brutto, m);
     return {
       head: [T(l, 'Abfindung, brutto', 'Severance, gross'), eur(a.betrag, l)],
-      rows: [
-        [T(l, 'Volle Monate', 'Full months'), num(m, l)],
-        [T(l, 'Angerechnete Jahre', 'Years counted'), num(a.jahre, l)],
-        [T(l, 'Je Jahr', 'Per year'), eur(P.kschg.abfindung_1a_faktor * v.brutto, l)],
-      ],
+      rows: [[T(l, 'Je Jahr', 'Per year'), eur(P.kschg.abfindung_1a_faktor * v.brutto, l)]],
+      details: [[T(l, 'Volle Monate', 'Full months'), num(m, l)], [T(l, 'Angerechnete Jahre', 'Years counted'), num(a.jahre, l)]],
       note: T(l, 'Nur wenn der Arbeitgeber betriebsbedingt kündigt, die Abfindung im Schreiben anbietet und Sie die Klagefrist verstreichen lassen. Steuer und Sozialabgaben sind nicht abgezogen.', 'Only if the employer dismisses for operational reasons, offers the payment in the letter and you let the claim deadline pass. Tax and contributions are not deducted.'),
       sources: T(l, '§ 1a Abs. 1 und 2 KSchG.', 's. 1a(1) and (2) KSchG.'),
     };

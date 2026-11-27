@@ -12,9 +12,10 @@ export default (l: L): MiniSpec => ({
   ],
   run: (v) => {
     const m = brMitglieder(v.n), f = brFreistellungen(v.n);
-    if (!m) return { reponse: T(l, 'Nein, ein Betriebsrat ist hier nicht möglich', 'No, a works council is not possible here'), head: [T(l, 'Nötig: ständige wahlberechtigte Arbeitnehmer', 'Needed: permanent employees entitled to vote'), T(l, `mindestens ${num(P.basis.br_min_waehler, l)}`, `at least ${num(P.basis.br_min_waehler, l)}`)], verdict: true, rows: [], note: T(l, `Ein Betriebsrat braucht mindestens ${num(P.basis.br_min_waehler, l)} ständige wahlberechtigte Arbeitnehmer, davon ${num(P.basis.br_min_waehlbar, l)} wählbar.`, `A works council needs at least ${num(P.basis.br_min_waehler, l)} permanent employees entitled to vote, ${num(P.basis.br_min_waehlbar, l)} of them eligible to stand.`), sources: T(l, '§ 1 BetrVG.', 's. 1 BetrVG.') };
+    if (!m) return { reponse: T(l, 'Nein, ein Betriebsrat ist hier nicht möglich', 'No, a works council is not possible here'), ton: 'defavorable', head: [T(l, 'Nötig: ständige wahlberechtigte Arbeitnehmer', 'Needed: permanent employees entitled to vote'), T(l, `mindestens ${num(P.basis.br_min_waehler, l)}`, `at least ${num(P.basis.br_min_waehler, l)}`)], verdict: true, rows: [], note: T(l, `Ein Betriebsrat braucht mindestens ${num(P.basis.br_min_waehler, l)} ständige wahlberechtigte Arbeitnehmer, davon ${num(P.basis.br_min_waehlbar, l)} wählbar.`, `A works council needs at least ${num(P.basis.br_min_waehler, l)} permanent employees entitled to vote, ${num(P.basis.br_min_waehlbar, l)} of them eligible to stand.`), sources: T(l, '§ 1 BetrVG.', 's. 1 BetrVG.') };
     return {
       reponse: m === 1 ? T(l, 'Ja: eine Person (Betriebsobmann)', 'Yes: one person') : T(l, `Ja: ein Betriebsrat mit ${num(m, l)} Mitgliedern`, `Yes: a works council of ${num(m, l)} members`),
+      ton: 'favorable',
       head: [T(l, 'Ganz freigestellt', 'Released full-time'), f ? num(f, l) : T(l, 'keiner (unter 200 Beschäftigten)', 'none (under 200 employees)')],
       verdict: true,
       rows: [

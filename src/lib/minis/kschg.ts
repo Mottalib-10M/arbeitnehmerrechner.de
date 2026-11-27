@@ -6,6 +6,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Gilt das Kündigungsschutzgesetz für mich?', 'Does the Protection against Dismissal Act cover me?'),
   cta: '',
+  lignesLibres: 'verdict (loi applicable ou non), aucun montant',
   ensuite: { texte: T(l, `Kündigung erhalten? Die Klage muss innerhalb von ${P.frist.klage_wochen} Wochen ab Erhalt beim Arbeitsgericht sein.`, `Been dismissed? Your claim must reach the labour court within ${P.frist.klage_wochen} weeks of receiving the notice.`), lien: weiter(l, 'kuendigungsschutzklage', 'Letzten Tag für die Klage berechnen', 'Work out your last day to sue') },
   exemple: () => P.exemple.description[l],
   inputs: [
@@ -21,6 +22,7 @@ export default (l: L): MiniSpec => ({
     const wartezeitEnde = datum(addMonths(D(v.eintritt), k.wartezeit_monate), l);
     return {
       reponse: g.gilt ? T(l, 'Ja, er gilt für Sie', 'Yes, it covers you') : !g.betrieb ? T(l, 'Nein: Ihr Betrieb ist zu klein', 'No: your firm is too small') : T(l, `Noch nicht: Schutz ab ${wartezeitEnde}`, `Not yet: protected from ${wartezeitEnde}`),
+      ton: g.gilt ? 'favorable' : !g.betrieb ? 'defavorable' : 'attention',
       head: [T(l, 'Nötig', 'Needed'), T(l, `mehr als ${num(k.schwelle_neu, l)} Beschäftigte und mehr als ${num(k.wartezeit_monate, l)} Monate im Betrieb`, `more than ${num(k.schwelle_neu, l)} staff and more than ${num(k.wartezeit_monate, l)} months with the employer`)],
       verdict: true,
       alert: !g.betrieb ? T(l, `Kleinbetrieb: ${num(eff, l, 2)} Beschäftigte (Teilzeit anteilig gezählt), nötig sind mehr als ${num(k.schwelle_neu, l)}.`, `Small firm: ${num(eff, l, 2)} staff (part-timers counted pro rata), more than ${num(k.schwelle_neu, l)} are needed.`) : undefined,

@@ -1,0 +1,95 @@
+
+> arbeitnehmerrechner.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+19:50:33 [vite] Re-optimizing dependencies because lockfile has changed
+19:50:33 [types] Generated 365ms
+19:50:33 [build] output: "static"
+19:50:33 [build] mode: "static"
+19:50:33 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de/dist/
+19:50:33 [build] Collecting build info...
+19:50:33 [build] ✓ Completed in 400ms.
+19:50:33 [build] Building static entrypoints...
+19:50:36 [vite] ✓ built in 2.86s
+19:50:37 [vite] ✓ built in 848ms
+19:50:37 [build] Rearranging server assets...
+
+ generating static routes 
+19:50:37   ├─ /404.html (+13ms) 
+19:50:37   ├─ /de/cookies/index.html (+5ms) 
+19:50:37   ├─ /de/datenschutz/index.html (+5ms) 
+19:50:37   ├─ /de/impressum/index.html (+4ms) 
+19:50:37   ├─ /de/kontakt/index.html (+4ms) 
+19:50:37   ├─ /de/methode/index.html (+5ms) 
+19:50:37   ├─ /de/redaktionsgrundsaetze/index.html (+3ms) 
+19:50:37   ├─ /de/ueber-uns/index.html (+4ms) 
+19:50:37   ├─ /de/widget/index.html (+4ms) 
+19:50:37   ├─ /de/kuendigungsschutzklage/index.html (+26ms) 
+19:50:37   ├─ /de/kuendigungsschutzgesetz/index.html (+13ms) 
+19:50:37   ├─ /de/abmahnung/index.html (+5ms) 
+19:50:37   ├─ /de/arbeitszeugnis/index.html (+8ms) 
+19:50:37   ├─ /de/arbeitszeugnis-formulierungen/index.html (+5ms) 
+19:50:37   ├─ /de/qualifiziertes-arbeitszeugnis/index.html (+4ms) 
+19:50:37   ├─ /de/zwischenzeugnis/index.html (+4ms) 
+19:50:37   ├─ /de/zeugnisgenerator/index.html (+5ms) 
+19:50:37   ├─ /de/kuendigungsfrist-probezeit/index.html (+5ms) 
+19:50:37   ├─ /de/minijob-kuendigung/index.html (+5ms) 
+19:50:37   ├─ /de/sonderurlaub-todesfall/index.html (+3ms) 
+19:50:37   ├─ /de/ueberstunden/index.html (+6ms) 
+19:50:37   ├─ /de/arbeitszeitgesetz/index.html (+5ms) 
+19:50:37   ├─ /de/bundesurlaubsgesetz/index.html (+5ms) 
+19:50:37   ├─ /de/urlaubsanspruch-minijob/index.html (+4ms) 
+19:50:37   ├─ /de/resturlaub/index.html (+4ms) 
+19:50:37   ├─ /de/urlaub-verfaellt/index.html (+7ms) 
+19:50:37   ├─ /de/bildungsurlaub/index.html (+5ms) 
+19:50:37   ├─ /de/elternzeit-beantragen/index.html (+6ms) 
+19:50:37   ├─ /de/lohnfortzahlung/index.html (+6ms) 
+19:50:37   ├─ /de/krankmeldung-arbeitgeber/index.html (+5ms) 
+19:50:37   ├─ /de/kuendigungsschutz-schwangerschaft/index.html (+5ms) 
+19:50:37   ├─ /de/fristlose-kuendigung/index.html (+9ms) 
+19:50:37   ├─ /de/betriebsrat/index.html (+6ms) 
+19:50:37   ├─ /de/index.html (+11ms) 
+19:50:37   ├─ /embed/claim-deadline-calculator/index.html (+5ms) 
+19:50:37   ├─ /embed/klagefrist-rechner/index.html (+4ms) 
+19:50:37   ├─ /en/about/index.html (+4ms) 
+19:50:37   ├─ /en/contact/index.html (+3ms) 
+19:50:37   ├─ /en/cookies/index.html (+3ms) 
+19:50:37   ├─ /en/editorial-policy/index.html (+3ms) 
+19:50:37   ├─ /en/legal-notice/index.html (+3ms) 
+19:50:37   ├─ /en/method/index.html (+5ms) 
+19:50:37   ├─ /en/privacy/index.html (+4ms) 
+19:50:37   ├─ /en/widget/index.html (+4ms) 
+19:50:37   ├─ /en/unfair-dismissal-claim/index.html (+5ms) 
+19:50:37   ├─ /en/protection-against-dismissal-act/index.html (+6ms) 
+19:50:37   ├─ /en/written-warning/index.html (+4ms) 
+19:50:37   ├─ /en/job-reference/index.html (+5ms) 
+19:50:37   ├─ /en/reference-wording/index.html (+7ms) 
+19:50:37   ├─ /en/qualified-reference/index.html (+5ms) 
+19:50:37   ├─ /en/interim-reference/index.html (+7ms) 
+19:50:37   ├─ /en/reference-generator/index.html (+11ms) 
+19:50:37   ├─ /en/notice-period-probation/index.html (+6ms) 
+19:50:37   ├─ /en/mini-job-dismissal/index.html (+4ms) 
+19:50:37   ├─ /en/bereavement-leave/index.html (+4ms) 
+19:50:37   ├─ /en/overtime-pay/index.html (+5ms) 
+19:50:37   ├─ /en/working-hours-act/index.html (+5ms) 
+19:50:37   ├─ /en/federal-holidays-act/index.html (+5ms) 
+19:50:37   ├─ /en/mini-job-holiday-entitlement/index.html (+4ms) 
+19:50:37   ├─ /en/payment-for-unused-holiday/index.html (+6ms) 
+19:50:37   ├─ /en/when-holiday-lapses/index.html (+5ms) 
+19:50:37   ├─ /en/educational-leave/index.html (+4ms) 
+19:50:37   ├─ /en/request-parental-leave/index.html (+6ms) 
+19:50:37   ├─ /en/sick-pay/index.html (+6ms) 
+19:50:37   ├─ /en/sick-note-employer/index.html (+4ms) 
+19:50:37   ├─ /en/pregnancy-dismissal-protection/index.html (+4ms) 
+19:50:37   ├─ /en/summary-dismissal/index.html (+6ms) 
+19:50:37   ├─ /en/works-council/index.html (+6ms) 
+19:50:37   ├─ /en/index.html (+16ms) 
+19:50:37   ├─ /index.html (+12ms) 
+19:50:37 ✓ Completed in 464ms.
+
+19:50:37 [build] ✓ Completed in 4.32s.
+19:50:37 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+19:50:37 [build] 70 page(s) built in 4.79s
+19:50:37 [build] Complete!
+typo-nbsp: 2 espace(s) rendue(s) insécable(s) dans 1 page(s)
+check-snippets : 54 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes

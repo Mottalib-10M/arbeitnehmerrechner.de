@@ -15,6 +15,7 @@ export default (l: L): MiniSpec => ({
     const r = verfall(v.jahr, v.hinweis === 1, v.krank === 2 ? 'ganz' : v.krank === 3 ? 'spaeter' : 'nein');
     return {
       reponse: r.verfaellt ? T(l, `Ja, er verfällt am ${datum(r.am, l)}`, `Yes, it lapses on ${datum(r.am, l)}`) : T(l, 'Nein, er verfällt nicht', 'No, it does not lapse'),
+      ton: r.verfaellt ? 'attention' : undefined,
       head: r.uebertrag ? [T(l, 'Bei Übertragung aus dringenden Gründen: bis', 'If carried over for urgent reasons: until'), datum(r.uebertrag, l)] : [T(l, 'Gesetzlicher Urlaub aus', 'Statutory holiday from'), String(v.jahr)],
       verdict: true,
       rows: [],

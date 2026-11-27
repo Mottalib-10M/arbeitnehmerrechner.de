@@ -1,6 +1,6 @@
 # Plan de test — arbeitnehmerrechner.de (site n° 12, droits du salarié, DE + EN)
 
-État au 2026-11-27, après le portage du correctif D (factory du 27/11). Gestes des choix : boutons `[data-choix=…]`.
+État au 2026-11-27 soir, tour 03 : correctifs D3 à D9 portés, Sonderurlaub corrigé (§ 29 Abs. 3 TVöD). Gestes des choix : boutons `[data-choix=…]`.
 
 ## Réglages
 
@@ -24,8 +24,8 @@ bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
 - Identifiant d'un champ : `outil-<mini>-<champ>` sur une page outil, `home-rechte-<champ>` sur l'accueil.
 - Liste déroulante (plus de 5 options) : `choisir=#<id>=<valeur>`.
 - Choix en boutons (5 options au plus, Oui / Non compris) : `[data-boutons] button[data-choix=<valeur>]` ; viser l'outil du haut :
-  `cliquer=#outil [data-choix="2"]`. Le bouton choisi porte `aria-pressed="true"` ; tant que rien n'est choisi, aucun
-  bouton n'est enfoncé et « Beispiel: … » est écrit dessous (correctif D).
+  `cliquer=#outil [data-choix="2"]`. Le bouton choisi porte `aria-pressed="true"` ; depuis D8, le bouton d'exemple est
+  enfoncé à l'arrivée (`data-par-exemple`), un champ `choisir` n'a aucun bouton enfoncé.
 - Replis sous le résultat (« Details », « Quellen ») : capturés tout seuls dans l'image « -replis » ; `ouvrir=#outil details` pour un repli précis.
 - Ne pas mettre de `|` dans un sélecteur (c'est le séparateur des gestes).
 
@@ -42,7 +42,7 @@ Portrait : 45 ans, employée dans une entreprise de 60 personnes depuis le 1er s
        '/de/kuendigungsschutzgesetz/|taper=#outil-kschg-vollzeit=60|taper=#outil-kschg-eintritt=2015-09-01'
 ```
 
-Attendu, page 1 : « Klage muss beim Arbeitsgericht sein bis » **Montag, 7. Dezember 2026** ; totaux par scénario : mit Anwalt, Vergleich 2.739,38 € ; Urteil gewonnen 1.963,50 € ; Urteil verloren 2.529,50 € ; ohne Anwalt, Urteil verloren 566,00 € ; Streitwert 9.600 € (Rechengrundlage) ; « Nächster Schritt » : Klage einreichen, Rechtsantragstelle, lien « Gilt das Kündigungsschutzgesetz für mich? Jetzt prüfen → » ; bloc « Beispiel » de la page replié.
+Attendu, page 1 : « Klage muss beim Arbeitsgericht sein bis » **Montag, 7. Dezember 2026** ; totaux par scénario : mit Anwalt, Vergleich 2.739,38 € ; Urteil gewonnen « Sie zahlen trotzdem Ihren Anwalt » 1.963,50 € ; Urteil verloren 2.529,50 € ; ohne Anwalt, Urteil verloren 566,00 € ; Streitwert 9.600 € dans « Details » ; « Nächster Schritt » : Klage einreichen, Rechtsantragstelle, lien « Gilt das Kündigungsschutzgesetz für mich? Jetzt prüfen → » ; bloc « Beispiel » de la page replié.
 Attendu, page 2 : réponse en gros **Ja, er gilt für Sie** ; dessous « Nötig: mehr als 10 Beschäftigte und mehr als 6 Monate im Betrieb » ; Ihr Betrieb zählt 60 Beschäftigte ; Monate im Betrieb 134 ; étape suivante : Klage innerhalb von 3 Wochen, lien vers la Klagefrist.
 
 ### 2. Jeune pressé, 24 ans — Jonas, premier emploi
@@ -55,7 +55,7 @@ Portrait : 24 ans, a commencé un nouveau poste le 2 novembre 2026, tombe malade
 
 (Le choix « Wegen derselben Krankheit … schon krankgeschrieben? » reste sur **Nein**, valeur par défaut.)
 
-Attendu : réponse en gros **Noch nicht: Ihr Arbeitgeber zahlt erst ab Montag, 30. November 2026** ; dessous « Dann zahlt er bis einschließlich: Sonntag, 10. Januar 2027 » ; alerte « Vor diesem Tag zahlt Ihr Arbeitgeber nichts … » ; höchstens noch 42 Kalendertage ; Krankengeld ab 11. Januar 2027 ; étape suivante « Melden Sie sich sofort bei Ihrem Arbeitgeber krank und fragen Sie Ihre Krankenkasse … » + lien « Bis wann muss die Krankschreibung da sein? → » ; bloc « Beispiel » replié.
+Attendu : réponse en gros **Noch nicht: Ihr Arbeitgeber zahlt erst ab Montag, 30. November 2026** ; dessous « Dann zahlt er, solange Sie krankgeschrieben sind, höchstens bis einschließlich: Sonntag, 10. Januar 2027 » ; alerte « Vor diesem Tag zahlt Ihr Arbeitgeber nichts … » ; höchstens noch 42 Kalendertage ; Krankengeld ab 11. Januar 2027 ; étape suivante « Melden Sie sich sofort bei Ihrem Arbeitgeber krank und fragen Sie Ihre Krankenkasse … » + lien « Bis wann muss die Krankschreibung da sein? → » ; bloc « Beispiel » replié.
 
 ### 3. Senior méfiant, 61 ans — Helga, employée de mairie (lit l'allemand couramment)
 
@@ -68,7 +68,7 @@ Portrait : 61 ans, employée administrative d'une ville (convention TVöD) depui
 
 (`data-choix=2` = « Stadt, Gemeinde, Landkreis oder Bund (Tarifvertrag TVöD) », sigles expliqués sous les boutons ; option 4 de la liste = « Mutter oder Vater ».)
 
-Attendu, page 1 : réponse en gros **Ja: 2 bezahlte freie Arbeitstage** ; dessous « In dringenden Fällen zusätzlich, wenn der Arbeitgeber zustimmt (kein Anspruch): bis zu 3 Tage » ; étape suivante « Sagen Sie Ihrer Personalabteilung Bescheid … ».
+Attendu, page 1 : pastille « JA », réponse en gros **Ja: 2 bezahlte freie Arbeitstage** ; dessous « Entgelt: wird für diese Tage weitergezahlt » (plus de « zusätzlich … bis zu 3 Tage ») ; étape suivante « Sagen Sie Ihrer Personalabteilung Bescheid … ».
 Attendu, accueil : réponse en gros **Ja, das Kündigungsschutzgesetz gilt für Sie** ; Mindesturlaub 20 Arbeitstage ; Lohn bei Krankheit bis 6 Wochen ; gesetzliche Frist mindestens 7 Monate zum Monatsende ; Betriebsrat möglich ja ; étape suivante (Klage innerhalb von 3 Wochen) + lien « Letzten Tag für die Klage berechnen → ».
 
 ## À dire aux testeurs (consigne)

@@ -5,6 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Kündigung im Minijob: Frist und Schutz', 'Dismissal in a mini-job: notice and protection'),
   cta: '',
+  lignesLibres: 'délai et date de fin, aucun montant',
   ensuite: { texte: T(l, `Halten Sie eine Kündigung des Arbeitgebers für unwirksam, muss Ihre Klage innerhalb von ${P.frist.klage_wochen} Wochen ab Erhalt beim Arbeitsgericht sein.`, `If you think the employer’s notice is invalid, your claim must reach the labour court within ${P.frist.klage_wochen} weeks of receipt.`), lien: weiter(l, 'kuendigungsschutzklage', 'Letzten Tag für die Klage und Kosten berechnen', 'Work out your last day to sue and the costs') },
   exemple: (v) => T(l, `Beispiel: Minijob seit ${datum(D(v.eintritt), l)}, Kündigung erhalten am ${datum(D(v.zugang), l)}`, `Example: mini-job since ${datum(D(v.eintritt), l)}, notice received on ${datum(D(v.zugang), l)}`),
   inputs: [

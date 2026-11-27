@@ -5,6 +5,7 @@ const FALL = { voll: ['voller Jahresurlaub', 'full annual holiday'], a: ['Teilur
 export default (l: L): MiniSpec => ({
   title: T(l, 'Urlaub im Jahr des Eintritts oder Austritts', 'Holiday in the year you start or leave'),
   cta: '',
+  lignesLibres: 'jours de congé, aucun montant',
   ensuite: { texte: T(l, 'Wechseln Sie die Stelle, lassen Sie sich vom alten Arbeitgeber bescheinigen, wie viel Urlaub Sie in diesem Jahr schon bekommen haben: Er wird angerechnet.', 'If you change jobs, ask your old employer for a certificate of the holiday you have already had this year: it is set off.') },
   exemple: (v) => T(l, `Beispiel: Eintritt am ${datum(D(v.eintritt), l)}, ${num(v.jahresurlaub, l)} Urlaubstage im Jahr`, `Example: start on ${datum(D(v.eintritt), l)}, ${num(v.jahresurlaub, l)} days of holiday a year`),
   inputs: [

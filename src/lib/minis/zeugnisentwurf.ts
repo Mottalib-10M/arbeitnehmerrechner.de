@@ -6,6 +6,7 @@ export default (l: L): MiniSpec => {
   return {
     title: T(l, 'Zeugnisentwurf erstellen', 'Draft a reference'),
     cta: '',
+    lignesLibres: 'texte de certificat, aucun montant',
     ensuite: { texte: T(l, 'Öffnen Sie „Details“, kopieren Sie den Text, ersetzen Sie die Klammern und beschreiben Sie die Tätigkeiten konkret.', 'Open “Details”, copy the text, fill in the brackets and describe the duties concretely.') },
     exemple: T(l, `Beispiel: beschäftigt seit ${datum(EX.eintritt, l)}, Leistung gut, Verhalten gut, Ausscheiden auf eigenen Wunsch`, `Example: employed since ${datum(EX.eintritt, l)}, performance good, conduct good, leaving at own request`),
     inputs: [

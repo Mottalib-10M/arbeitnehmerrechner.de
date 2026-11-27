@@ -7,7 +7,7 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Welche Rechte gelten für mich?', 'Which rights apply to me?'),
   cta: '',
   ensuite: { texte: T(l, `Kündigung erhalten? Dann zählt jeder Tag: Die Klage muss innerhalb von ${P.frist.klage_wochen} Wochen ab Erhalt beim Arbeitsgericht sein.`, `Been dismissed? Every day counts: your claim must reach the labour court within ${P.frist.klage_wochen} weeks of receipt.`), lien: weiter(l, 'kuendigungsschutzklage', 'Letzten Tag für die Klage berechnen', 'Work out your last day to sue') },
-  exemple: () => P.exemple.description[l],
+  exemple: (v) => T(l, `Beispiel: ${num(v.tageWoche, l)} Arbeitstage pro Woche, seit ${datum(D(v.eintritt), l)} in einem Betrieb mit ${num(v.beschaeftigte, l)} Beschäftigten`, `Example: ${num(v.tageWoche, l)} working days a week, since ${datum(D(v.eintritt), l)} in a business with ${num(v.beschaeftigte, l)} staff`),
   inputs: [
     { id: 'beschaeftigte', label: T(l, 'Beschäftigte im Betrieb (ohne Auszubildende)', 'Staff in the business (without apprentices)'), def: EX.beschaeftigte, max: 100000, help: T(l, 'Eine ungefähre Zahl genügt; Teilzeit bis 20 Stunden zählt halb, bis 30 Stunden zu drei Vierteln', 'A rough number will do; part-timers up to 20 hours count half, up to 30 hours three quarters'), decimals: 2 },
     { id: 'eintritt', label: T(l, 'Beschäftigt seit', 'Employed since'), def: J(EX.eintritt), date: true },
@@ -22,6 +22,7 @@ export default (l: L): MiniSpec => ({
     const m = arbeitgeberMonate(jahre);
     return {
       reponse: k.gilt ? T(l, 'Ja, das Kündigungsschutzgesetz gilt für Sie', 'Yes, the Protection against Dismissal Act covers you') : !k.wartezeit ? T(l, `Noch nicht: Das Kündigungsschutzgesetz gilt erst nach ${P.kschg.wartezeit_monate} Monaten im Betrieb`, `Not yet: the Protection against Dismissal Act applies only after ${P.kschg.wartezeit_monate} months with the employer`) : T(l, 'Nein: Ihr Betrieb ist zu klein für das Kündigungsschutzgesetz', 'No: your business is too small for the Protection against Dismissal Act'),
+      ton: k.gilt ? 'favorable' : !k.wartezeit ? 'attention' : 'defavorable',
       head: [T(l, 'Nötig', 'Needed'), T(l, `mehr als ${num(P.kschg.schwelle_neu, l)} Beschäftigte und mehr als ${num(P.kschg.wartezeit_monate, l)} Monate im Betrieb`, `more than ${num(P.kschg.schwelle_neu, l)} staff and more than ${num(P.kschg.wartezeit_monate, l)} months with the employer`)],
       verdict: true,
       alert: k.wartezeit && !k.betrieb ? T(l, 'Kleinbetrieb: das Gericht prüft keinen Kündigungsgrund (Ausnahme für Altbeschäftigte von vor 2004).', 'Small business: the court does not review the reason for dismissal (exception for staff hired before 2004).') : undefined,

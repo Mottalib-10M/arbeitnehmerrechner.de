@@ -16,8 +16,10 @@ export default (l: L): MiniSpec => ({
     const a = zwischenzeugnisAnspruch(v.grund, v.tarif);
     return {
       reponse: { ja: T(l, 'Ja, Sie haben Anspruch', 'Yes, you are entitled'), wahrscheinlich: T(l, 'Wahrscheinlich ja', 'Probably yes'), nein: T(l, 'Eher nein', 'Probably not') }[a],
+      ton: ({ ja: 'favorable', wahrscheinlich: 'attention', nein: 'defavorable' } as const)[a],
       head: [T(l, 'Rechtsgrundlage', 'Legal basis'), a === 'ja' ? T(l, 'Tarifvertrag: triftiger Grund genügt', 'Collective agreement: a good reason suffices') : a === 'wahrscheinlich' ? T(l, 'kein Gesetz, berechtigtes Interesse', 'no statute, legitimate interest') : T(l, 'ohne Anlass meist kein Anspruch', 'usually no right without a reason')],
       verdict: true,
+      ensuite: a === 'nein' ? { texte: T(l, 'Fragen Sie trotzdem freundlich schriftlich nach.', 'Ask politely in writing anyway.') } : undefined,
       rows: [
         [T(l, 'Ausstellung', 'Issue'), a === 'ja' ? T(l, 'unverzüglich', 'without undue delay') : T(l, 'in angemessener Zeit', 'within a reasonable time')],
       ],
