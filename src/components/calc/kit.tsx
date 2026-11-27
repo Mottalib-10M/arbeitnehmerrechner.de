@@ -97,7 +97,7 @@ export function Head({ label, value, sub, rappel, verdict = false, reponse }: { 
       <p className="text-sm font-medium text-navy-700">{label}</p>
       {masque
         ? <p data-verdict-attente className="mt-1 text-lg font-semibold text-navy-900">{libellesTrame(lang).verdictAttente}</p>
-        : <p className={`tabular-nums mt-1 font-bold text-navy-900 hyphens-auto [overflow-wrap:break-word] ${phrase ? `${tailleTitre(value, 'text-2xl')} leading-snug` : tailleTitre(value, 'text-4xl')}`}>{value}</p>}
+        : <p className={`tabular-nums mt-1 font-bold text-navy-900 hyphens-manual [overflow-wrap:break-word] ${phrase ? `${tailleTitre(value, 'text-2xl')} leading-snug` : tailleTitre(value, 'text-4xl')}`}>{value}</p>}
       {sub && !masque && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
     </>
   );

@@ -1,0 +1,28 @@
+01 / → /de/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /de/kuendigungsschutzklage/
+03 même page, replis ouverts (« 03-de-kuendigungsschutzklage-replis-… »)
+04 /de/lohnfortzahlung/
+04 même page, replis ouverts (« 04-de-lohnfortzahlung-replis-… »)
+05 /de/sonderurlaub-todesfall/
+05 même page, replis ouverts (« 05-de-sonderurlaub-todesfall-replis-… »)
+06 /de/arbeitszeugnis/
+06 même page, replis ouverts (« 06-de-arbeitszeugnis-replis-… »)
+07 /de/resturlaub/
+07 même page, replis ouverts (« 07-de-resturlaub-replis-… »)
+08 /de/elternzeit-beantragen/
+08 même page, replis ouverts (« 08-de-elternzeit-beantragen-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /de/kuendigungsschutzklage/ (gestes : taper=#outil-klagefrist-zugang=2026-11-16 · taper=#outil-klagefrist-brutto=3200)
+09 même page, replis ouverts (« 09-de-kuendigungsschutzklage-2026-11-16-320-replis-… »)
+10 /de/kuendigungsschutzgesetz/ (gestes : taper=#outil-kschg-vollzeit=60 · taper=#outil-kschg-eintritt=2015-09-01)
+10 même page, replis ouverts (« 10-de-kuendigungsschutzgesetz-60-2015-09-01-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+11 /de/lohnfortzahlung/ (gestes : taper=#outil-lohnfortzahlung-beginn=2026-11-23 · taper=#outil-lohnfortzahlung-eintritt=2026-11-02)
+11 même page, replis ouverts (« 11-de-lohnfortzahlung-2026-11-23-2026-11-02-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+12 /de/sonderurlaub-todesfall/ (gestes : cliquer=#outil [data-choix="2"] · choisir=#outil-sonderurlaub-wer=4)
+12 même page, replis ouverts (« 12-de-sonderurlaub-todesfall-2-4-replis-… »)
+13 /de/ (gestes : taper=#home-rechte-beschaeftigte=180 · taper=#home-rechte-eintritt=1998-04-01)
+13 même page, replis ouverts (« 13-de-180-1998-04-01-replis-… »)

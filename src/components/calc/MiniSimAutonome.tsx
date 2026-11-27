@@ -145,7 +145,7 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
             <p className="text-sm font-medium" style={{ color: C.muted }}>{out.head[0]}</p>
             {masque
               ? <p data-verdict-attente className="mt-1 text-base font-semibold" style={{ color: C.text }}>{lib.verdictAttente}</p>
-              : <p className={`tabular-nums mt-1 font-bold hyphens-auto [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`} style={{ color: C.text }}>{out.head[1]}</p>}
+              : <p className={`tabular-nums mt-1 font-bold hyphens-manual [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`} style={{ color: C.text }}>{out.head[1]}</p>}
           </>)}
           {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 pl-2 text-sm font-semibold" style={{ borderColor: '#f59e0b', color: C.text }}>{out.alert}</p>}
           {!masque && <table className="mt-3 w-full text-sm"><tbody>

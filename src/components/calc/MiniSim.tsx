@@ -147,7 +147,7 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
               <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>
               {masque
                 ? <p data-verdict-attente className="mt-1 text-base font-semibold text-navy-900">{lib.verdictAttente}</p>
-                : <p className={`tabular-nums mt-1 font-bold text-navy-900 hyphens-auto [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`}>{out.head[1]}</p>}
+                : <p className={`tabular-nums mt-1 font-bold text-navy-900 hyphens-manual [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`}>{out.head[1]}</p>}
             </>)}
             {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             {!masque && <Lignes rows={out.rows} />}
