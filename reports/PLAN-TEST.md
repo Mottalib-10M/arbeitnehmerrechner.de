@@ -1,17 +1,17 @@
 # Plan de test — arbeitnehmerrechner.de (site n° 12, droits du salarié, DE + EN)
 
-État au 2026-11-26, après relecture. Rien de ce plan n'a été exécuté (pas de navigateur dans ce lot).
+État au 2026-11-27, après le portage du correctif D (factory du 27/11). Gestes des choix : boutons `[data-choix=…]`.
 
 ## Réglages
 
-- Port : **6412** (`npm run preview` = `astro preview --host 127.0.0.1 --port 6412`).
+- Port : **auto** (port libre choisi sous le verrou par `check-puis-captures.sh`).
 - Langue du test : `--langue=de-DE` (fuseau Europe/Berlin). Second passage facultatif en anglais : `--langue=en-GB`, chemins `/en/…`.
 - Site : `--site=arbeitnehmerrechner.de`.
 - Lancement (sous le verrou, contrôles navigateur d'abord) :
 
 ```
 bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
-  ~/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de 6412 \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de auto \
   ~/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de/reports/test-naif-2026-11-XX/captures \
   --langue=de-DE --site=arbeitnehmerrechner.de \
   / /de/kuendigungsschutzklage/ /de/lohnfortzahlung/ /de/sonderurlaub-todesfall/ /de/arbeitszeugnis/ /de/resturlaub/ /de/elternzeit-beantragen/ \
@@ -23,9 +23,9 @@ bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
 - Champ nombre ou date : `taper=#<id>=<valeur>`. Une date se tape au format ISO `AAAA-MM-JJ` (champ `type="date"`).
 - Identifiant d'un champ : `outil-<mini>-<champ>` sur une page outil, `home-rechte-<champ>` sur l'accueil.
 - Liste déroulante (plus de 5 options) : `choisir=#<id>=<valeur>`.
-- Choix en boutons (5 options au plus) : ce sont des `[data-boutons] button`, sans identifiant. Viser le groupe par son rang parmi les `fieldset[data-boutons]` de l'outil et le bouton par son rang :
-  `cliquer=#outil fieldset[data-boutons]:nth-of-type(1) button:nth-child(2)`.
-  Le bouton choisi porte `aria-pressed="true"` (à relire sur la capture).
+- Choix en boutons (5 options au plus, Oui / Non compris) : `[data-boutons] button[data-choix=<valeur>]` ; viser l'outil du haut :
+  `cliquer=#outil [data-choix="2"]`. Le bouton choisi porte `aria-pressed="true"` ; tant que rien n'est choisi, aucun
+  bouton n'est enfoncé et « Beispiel: … » est écrit dessous (correctif D).
 - Replis sous le résultat (« Details », « Quellen ») : capturés tout seuls dans l'image « -replis » ; `ouvrir=#outil details` pour un repli précis.
 - Ne pas mettre de `|` dans un sélecteur (c'est le séparateur des gestes).
 
@@ -42,8 +42,8 @@ Portrait : 45 ans, employée dans une entreprise de 60 personnes depuis le 1er s
        '/de/kuendigungsschutzgesetz/|taper=#outil-kschg-vollzeit=60|taper=#outil-kschg-eintritt=2015-09-01'
 ```
 
-Attendu, page 1 : « Klage muss beim Arbeitsgericht sein bis » **7. Dezember 2026** ; Streitwert 9.600 € ; Ihr Anwalt bei Vergleich 2.739,38 € ; bei Urteil 1.963,50 € ; Gerichtskosten bei Urteil 566,00 € ; bei Vergleich 0 € ; lien « Gilt das Kündigungsschutzgesetz für mich? Jetzt prüfen → ».
-Attendu, page 2 : « Allgemeiner Kündigungsschutz » **Ja, er gilt** ; Beschäftigte 60,00 ; Schwelle mehr als 10 ; lien vers la Klagefrist.
+Attendu, page 1 : « Klage muss beim Arbeitsgericht sein bis » **Montag, 7. Dezember 2026** ; totaux par scénario : mit Anwalt, Vergleich 2.739,38 € ; Urteil gewonnen 1.963,50 € ; Urteil verloren 2.529,50 € ; ohne Anwalt, Urteil verloren 566,00 € ; Streitwert 9.600 € (Rechengrundlage) ; « Nächster Schritt » : Klage einreichen, Rechtsantragstelle, lien « Gilt das Kündigungsschutzgesetz für mich? Jetzt prüfen → » ; bloc « Beispiel » de la page replié.
+Attendu, page 2 : réponse en gros **Ja, er gilt für Sie** ; dessous « Nötig: mehr als 10 Beschäftigte und mehr als 6 Monate im Betrieb » ; Ihr Betrieb zählt 60 Beschäftigte ; Monate im Betrieb 134 ; étape suivante : Klage innerhalb von 3 Wochen, lien vers la Klagefrist.
 
 ### 2. Jeune pressé, 24 ans — Jonas, premier emploi
 
@@ -55,21 +55,21 @@ Portrait : 24 ans, a commencé un nouveau poste le 2 novembre 2026, tombe malade
 
 (Le choix « Wegen derselben Krankheit … schon krankgeschrieben? » reste sur **Nein**, valeur par défaut.)
 
-Attendu : « Ihr Arbeitgeber zahlt bis einschließlich » **Sonntag, 10. Januar 2027** ; alerte « In den ersten 4 Wochen des Arbeitsverhältnisses zahlt der Arbeitgeber noch nicht … » ; Wartezeit erfüllt, Zahlung ab 30. November 2026 ; Bezahlte Krankheitstage noch offen 42 ; Danach Krankengeld ab 11. Januar 2027 ; lien « Bis wann muss die Krankschreibung da sein? → ».
+Attendu : réponse en gros **Noch nicht: Ihr Arbeitgeber zahlt erst ab Montag, 30. November 2026** ; dessous « Dann zahlt er bis einschließlich: Sonntag, 10. Januar 2027 » ; alerte « Vor diesem Tag zahlt Ihr Arbeitgeber nichts … » ; höchstens noch 42 Kalendertage ; Krankengeld ab 11. Januar 2027 ; étape suivante « Melden Sie sich sofort bei Ihrem Arbeitgeber krank und fragen Sie Ihre Krankenkasse … » + lien « Bis wann muss die Krankschreibung da sein? → » ; bloc « Beispiel » replié.
 
 ### 3. Senior méfiant, 61 ans — Helga, employée de mairie (lit l'allemand couramment)
 
 Portrait : 61 ans, employée administrative d'une ville (convention TVöD) depuis le 1er avril 1998, 180 collègues, 5 jours par semaine. Téléphone pour WhatsApp et la météo, lit lentement, se méfie de l'e-mail, ne comprend pas les sigles. Sa mère vient de mourir. Sa question : « ai-je droit à des jours payés pour l'enterrement ? » Second essai (réponse qui dépend de l'ancienneté) : ses droits sur l'accueil.
 
 ```
---neuf '/de/sonderurlaub-todesfall/|cliquer=#outil fieldset[data-boutons]:nth-of-type(1) button:nth-child(2)|choisir=#outil-sonderurlaub-wer=4'
+--neuf '/de/sonderurlaub-todesfall/|cliquer=#outil [data-choix="2"]|choisir=#outil-sonderurlaub-wer=4'
        '/de/|taper=#home-rechte-beschaeftigte=180|taper=#home-rechte-eintritt=1998-04-01'
 ```
 
-(Bouton 2 = « TVöD (Bund, Kommunen) » ; option 4 de la liste = « Mutter oder Vater ».)
+(`data-choix=2` = « Stadt, Gemeinde, Landkreis oder Bund (Tarifvertrag TVöD) », sigles expliqués sous les boutons ; option 4 de la liste = « Mutter oder Vater ».)
 
-Attendu, page 1 : « Bezahlte freie Tage » **2 Arbeitstage** ; Weitere Tage nach Ermessen bis zu 3.
-Attendu, accueil : « Kündigungsschutzgesetz » **gilt für Sie** ; Mindesturlaub 20 Arbeitstage ; Lohn bei Krankheit bis 6 Wochen ; Kündigungsfrist des Arbeitgebers 7 Monate zum Monatsende ; Betriebsrat möglich ja ; lien « Kündigung erhalten? Letzten Tag für die Klage berechnen → ».
+Attendu, page 1 : réponse en gros **Ja: 2 bezahlte freie Arbeitstage** ; dessous « In dringenden Fällen zusätzlich, wenn der Arbeitgeber zustimmt (kein Anspruch): bis zu 3 Tage » ; étape suivante « Sagen Sie Ihrer Personalabteilung Bescheid … ».
+Attendu, accueil : réponse en gros **Ja, das Kündigungsschutzgesetz gilt für Sie** ; Mindesturlaub 20 Arbeitstage ; Lohn bei Krankheit bis 6 Wochen ; gesetzliche Frist mindestens 7 Monate zum Monatsende ; Betriebsrat möglich ja ; étape suivante (Klage innerhalb von 3 Wochen) + lien « Letzten Tag für die Klage berechnen → ».
 
 ## À dire aux testeurs (consigne)
 

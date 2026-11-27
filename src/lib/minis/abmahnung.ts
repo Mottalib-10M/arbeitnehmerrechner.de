@@ -13,15 +13,16 @@ export default (l: L): MiniSpec => {
   return {
     title: T(l, 'Abmahnung prüfen: fünf Fragen', 'Check a written warning: five questions'),
     cta: '',
+    ensuite: { texte: T(l, 'Sie können jederzeit eine Gegendarstellung schreiben und verlangen, dass sie zur Personalakte genommen wird.', 'You can always write your own statement and ask for it to be added to your personnel file.') },
     inputs: Object.entries(fragen).map(([id, [q]]) => jaNein(l, id, q)),
     run: (v) => {
       const r = abmahnungPruefen(v as never);
       return {
-        head: [T(l, 'Ihre Abmahnung', 'Your warning letter'), r.ermahnung ? T(l, 'eher nur eine Ermahnung', 'only a reprimand, it seems') : r.angreifbar ? T(l, 'angreifbar', 'open to challenge') : T(l, 'formal stimmig', 'formally sound')],
+        reponse: r.ermahnung ? T(l, 'Eher nur eine Ermahnung', 'Only a reprimand, it seems') : r.angreifbar ? T(l, 'Angreifbar: Ihre Abmahnung hat Schwachstellen', 'Open to challenge: your warning has weak points') : T(l, 'Formal stimmig', 'Formally sound'),
+        head: [T(l, 'Punkte, die halten', 'Points that hold'), `${num(r.halten, l)} / ${num(5, l)}`],
         verdict: true,
-        alert: r.angreifbar ? T(l, 'Verlangen Sie schriftlich die Entfernung aus der Personalakte und setzen Sie eine Frist.', 'Ask in writing for it to be removed from your personnel file and set a deadline.') : undefined,
+        ensuite: r.angreifbar ? { texte: T(l, 'Verlangen Sie schriftlich die Entfernung aus der Personalakte und setzen Sie eine Frist.', 'Ask in writing for it to be removed from your personnel file and set a deadline.') } : undefined,
         rows: [
-          [T(l, 'Punkte, die halten', 'Points that hold'), `${num(r.halten, l)} / ${num(5, l)}`],
           ...r.schwach.map((k): [string, string] => [fragen[k][1], T(l, 'Schwachstelle', 'weak point')]),
           [T(l, 'Gegendarstellung zur Personalakte', 'Your own statement on file'), T(l, 'immer möglich', 'always possible')],
         ],

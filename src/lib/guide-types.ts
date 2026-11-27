@@ -40,6 +40,8 @@ export interface PageText {
   intro: string | ((h: Helpers) => string);
   /** Bloc placé juste sous l'outil. */
   sousOutil?: (h: Helpers) => string;
+  /** Exemple chiffré de la page, sous l'outil, dans <Exemple> (trame 2026-11-27) : replié dès la première saisie. */
+  exemple?: (h: Helpers) => { titre: string; html: string };
   /** Bloc citable : UN paragraphe d'au moins 120 mots (RECETTE §21). */
   resume: (h: Helpers) => string;
   faqs: (h: Helpers) => FAQ[];

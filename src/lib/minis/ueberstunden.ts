@@ -6,6 +6,7 @@ const ART: Zeitart[] = ['normal', 'nacht', 'sonntag', 'feiertag', 'hochfest'];
 export default (l: L): MiniSpec => ({
   title: T(l, 'Was bringen meine Überstunden?', 'What is my overtime worth?'),
   cta: '',
+  ensuite: { texte: T(l, 'Schauen Sie in Arbeitsvertrag, Tarifvertrag oder Betriebsvereinbarung: Dort steht, ob Überstunden bezahlt werden und mit welchem Zuschlag.', 'Check your contract, collective agreement or works agreement: it says whether overtime is paid and with what premium.') },
   exemple: (v) => T(l, `Beispiel: ${num(v.std, l)} Überstunden bei ${eur(v.brutto, l)} brutto und ${num(v.woche, l)} Wochenstunden`, `Example: ${num(v.std, l)} hours of overtime on ${eur(v.brutto, l)} gross and ${num(v.woche, l)} hours a week`),
   inputs: [
     { id: 'std', label: T(l, 'Überstunden im Monat', 'Overtime hours this month'), def: 10, unit: 'h', max: 300, decimals: 2 },
@@ -26,7 +27,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Davon steuerfrei', 'Of which tax-free'), art === 'normal' ? T(l, 'nichts (nur Nacht, Sonntag, Feiertag)', 'nothing (night, Sunday, holiday only)') : `${eur(r.steuerfrei, l, 2)} (${T(l, 'bis', 'up to')} ${pct(r.satz, l, 0)})`],
       ],
       alert: sl < ml ? T(l, `Ihr Stundenlohn liegt unter dem Mindestlohn von ${eur(ml, l, 2)}.`, `Your hourly rate is below the minimum wage of ${eur(ml, l, 2)}.`) : undefined,
-      note: T(l, `Ob Überstunden bezahlt werden und mit welchem Zuschlag, regeln Vertrag, Tarifvertrag oder Betriebsvereinbarung. Steuerfrei ist nur der Zuschlag für tatsächliche Nacht-, Sonntags- oder Feiertagsarbeit, berechnet auf höchstens ${eur(P.zuschlag3b.grundlohn_max, l)} Stundenlohn.`, `Whether overtime is paid, and with what premium, is set by your contract, collective agreement or works agreement. Only the premium for actual night, Sunday or holiday work is tax-free, based on an hourly rate of at most ${eur(P.zuschlag3b.grundlohn_max, l)}.`),
+      note: T(l, `Steuerfrei ist nur der Zuschlag für tatsächliche Nacht-, Sonntags- oder Feiertagsarbeit, berechnet auf höchstens ${eur(P.zuschlag3b.grundlohn_max, l)} Stundenlohn.`, `Only the premium for actual night, Sunday or holiday work is tax-free, based on an hourly rate of at most ${eur(P.zuschlag3b.grundlohn_max, l)}.`),
       sources: T(l, '§ 3b EStG; § 1 MiLoG.', 's. 3b EStG; s. 1 MiLoG.'),
     };
   },

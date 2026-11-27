@@ -5,6 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Urlaub und Urlaubsgeld im Minijob', 'Holiday and holiday pay in a mini-job'),
   cta: '',
+  sansEnsuite: 'outil d’information : aucune démarche ni délai ; la façon de demander ses congés n’est fixée par aucune source lue',
   exemple: (v) => T(l, `Beispiel: Minijob an ${num(v.tage, l, 1)} Tagen pro Woche, ${eur(v.lohn, l)} im Monat`, `Example: mini-job on ${num(v.tage, l, 1)} days a week, ${eur(v.lohn, l)} a month`),
   inputs: [
     { id: 'tage', label: T(l, 'Arbeitstage pro Woche (Durchschnitt)', 'Working days per week (average)'), def: 2, max: 6, decimals: 1, help: T(l, 'Unregelmäßig? Arbeitstage im Jahr durch 52 teilen', 'Irregular? Divide your working days a year by 52') },

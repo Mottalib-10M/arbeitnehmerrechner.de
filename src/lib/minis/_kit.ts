@@ -27,5 +27,6 @@ export const WEITER: Record<string, [string, string]> = {
   lohnfortzahlung: ['/de/lohnfortzahlung/', '/en/sick-pay/'],
   'arbeitszeugnis-formulierungen': ['/de/arbeitszeugnis-formulierungen/', '/en/reference-wording/'],
   zeugnisgenerator: ['/de/zeugnisgenerator/', '/en/reference-generator/'],
+  arbeitszeugnis: ['/de/arbeitszeugnis/', '/en/job-reference/'],
 };
 export const weiter = (l: L, id: string, de: string, en: string): [string, string] => [`${T(l, de, en)} →`, WEITER[id][l === 'en' ? 1 : 0]];

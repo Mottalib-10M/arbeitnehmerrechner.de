@@ -1,10 +1,11 @@
 import { abfindung1a, moisPleins } from '../engine';
 import { P } from '../engine/params';
-import { T, eur, num, EX, J, D, datum, type L } from './_kit';
+import { T, eur, num, EX, J, D, datum, type L, weiter } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Abfindung nach § 1a KSchG (brutto)', 'Severance under s. 1a KSchG (gross)'),
   cta: '',
+  ensuite: { texte: T(l, `Steht das Angebot im Kündigungsschreiben? Entscheiden Sie innerhalb von ${P.frist.klage_wochen} Wochen ab Erhalt: Klagen Sie, entsteht dieser Anspruch nicht; lassen Sie die Klagefrist verstreichen, steht Ihnen die Abfindung mit dem Ende der Kündigungsfrist zu.`, `Is the offer in the dismissal letter? Decide within ${P.frist.klage_wochen} weeks of receiving it: if you sue, this claim does not arise; if you let the claim deadline pass, the payment is due when the notice period ends.`), lien: weiter(l, 'kuendigungsschutzklage', 'Letzten Tag für die Klage und Kosten berechnen', 'Work out your last day to sue and the costs') },
   exemple: (v) => T(l, `Beispiel: ${eur(v.brutto, l)} im Monat, beschäftigt vom ${datum(D(v.eintritt), l)} bis ${datum(D(v.ende), l)}`, `Example: ${eur(v.brutto, l)} a month, employed from ${datum(D(v.eintritt), l)} to ${datum(D(v.ende), l)}`),
   inputs: [
     { id: 'brutto', label: T(l, 'Monatsverdienst brutto', 'Monthly pay, gross'), def: EX.brutto, unit: '€', max: 100000, help: T(l, 'Mit regelmäßigen Zulagen und anteiligen Sonderzahlungen', 'Including regular allowances and a share of bonuses') },

@@ -4,6 +4,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Letzter Arbeitstag bei Kündigung in der Probezeit', 'Last working day after notice during probation'),
   cta: '',
+  ensuite: { texte: T(l, 'Melden Sie sich bei der Agentur für Arbeit arbeitsuchend: innerhalb von 3 Tagen nach Erhalt der Kündigung (liegen bis zum Ende mehr als 3 Monate, spätestens 3 Monate vorher).', 'Register as a jobseeker with the Federal Employment Agency: within 3 days of receiving notice (if more than 3 months remain until the end, at least 3 months before it).') },
   exemple: (v) => T(l, `Beispiel: Beginn am ${datum(D(v.eintritt), l)}, Kündigung erhalten am ${datum(D(v.zugang), l)}`, `Example: start on ${datum(D(v.eintritt), l)}, notice received on ${datum(D(v.zugang), l)}`),
   inputs: [
     { id: 'eintritt', label: T(l, 'Beginn des Arbeitsverhältnisses', 'Start of employment'), def: J('2026-09-01'), date: true },

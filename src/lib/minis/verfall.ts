@@ -4,6 +4,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wann verfällt mein Urlaub?', 'When does my holiday lapse?'),
   cta: '',
+  ensuite: { texte: T(l, 'Nehmen Sie den Urlaub vor dem Verfall oder lassen Sie sich die Übertragung bestätigen.', 'Take the holiday before it lapses or get the carry-over confirmed.') },
   exemple: (v) => T(l, `Beispiel: Urlaub aus ${v.jahr}`, `Example: holiday from ${v.jahr}`),
   inputs: [
     { id: 'jahr', label: T(l, 'Urlaubsjahr', 'Holiday year'), def: 2026, options: [{ value: '2025', label: '2025' }, { value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
@@ -13,10 +14,12 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const r = verfall(v.jahr, v.hinweis === 1, v.krank === 2 ? 'ganz' : v.krank === 3 ? 'spaeter' : 'nein');
     return {
-      head: [T(l, `Gesetzlicher Urlaub ${v.jahr}`, `Statutory holiday ${v.jahr}`), r.verfaellt ? T(l, `verfällt am ${datum(r.am, l)}`, `lapses on ${datum(r.am, l)}`) : T(l, 'verfällt nicht', 'does not lapse')],
+      reponse: r.verfaellt ? T(l, `Ja, er verfällt am ${datum(r.am, l)}`, `Yes, it lapses on ${datum(r.am, l)}`) : T(l, 'Nein, er verfällt nicht', 'No, it does not lapse'),
+      head: r.uebertrag ? [T(l, 'Bei Übertragung aus dringenden Gründen: bis', 'If carried over for urgent reasons: until'), datum(r.uebertrag, l)] : [T(l, 'Gesetzlicher Urlaub aus', 'Statutory holiday from'), String(v.jahr)],
       verdict: true,
-      rows: r.uebertrag ? [[T(l, 'Bei Übertragung aus dringenden Gründen', 'If carried over for urgent reasons'), T(l, `bis ${datum(r.uebertrag, l)}`, `until ${datum(r.uebertrag, l)}`)]] : [],
-      note: r.grund === 'hinweis' ? T(l, 'Ohne Hinweis des Arbeitgebers bleibt der Urlaub bestehen. Fordern Sie ihn schriftlich an.', 'Without the employer’s notice the holiday stays. Ask for it in writing.') : r.grund === 'krank15' ? T(l, 'Bei langer Krankheit gilt die Grenze von 15 Monaten nach Ende des Urlaubsjahres.', 'For long illness the limit is 15 months after the end of the holiday year.') : T(l, 'Nehmen Sie den Urlaub vor diesem Tag oder lassen Sie sich die Übertragung bestätigen.', 'Take the holiday before that day or get the carry-over confirmed.'),
+      rows: [],
+      note: r.grund === 'hinweis' ? T(l, 'Ohne Hinweis des Arbeitgebers bleibt der Urlaub bestehen.', 'Without the employer’s notice the holiday stays.') : r.grund === 'krank15' ? T(l, 'Bei langer Krankheit gilt die Grenze von 15 Monaten nach Ende des Urlaubsjahres.', 'For long illness the limit is 15 months after the end of the holiday year.') : undefined,
+      ensuite: r.grund === 'hinweis' ? { texte: T(l, 'Fordern Sie Ihren Urlaub schriftlich an.', 'Ask for your holiday in writing.') } : r.verfaellt ? { texte: T(l, 'Nehmen Sie den Urlaub vor diesem Tag oder lassen Sie sich die Übertragung bestätigen.', 'Take the holiday before that day or get the carry-over confirmed.') } : undefined,
       sources: T(l, '§ 7 Abs. 3 BUrlG; BAG, 20.12.2022, 9 AZR 245/19.', 's. 7(3) BUrlG; Federal Labour Court, 20 Dec 2022, 9 AZR 245/19.'),
     };
   },

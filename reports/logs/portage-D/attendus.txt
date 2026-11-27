@@ -1,0 +1,128 @@
+klagefrist {
+ "head": [
+  "Klage muss beim Arbeitsgericht sein bis",
+  "Montag, 7. Dezember 2026"
+ ],
+ "rows": [
+  [
+   "Mit Anwalt, Sie einigen sich (Vergleich): Sie zahlen insgesamt",
+   "2.739,38 €"
+  ],
+  [
+   "Mit Anwalt, Urteil, Sie gewinnen: Sie zahlen insgesamt",
+   "1.963,50 €"
+  ],
+  [
+   "Mit Anwalt, Urteil, Sie verlieren: Sie zahlen insgesamt",
+   "2.529,50 €"
+  ],
+  [
+   "Ohne Anwalt: Sie zahlen nur die Gerichtskosten, wenn Sie das Urteil verlieren",
+   "566,00 €"
+  ],
+  [
+   "Streitwert (3 Monatsgehälter): nur Rechengrundlage, kein Betrag, den Sie zahlen",
+   "9.600 €"
+  ]
+ ],
+ "alert": "Das ist der letzte Tag. Reichen Sie die Klage einige Tage früher ein: Feiertage, die nur in Ihrem Bundesland gelten, sind nicht eingerechnet.",
+ "ensuite": {
+  "texte": "Reichen Sie die Klage beim Arbeitsgericht ein. Einen Anwalt brauchen Sie in der ersten Instanz nicht: Die Rechtsantragstelle des Arbeitsgerichts nimmt Ihre Klage auf.",
+  "lien": [
+   "Gilt das Kündigungsschutzgesetz für mich? Jetzt prüfen →",
+   "/de/kuendigungsschutzgesetz/"
+  ]
+ }
+}
+kschg {
+ "reponse": "Ja, er gilt für Sie",
+ "head": [
+  "Nötig",
+  "mehr als 10 Beschäftigte und mehr als 6 Monate im Betrieb"
+ ],
+ "rows": [
+  [
+   "Ihr Betrieb zählt (Teilzeit anteilig)",
+   "60 Beschäftigte"
+  ],
+  [
+   "Monate im Betrieb",
+   "134"
+  ]
+ ],
+ "ensuite": {
+  "texte": "Kündigung erhalten? Dann können Sie sie vom Arbeitsgericht prüfen lassen: Die Klage muss innerhalb von 3 Wochen ab Erhalt dort sein.",
+  "lien": [
+   "Letzten Tag für die Klage berechnen →",
+   "/de/kuendigungsschutzklage/"
+  ]
+ }
+}
+lohnfortzahlung {
+ "reponse": "Noch nicht: Ihr Arbeitgeber zahlt erst ab Montag, 30. November 2026",
+ "head": [
+  "Dann zahlt er bis einschließlich",
+  "Sonntag, 10. Januar 2027"
+ ],
+ "rows": [
+  [
+   "Der Arbeitgeber zahlt höchstens noch",
+   "42 Kalendertage"
+  ],
+  [
+   "Danach zahlt die Krankenkasse Krankengeld ab",
+   "11. Januar 2027"
+  ]
+ ],
+ "alert": "Vor diesem Tag zahlt Ihr Arbeitgeber nichts: Sie sind noch keine 4 Wochen im Job. Bis dahin zahlt die Krankenkasse Krankengeld, wenn Sie gesetzlich versichert sind und Anspruch darauf haben. Danach zahlt der Arbeitgeber volle 6 Wochen.",
+ "ensuite": {
+  "texte": "Melden Sie sich sofort bei Ihrem Arbeitgeber krank und fragen Sie Ihre Krankenkasse nach Krankengeld für die Zeit davor.",
+  "lien": [
+   "Bis wann muss die Krankschreibung da sein? →",
+   "/de/krankmeldung-arbeitgeber/"
+  ]
+ }
+}
+sonderurlaub {
+ "reponse": "Ja: 2 bezahlte freie Arbeitstage",
+ "head": [
+  "In dringenden Fällen zusätzlich, wenn der Arbeitgeber zustimmt (kein Anspruch)",
+  "bis zu 3 Tage"
+ ],
+ "rows": [],
+ "ensuite": {
+  "texte": "Sagen Sie Ihrer Personalabteilung Bescheid und nennen Sie die Tage, die Sie brauchen."
+ }
+}
+rechte {
+ "reponse": "Ja, das Kündigungsschutzgesetz gilt für Sie",
+ "head": [
+  "Nötig",
+  "mehr als 10 Beschäftigte und mehr als 6 Monate im Betrieb"
+ ],
+ "rows": [
+  [
+   "Gesetzlicher Mindesturlaub pro Jahr",
+   "20 Arbeitstage"
+  ],
+  [
+   "Lohn bei Krankheit",
+   "bis 6 Wochen"
+  ],
+  [
+   "Kündigt der Arbeitgeber: gesetzliche Frist mindestens",
+   "7 Monate zum Monatsende"
+  ],
+  [
+   "Betriebsrat möglich",
+   "ja"
+  ]
+ ],
+ "ensuite": {
+  "texte": "Kündigung erhalten? Dann zählt jeder Tag: Die Klage muss innerhalb von 3 Wochen ab Erhalt beim Arbeitsgericht sein.",
+  "lien": [
+   "Letzten Tag für die Klage berechnen →",
+   "/de/kuendigungsschutzklage/"
+  ]
+ }
+}

@@ -1,0 +1,144 @@
+
+> arbeitnehmerrechner.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> arbeitnehmerrechner.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+11:13:47 [types] Generated 36ms
+11:13:47 [build] output: "static"
+11:13:47 [build] mode: "static"
+11:13:47 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de/dist/
+11:13:47 [build] Collecting build info...
+11:13:47 [build] ✓ Completed in 59ms.
+11:13:47 [build] Building static entrypoints...
+11:13:50 [vite] ✓ built in 2.96s
+11:13:52 [vite] ✓ built in 1.94s
+11:13:52 [build] Rearranging server assets...
+
+ generating static routes 
+11:13:52   ├─ /404.html (+21ms) 
+11:13:52   ├─ /de/cookies/index.html (+31ms) 
+11:13:52   ├─ /de/datenschutz/index.html (+75ms) 
+11:13:52   ├─ /de/impressum/index.html (+84ms) 
+11:13:53   ├─ /de/kontakt/index.html (+12ms) 
+11:13:53   ├─ /de/methode/index.html (+8ms) 
+11:13:53   ├─ /de/redaktionsgrundsaetze/index.html (+6ms) 
+11:13:53   ├─ /de/ueber-uns/index.html (+6ms) 
+11:13:53   ├─ /de/widget/index.html (+12ms) 
+11:13:53   ├─ /de/kuendigungsschutzklage/index.html (+42ms) 
+11:13:53   ├─ /de/kuendigungsschutzgesetz/index.html (+32ms) 
+11:13:53   ├─ /de/abmahnung/index.html (+19ms) 
+11:13:53   ├─ /de/arbeitszeugnis/index.html (+62ms) 
+11:13:53   ├─ /de/arbeitszeugnis-formulierungen/index.html (+10ms) 
+11:13:53   ├─ /de/qualifiziertes-arbeitszeugnis/index.html (+7ms) 
+11:13:53   ├─ /de/zwischenzeugnis/index.html (+6ms) 
+11:13:53   ├─ /de/zeugnisgenerator/index.html (+7ms) 
+11:13:53   ├─ /de/kuendigungsfrist-probezeit/index.html (+6ms) 
+11:13:53   ├─ /de/minijob-kuendigung/index.html (+5ms) 
+11:13:53   ├─ /de/sonderurlaub-todesfall/index.html (+4ms) 
+11:13:53   ├─ /de/ueberstunden/index.html (+7ms) 
+11:13:53   ├─ /de/arbeitszeitgesetz/index.html (+6ms) 
+11:13:53   ├─ /de/bundesurlaubsgesetz/index.html (+6ms) 
+11:13:53   ├─ /de/urlaubsanspruch-minijob/index.html (+6ms) 
+11:13:53   ├─ /de/resturlaub/index.html (+7ms) 
+11:13:53   ├─ /de/urlaub-verfaellt/index.html (+8ms) 
+11:13:53   ├─ /de/bildungsurlaub/index.html (+8ms) 
+11:13:53   ├─ /de/elternzeit-beantragen/index.html (+9ms) 
+11:13:53   ├─ /de/lohnfortzahlung/index.html (+9ms) 
+11:13:53   ├─ /de/krankmeldung-arbeitgeber/index.html (+6ms) 
+11:13:53   ├─ /de/kuendigungsschutz-schwangerschaft/index.html (+5ms) 
+11:13:53   ├─ /de/fristlose-kuendigung/index.html (+9ms) 
+11:13:53   ├─ /de/betriebsrat/index.html (+5ms) 
+11:13:53   ├─ /de/index.html (+50ms) 
+11:13:53   ├─ /embed/claim-deadline-calculator/index.html (+8ms) 
+11:13:53   ├─ /embed/klagefrist-rechner/index.html (+5ms) 
+11:13:53   ├─ /en/about/index.html (+5ms) 
+11:13:53   ├─ /en/contact/index.html (+4ms) 
+11:13:53   ├─ /en/cookies/index.html (+4ms) 
+11:13:53   ├─ /en/editorial-policy/index.html (+3ms) 
+11:13:53   ├─ /en/legal-notice/index.html (+5ms) 
+11:13:53   ├─ /en/method/index.html (+6ms) 
+11:13:53   ├─ /en/privacy/index.html (+13ms) 
+11:13:53   ├─ /en/widget/index.html (+4ms) 
+11:13:53   ├─ /en/unfair-dismissal-claim/index.html (+7ms) 
+11:13:53   ├─ /en/protection-against-dismissal-act/index.html (+7ms) 
+11:13:53   ├─ /en/written-warning/index.html (+4ms) 
+11:13:53   ├─ /en/job-reference/index.html (+6ms) 
+11:13:53   ├─ /en/reference-wording/index.html (+6ms) 
+11:13:53   ├─ /en/qualified-reference/index.html (+5ms) 
+11:13:53   ├─ /en/interim-reference/index.html (+5ms) 
+11:13:53   ├─ /en/reference-generator/index.html (+5ms) 
+11:13:53   ├─ /en/notice-period-probation/index.html (+9ms) 
+11:13:53   ├─ /en/mini-job-dismissal/index.html (+6ms) 
+11:13:53   ├─ /en/bereavement-leave/index.html (+5ms) 
+11:13:53   ├─ /en/overtime-pay/index.html (+4ms) 
+11:13:53   ├─ /en/working-hours-act/index.html (+4ms) 
+11:13:53   ├─ /en/federal-holidays-act/index.html (+5ms) 
+11:13:53   ├─ /en/mini-job-holiday-entitlement/index.html (+4ms) 
+11:13:53   ├─ /en/payment-for-unused-holiday/index.html (+4ms) 
+11:13:53   ├─ /en/when-holiday-lapses/index.html (+8ms) 
+11:13:53   ├─ /en/educational-leave/index.html (+4ms) 
+11:13:53   ├─ /en/request-parental-leave/index.html (+6ms) 
+11:13:53   ├─ /en/sick-pay/index.html (+6ms) 
+11:13:53   ├─ /en/sick-note-employer/index.html (+5ms) 
+11:13:53   ├─ /en/pregnancy-dismissal-protection/index.html (+5ms) 
+11:13:53   ├─ /en/summary-dismissal/index.html (+6ms) 
+11:13:53   ├─ /en/works-council/index.html (+4ms) 
+11:13:53   ├─ /en/index.html (+8ms) 
+11:13:53   ├─ /index.html (+6ms) 
+11:13:53 ✓ Completed in 879ms.
+
+11:13:53 [build] ✓ Completed in 5.86s.
+11:13:53 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+11:13:53 [build] 70 page(s) built in 5.98s
+11:13:53 [build] Complete!
+typo-nbsp: 2 espace(s) rendue(s) insécable(s) dans 1 page(s)
+check-snippets : 54 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/arbeitnehmerrechner.de
+
+
+ Test Files  14 passed (14)
+      Tests  219 passed (219)
+   Start at  11:13:59
+   Duration  1.71s (transform 4.33s, setup 0ms, import 7.27s, tests 1.26s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 54 pages indexables, 0 à corriger
+
+. : 54 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 69 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 73 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 72 source(s) (72 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 50 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 54 pages, 54 avec hreflang, 0 à corriger
+. : 27 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (71 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 69 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : behaviortechexam.com (21 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 1 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 2/50 page(s) où le terme-clé du titre manque {'chapeau qui commence par « mot-clé : » (écrire le terme dans une phrase)': 2}
+  /de/sonderurlaub-todesfall/                   « Sonderurlaub bei Todesfall » absent de : chapeau qui commence par « mot-clé : » (écrire le terme dans une phrase)
+      1er § : Sonderurlaub bei Todesfall: Stirbt ein naher Angehöriger, stehen Ihnen je nach Regelung be
+  /en/payment-for-unused-holiday/               « Unused holiday payout Germany » absent de : chapeau qui commence par « mot-clé : » (écrire le terme dans une phrase)
+      1er § : Unused holiday payout in Germany: if you cannot take your leftover holiday (Resturlaub) be

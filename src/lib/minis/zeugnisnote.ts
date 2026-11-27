@@ -6,6 +6,7 @@ export default (l: L): MiniSpec => {
   return {
     title: T(l, 'Welche Note steckt in meinem Zeugnis?', 'Which grade is hidden in my reference?'),
     cta: '',
+    ensuite: { texte: T(l, 'Sind Sie mit der Note nicht einverstanden, bitten Sie schriftlich um Berichtigung. Für eine bessere Note als befriedigend müssen Sie bessere Leistungen darlegen.', 'If you disagree with the grade, ask in writing for a correction. For better than satisfactory, you must show better performance.'), lien: weiter(l, 'arbeitszeugnis-formulierungen', 'Einzelne Sätze aus dem Zeugnis nachschlagen', 'Look up single sentences from your reference') },
     exemple: T(l, 'Beispiel: „stets zu unserer vollen Zufriedenheit“, Verhalten „stets einwandfrei“, Dank und gute Wünsche', 'Example: “stets zu unserer vollen Zufriedenheit”, conduct “stets einwandfrei”, thanks and good wishes'),
     inputs: [
       { id: 'leistung', label: T(l, 'Satz zur Leistung (… erledigte die Aufgaben …)', 'Sentence on performance (… erledigte die Aufgaben …)'), def: 2, options: z.leistung.map((f) => ({ value: String(f.note), label: `„${f.de.replace(/, die Aufgaben .*$/, ' …')}“` })) },
@@ -22,8 +23,6 @@ export default (l: L): MiniSpec => {
           [T(l, 'Schlussformel', 'Closing formula'), z.schluss[r.schluss - 1][l]],
           [T(l, 'Note vom Bundesarbeitsgericht bestätigt', 'Grade confirmed by the Federal Labour Court'), r.bagBelegt ? T(l, 'ja', 'yes') : T(l, 'nein, Praxis', 'no, common practice')],
         ],
-        go: weiter(l, 'arbeitszeugnis-formulierungen', 'Einzelne Sätze aus dem Zeugnis nachschlagen', 'Look up single sentences from your reference'),
-        note: T(l, 'Wer eine bessere Note als befriedigend will, muss bessere Leistungen darlegen.', 'If you want better than satisfactory, you must show better performance.'),
         sources: T(l, '§ 109 GewO; BAG, Urteil vom 18.11.2014 – 9 AZR 584/13; BAG, Urteil vom 11.12.2012 – 9 AZR 227/11.', 's. 109 GewO; Federal Labour Court, 18 Nov 2014 – 9 AZR 584/13 and 11 Dec 2012 – 9 AZR 227/11.'),
       };
     },

@@ -8,6 +8,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
+import Exemple from './Exemple.astro';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
@@ -51,6 +52,7 @@ const miniCta = cible === 'home' ? CTA_HOME : undefined;
     </div>
     {page.tool && page.mini ? (
       <>
+        {x.exemple && (() => { const e = x.exemple!(H); return <Exemple lang={lang} titre={e.titre} kind={page.mini}><p set:html={e.html} /></Exemple>; })()}
         {x.sousOutil && <div class="prose prose-slate mb-4 max-w-none"><Fragment set:html={x.sousOutil(H)} /></div>}
         <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3 mt-6" />
         <p class="mb-10 text-sm text-navy-700">{lang === 'de' ? 'Herausgegeben von' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'de' ? ', unabhängig: keine Kanzlei, keine Gewerkschaft, keine Provision.' : ', independent: not a law firm, not a trade union, no commission.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>

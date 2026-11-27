@@ -1,5 +1,5 @@
 import { zeugnisDaten } from '../engine';
-import { T, num, type L } from './_kit';
+import { T, num, type L, weiter } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => {
   const z = zeugnisDaten();
@@ -7,6 +7,7 @@ export default (l: L): MiniSpec => {
   return {
     title: T(l, 'Was bedeutet dieser Satz?', 'What does this sentence mean?'),
     cta: '',
+    ensuite: { texte: T(l, 'Prüfen Sie die anderen Sätze Ihres Zeugnisses und sehen Sie die Gesamtnote.', 'Check the other sentences of your reference and see the overall grade.'), lien: weiter(l, 'arbeitszeugnis', 'Gesamtnote berechnen', 'Work out the overall grade') },
     exemple: T(l, 'Beispiel: „erledigte die ihr übertragenen Aufgaben ordnungsgemäß“', 'Example: “erledigte die ihr übertragenen Aufgaben ordnungsgemäß”'),
     inputs: [{ id: 'satz', label: T(l, 'Formulierung aus Ihrem Zeugnis', 'Wording from your reference'), def: 9, options: z.formulierungen.map((f) => ({ value: String(f.id), label: `${teil[f.teil][l === 'en' ? 1 : 0]}: „${f.de}“` })) }],
     run: (v) => {
