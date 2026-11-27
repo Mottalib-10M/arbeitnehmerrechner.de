@@ -123,3 +123,13 @@ Rien trouvé d'un autre site (nom, pays, monnaie, mentions légales) : les pages
 - 5 pages outil : phrase d'exemple chiffrée sortie du résumé vers `<Exemple>` (champ `exemple` de PageDef, rendu dans ContentPage) ; résumés regarnis de phrases déjà sur la page (≥ 120 mots).
 - check:statique 0 (avec check-charte, check-reste-autre-site, relever-statique) ; 2 chapeaux « mot-clé : » réécrits.
 - Passage navigateur + captures lancé (`reports/logs/passage-D.out`), tour 02 dans `reports/test-naif-2026-11-27-tour02`.
+- 1er passage navigateur (check:navigateur 0, captures 0, 0 erreur JS) : « Montag, 7. De-zember 2026 » coupé par la césure automatique ajoutée par D sur le gros chiffre → césure retirée sur la ligne date/montant (gardée sur la réponse en mots, mots composés longs), commit 0944e09 ; 2e passage : sortie 0.
+- **Tour 02** (`reports/test-naif-2026-11-27-tour02`, version 0944e09) : Clarté 8/8/8, Facilité 8/8/8, Utilité 7/8/7 → 8,0 / 8,0 / 7,3, **validé** (`check-test-naif.py` : 0 défaut). Aucune correction après le tour (consigne).
+- À corriger en priorité au prochain passage : Sonderurlaub « In dringenden Fällen zusätzlich » (le mot « zusätzlich » dépasse § 29 Abs. 3 TVöD) ; « Nötig » orphelin sur l'accueil quand le verdict est tu (défaut de trame ci-dessous) ; « bis 10. Januar » sans « solange Sie krankgeschrieben sind ».
+
+### Défauts de factory vus au portage D
+11. `_trame/_template/src/components/calc/MiniSim.tsx` l. 137 (et `MiniSimAutonome.tsx` l. 137) : quand le verdict est tu (`masque`), le libellé `out.head[0]` reste affiché au-dessus de « Geben Sie Ihre eigenen Angaben ein ». Avec `reponse`, `head` est la ligne secondaire (seuil, « Nötig ») : elle s'affiche seule, sans valeur. Les 3 testeurs l'ont relevé sur l'accueil.
+12. `MiniSim.tsx` l. 140 / `MiniSimAutonome.tsx` l. 140 / `kit.tsx` l. 100 : `hyphens-auto` sur le gros chiffre coupe une date qui tiendrait sur la ligne suivante (« De-zember »). Contourné dans le site (`hyphens-manual` sur cette ligne).
+13. `_trame/_template/src/lib/mini-etat.ts` l. 93-94 (`tailleTitre`) : l'estimation « 0,6 em par signe » est trop basse ; « Kündigungsschutzgesetz » (22 signes, text-xl) déborde encore et se coupe. Non contourné (coupure à la frontière du mot composé, lisible).
+14. `tests/trame-2026-11-27.test.ts` l. 243 : contrôle par texte exact `useMemo(() => getSpec(kind, lang), [kind, lang])` ; interdit d'ajouter une dépendance (jour du lecteur). Contourné par une seconde mémoïsation dans le site.
+15. `MiniInput.dateExemple` ne connaît que a / m / j / aaaammjj : inutilisable pour un champ date en jours depuis 1970 (champ date propre au site, défaut 1).
