@@ -139,9 +139,10 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
             </details>
           )}
         </form>
-        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
+        {/* En attente d'un choix, l'invitation remplit la colonne (avant : 250 px de fond gris vide sous elle, 2026-11-30). */}
+        <div aria-live="polite" className={`rounded-lg bg-navy-50 p-4${attente || !out ? ' flex flex-col' : ''}`}>
           {attente || !out ? (
-            <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-700">
+            <div data-attente className="flex flex-1 flex-col justify-center rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-700">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
               <p className="mt-1">{lib.invite}</p>
               {attente?.rapides?.length && !enBoutons(attente) ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.slice(0, 6).map((r) => (
@@ -166,13 +167,6 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
             </>)}
             {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             {!masque && <Lignes rows={out.rows} fort />}
-            {out.note && !masque && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
-            {ensuite && !masque && (
-              <p data-ensuite className="mt-3 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">
-                <span className="font-semibold">{libelleDp(lib.ensuite, lang)}</span> {ensuite.texte}
-                {ensuite.lien && <> <a href={ensuite.lien[1]} className={bouton}>{ensuite.lien[0]}</a></>}
-              </p>
-            )}
             {out.details && (
               <details data-details className="group mt-3 border-t border-navy-200 pt-3 text-sm">
                 <summary className={REPLI}>{lib.details}<Chevron /></summary>
@@ -190,6 +184,14 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
           </>)}
         </div>
       </div>
+      {/* Note et étape suivante sous les deux colonnes (2026-11-30) : dans la colonne résultat, elles laissaient 250 px de vide sous le formulaire. */}
+      {out && !attente && out.note && !masque && <p className="mt-3 text-xs text-navy-600">{out.note}</p>}
+      {out && !attente && ensuite && !masque && (
+        <p data-ensuite className="mt-3 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">
+          <span className="font-semibold">{libelleDp(lib.ensuite, lang)}</span> {ensuite.texte}
+          {ensuite.lien && <> <a href={ensuite.lien[1]} className={bouton}>{ensuite.lien[0]}</a></>}
+        </p>
+      )}
       {lien && <a data-lien-reponse={out?.go ? '' : undefined} href={lien[1]} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{lien[0]}</a>}
     </div>
   );
